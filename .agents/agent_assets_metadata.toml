@@ -72,3 +72,51 @@ id = "pTF9vwnuMzmEGQ2QUWRyy"
 uri = "file://artifacts/mockup-sandbox/public/tech-coach-hero.png"
 type = "image"
 title = "dark abstract tech futuristic background"
+
+[[generated]]
+id = "o-dPZjna8kKn9kWqJrNlp"
+uri = "file://artifacts/mockup-sandbox/public/v4u-founder.png"
+type = "image"
+title = "Founder essay portrait"
+
+[[generated]]
+id = "jvJw3JPYpfapxjNPVspOu"
+uri = "file://artifacts/mockup-sandbox/public/v4u-tea.png"
+type = "image"
+title = "Hands holding warm tea"
+
+[[generated]]
+id = "FsJTvfZ6qv4DVuVXQ-L9u"
+uri = "file://artifacts/mockup-sandbox/public/v4u-hero.png"
+type = "image"
+title = "moody dark blue interior"
+
+[[generated]]
+id = "Tlks0PBRh_dN1FTHGxD55"
+uri = "file://attached_assets/generated_images/generated_image.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Z0EIyUlvrlTApUTnuceIq"
+uri = "file://artifacts/mockup-sandbox/public/v4u-cover.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "3l9y0l0lMBs3-UDsvozmP"
+uri = "file://artifacts/mockup-sandbox/public/v4u-essay-1.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Rk_sctfcXE3UFpBIncNp8"
+uri = "file://artifacts/mockup-sandbox/public/v4u-essay-2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "GDEZI776VBgHLLGg9c_2M"
+uri = "file://artifacts/mockup-sandbox/public/v4u-essay-3.png"
+type = "image"
+title = "generated_image"

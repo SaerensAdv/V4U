@@ -2,8 +2,13 @@
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/business-coach/BusinessCoach.tsx": () => import("../components/mockups/business-coach/BusinessCoach.tsx"),
-  "./components/mockups/luxury-coach/LuxuryCoach.tsx": () => import("../components/mockups/luxury-coach/LuxuryCoach.tsx"),
   "./components/mockups/nature-coach/NatureCoach.tsx": () => import("../components/mockups/nature-coach/NatureCoach.tsx"),
+  "./components/mockups/tech-coach/TechCoach.tsx": () => import("../components/mockups/tech-coach/TechCoach.tsx"),
   "./components/mockups/rebel-coach/RebelCoach.tsx": () => import("../components/mockups/rebel-coach/RebelCoach.tsx"),
-  "./components/mockups/tech-coach/TechCoach.tsx": () => import("../components/mockups/tech-coach/TechCoach.tsx")
+  "./components/mockups/v4u-journal/V4UJournal.tsx": () => import("../components/mockups/v4u-journal/V4UJournal.tsx"),
+  "./components/mockups/v4u-move/V4UMove.tsx": () => import("../components/mockups/v4u-move/V4UMove.tsx"),
+  "./components/mockups/luxury-coach/LuxuryCoach.tsx": () => import("../components/mockups/luxury-coach/LuxuryCoach.tsx"),
+  "./components/mockups/v4u-method/V4UMethod.tsx": () => import("../components/mockups/v4u-method/V4UMethod.tsx"),
+  "./components/mockups/v4u-together/V4UTogether.tsx": () => import("../components/mockups/v4u-together/V4UTogether.tsx"),
+  "./components/mockups/v4u-sanctuary/V4USanctuary.tsx": () => import("../components/mockups/v4u-sanctuary/V4USanctuary.tsx")
 };
