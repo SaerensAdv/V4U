@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/energy-coaching/"
+title = "Energy Coaching"
+version = "1.0.0"
+id = "artifacts/energy-coaching"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/energy-coaching/" ]
+localPort = 21908
+
+[services.development]
+run = "pnpm --filter @workspace/energy-coaching run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/energy-coaching", "run", "build" ]
+publicDir = "artifacts/energy-coaching/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21908"
+BASE_PATH = "/energy-coaching/"

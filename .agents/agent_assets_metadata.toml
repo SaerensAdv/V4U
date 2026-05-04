@@ -6,3 +6,21 @@ id = "ihQuycoeIZUUDjPF6w2Rj"
 uri = "file://artifacts/coaching-landing/public/hero.png"
 type = "image"
 title = "luxurious private advisory office"
+
+[[generated]]
+id = "VksGGxm72OP7IY9pyIIdW"
+uri = "file://artifacts/energy-coaching/public/hero-bg.png"
+type = "image"
+title = "energetic orange blue motion background"
+
+[[generated]]
+id = "H_24SufWkAzL3boidhIu6"
+uri = "file://artifacts/life-coach/public/hero.png"
+type = "image"
+title = "Warm organic hero image"
+
+[[generated]]
+id = "aJCoq031C-J0PeGCdekCn"
+uri = "file://artifacts/life-coach/public/coach.png"
+type = "image"
+title = "Warm coach portrait"
