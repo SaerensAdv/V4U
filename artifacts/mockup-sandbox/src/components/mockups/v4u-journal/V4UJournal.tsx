@@ -232,6 +232,259 @@ export function V4UJournal() {
         </motion.div>
       </section>
 
+      {/* V · 4 · UNITY — ESSAY */}
+      <section style={{ padding: '12vh 4%' }}>
+        <div style={{ maxWidth: '780px', margin: '0 auto' }}>
+          <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.7rem', marginBottom: '2rem', color: colors.navy }}>
+            INTERMEZZO · V · 4 · UNITY
+          </div>
+          <div style={{ fontSize: '1.1rem', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto', color: colors.charcoal }}>
+            <p>
+              <span style={{ float: 'left', fontFamily: '"Crimson Pro", serif', fontSize: '4.5rem', lineHeight: 0.8, paddingTop: '0.2rem', paddingRight: '0.5rem', color: colors.navy }}>D</span>
+              rie tekens, één gedachte. De <em>V</em> staat voor verweven, victory en veritas — de waarheid waarmee elke verandering begint. De <em>4</em> is het fundament: stabiliteit, structuur, discipline, aarding. En <em>Unity</em> is de overtuiging dat we elkaar nodig hebben om die waarheid en dat fundament vol te houden — een eendracht tegen inflatie van zowel prijs als levenskwaliteit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SHOP — DE COLLECTIE / 03 */}
+      <section style={{ padding: '15vh 4%', position: 'relative' }}>
+        <div style={{ position: 'absolute', left: '2rem', top: '15vh', fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.65rem', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
+          03 / DE COLLECTIE
+        </div>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4rem', alignItems: 'flex-end', marginBottom: '5rem' }}>
+            <h2 style={{ fontFamily: '"Crimson Pro", serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 300, lineHeight: 1.05, color: colors.navy, flex: '1 1 400px', margin: 0 }}>
+              De Collectie
+            </h2>
+            <p style={{ flex: '1 1 320px', fontStyle: 'italic', fontFamily: '"Lora", serif', fontSize: '1.05rem', lineHeight: 1.7, maxWidth: '420px' }}>
+              Een groeiende selectie op <span style={{ color: colors.navy }}>univibes.nl</span> — gecureerd rond mentale rust, fysieke kracht, en de kleine rituelen die een dag dragen.
+            </p>
+          </div>
+
+          <div style={{ borderTop: `1px solid ${colors.charcoal}30` }}>
+            {[
+              { cat: "Gezondheid", title: "Dagelijkse essentialia", desc: "Rituelen voor immuniteit, herstel en focus — niets overbodig." },
+              { cat: "Supplementen", title: "Voor het lichaam dat denkt", desc: "Eenvoudige formules; magnesium, omega, adaptogenen." },
+              { cat: "Voeding", title: "Sport & dieet", desc: "Eerlijke proteïnes, wholefoods en bewust uitgekozen snacks." },
+              { cat: "Wellness", title: "Lichaamsverzorging", desc: "Body care zonder de marketing — voor huid, geest en avondrust." },
+              { cat: "Programma's", title: "Coaching-trajecten", desc: "Begeleide reeksen voor wie verder wil gaan dan losse sessies." },
+              { cat: "Voedingsadvies", title: "Plannen op maat", desc: "Persoonlijk afgestemd, in samenwerking met onze experten." },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}
+                style={{ display: 'grid', gridTemplateColumns: '120px 1fr auto', gap: '2rem', alignItems: 'baseline', padding: '2rem 0', borderBottom: `1px solid ${colors.charcoal}30` }}
+              >
+                <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.18em', fontSize: '0.65rem', color: colors.navy }}>
+                  {item.cat}
+                </div>
+                <div>
+                  <h3 style={{ fontFamily: '"Crimson Pro", serif', fontSize: '1.7rem', fontWeight: 400, color: colors.navy, margin: '0 0 0.4rem 0' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ fontFamily: '"Lora", serif', fontStyle: 'italic', fontSize: '0.95rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
+                    {item.desc}
+                  </p>
+                </div>
+                <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.65rem' }}>
+                  No. {String(i + 1).padStart(2, '0')}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '4rem', textAlign: 'center' }}>
+            <a href="#" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.8rem', fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.25em', fontSize: '0.75rem', color: colors.navy, textDecoration: 'none', borderBottom: `1px solid ${colors.navy}` }}>
+              Ontdek de shop op univibes.nl <ArrowRight size={14} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* CASHBACK — UNITY · GELOOFSARTIKEL 04 */}
+      <section style={{ backgroundColor: colors.bone, padding: '15vh 4%', position: 'relative', borderTop: `1px solid ${colors.charcoal}20`, borderBottom: `1px solid ${colors.charcoal}20` }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.75rem', marginBottom: '4rem', borderBottom: `1px solid ${colors.charcoal}40`, paddingBottom: '1rem' }}>
+            04 / UNITY · GELOOFSARTIKEL
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4rem', marginBottom: '6rem' }}>
+            <h2 style={{ flex: '1 1 380px', fontFamily: '"Crimson Pro", serif', fontSize: 'clamp(2.4rem, 4.5vw, 3.6rem)', fontWeight: 300, lineHeight: 1.1, color: colors.navy, margin: 0 }}>
+              Eendracht <em style={{ color: colors.blush }}>tegen</em> inflatie.
+            </h2>
+            <p style={{ flex: '1 1 380px', fontFamily: '"Lora", serif', fontSize: '1.05rem', lineHeight: 1.8, fontStyle: 'italic', maxWidth: '480px' }}>
+              Wat je in jezelf investeert, geeft iets terug. Het Unity Cashback systeem zet elke aankoop op univibes.nl om in punten — verzilverbaar als korting, of uitbetaalbaar als cashback.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '4rem 3rem' }}>
+            {[
+              { num: "I", title: "Koop", desc: "Bestel producten of programma's via univibes.nl. Elk artikel telt mee." },
+              { num: "II", title: "Spaar", desc: "Punten worden automatisch toegekend, in verhouding tot je aankoopbedrag." },
+              { num: "III", title: "Verzilver", desc: "Gebruik ze als korting bij een volgende aankoop, of laat ze uitbetalen." },
+            ].map((step, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: '1.5rem', alignItems: 'baseline' }}>
+                <div style={{ fontFamily: '"Crimson Pro", serif', fontSize: '5rem', lineHeight: 0.85, fontWeight: 300, color: colors.blush }}>
+                  {step.num}
+                </div>
+                <div>
+                  <h3 style={{ fontFamily: '"Crimson Pro", serif', fontSize: '1.6rem', fontWeight: 400, color: colors.navy, margin: '0 0 0.6rem 0' }}>
+                    {step.title}
+                  </h3>
+                  <p style={{ fontFamily: '"Lora", serif', fontSize: '1rem', lineHeight: 1.7, textAlign: 'justify', hyphens: 'auto', margin: 0 }}>
+                    {step.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NETWERK — HET WEEFSEL / 05 */}
+      <section style={{ backgroundColor: colors.navy, color: colors.bone, padding: '15vh 4%', position: 'relative' }}>
+        <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+          <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.75rem', marginBottom: '4rem', borderBottom: `1px solid ${colors.bone}40`, paddingBottom: '1rem' }}>
+            05 / HET WEEFSEL
+          </div>
+
+          <div style={{ maxWidth: '780px', marginBottom: '6rem' }}>
+            <h2 style={{ fontFamily: '"Crimson Pro", serif', fontSize: 'clamp(2.6rem, 5vw, 4rem)', fontWeight: 300, lineHeight: 1.05, margin: 0 }}>
+              Eén beweging,<br/><em style={{ color: colors.blush }}>geweven</em> uit drie draden.
+            </h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem 3rem' }}>
+            {[
+              { num: "A", title: "Partners", desc: "Winkels, webshops, voedingsconsulenten, yoga-studio's, sportcentra en ondernemers worden V4U-partner en bereiken dezelfde community.", cta: "Word partner" },
+              { num: "B", title: "Consulenten", desc: "Zelfstandige coaches en specialisten kunnen onder de V4U-vlag werken — eigen praktijk, gedeeld weefsel.", cta: "Word consulent" },
+              { num: "C", title: "Affiliate", desc: "Leden brengen leden aan en delen mee in de groei. De cirkel die zichzelf voedt zonder dat het transactie wordt.", cta: "Word ambassador" },
+            ].map((col, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+                <div style={{ fontFamily: '"Crimson Pro", serif', fontSize: '2.2rem', fontStyle: 'italic', color: colors.blush, marginBottom: '0.8rem' }}>
+                  {col.num}.
+                </div>
+                <h3 style={{ fontFamily: '"Crimson Pro", serif', fontSize: '1.8rem', fontWeight: 400, marginBottom: '1.2rem' }}>
+                  {col.title}
+                </h3>
+                <p style={{ fontFamily: '"Lora", serif', fontSize: '1rem', lineHeight: 1.75, opacity: 0.85, textAlign: 'justify', hyphens: 'auto' }}>
+                  <span style={{ float: 'left', fontFamily: '"Crimson Pro", serif', fontSize: '3rem', lineHeight: 0.8, paddingTop: '0.15rem', paddingRight: '0.4rem', color: colors.blush }}>
+                    {col.desc.charAt(0)}
+                  </span>
+                  {col.desc.slice(1)}
+                </p>
+                <a href="#" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', marginTop: '1.5rem', fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.7rem', color: colors.blush, textDecoration: 'none', borderBottom: `1px solid ${colors.blush}80`, paddingBottom: '0.3rem' }}>
+                  {col.cta} <ArrowRight size={12} />
+                </a>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EVENTS — AGENDA / 06 */}
+      <section style={{ padding: '15vh 4%', position: 'relative' }}>
+        <div style={{ position: 'absolute', left: '2rem', top: '15vh', fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.65rem', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
+          06 / AGENDA
+        </div>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4rem', alignItems: 'flex-end', marginBottom: '4rem' }}>
+            <h2 style={{ flex: '1 1 380px', fontFamily: '"Crimson Pro", serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 300, lineHeight: 1.05, color: colors.navy, margin: 0 }}>
+              Agenda
+            </h2>
+            <p style={{ flex: '1 1 320px', fontStyle: 'italic', fontFamily: '"Lora", serif', fontSize: '1.05rem', lineHeight: 1.7, maxWidth: '420px' }}>
+              Seminars, retreats en bijeenkomsten — opgevoed door onze eigen catering.
+            </p>
+          </div>
+
+          <div style={{ borderTop: `1px solid ${colors.charcoal}40` }}>
+            {[
+              { date: "12.06.26", title: "Stilte-retreat", place: "Antwerpen", type: "Retreat · 2 dagen" },
+              { date: "04.07.26", title: "Voeding & focus", place: "Gent", type: "Seminar · 1 avond" },
+              { date: "21.09.26", title: "Body & breath workshop", place: "Brussel", type: "Workshop · halve dag" },
+              { date: "16.11.26", title: "Community-bijeenkomst", place: "Mechelen", type: "Open avond" },
+            ].map((ev, i) => (
+              <motion.div
+                key={i}
+                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}
+                style={{ display: 'grid', gridTemplateColumns: '140px 1fr 200px auto', gap: '2rem', alignItems: 'baseline', padding: '1.8rem 0', borderBottom: `1px solid ${colors.charcoal}40` }}
+              >
+                <div style={{ fontFamily: '"Karla", sans-serif', fontSize: '0.9rem', letterSpacing: '0.1em', color: colors.navy }}>
+                  {ev.date}
+                </div>
+                <div style={{ fontFamily: '"Crimson Pro", serif', fontSize: '1.5rem', fontWeight: 400, color: colors.navy }}>
+                  {ev.title}
+                </div>
+                <div style={{ fontFamily: '"Lora", serif', fontStyle: 'italic', fontSize: '1rem', opacity: 0.85 }}>
+                  {ev.place}
+                </div>
+                <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.18em', fontSize: '0.65rem', opacity: 0.7 }}>
+                  {ev.type}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ marginTop: '4rem', maxWidth: '700px' }}>
+            <p style={{ fontFamily: '"Lora", serif', fontStyle: 'italic', fontSize: '1.05rem', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto', color: colors.charcoal }}>
+              Elk evenement wordt gedragen door onze eigen catering — KBO-geregistreerd, ook beschikbaar voor feesten en traiteurwerk. Eerlijke gerechten, met dezelfde aandacht waarmee we onze trajecten samenstellen.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ROADMAP — DE REIS / 07 */}
+      <section style={{ backgroundColor: colors.bone, padding: '15vh 4%', position: 'relative', borderTop: `1px solid ${colors.charcoal}20` }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+          <div style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.75rem', marginBottom: '4rem', borderBottom: `1px solid ${colors.charcoal}40`, paddingBottom: '1rem' }}>
+            07 / DE REIS
+          </div>
+
+          <div style={{ marginBottom: '6rem', maxWidth: '720px' }}>
+            <h2 style={{ fontFamily: '"Crimson Pro", serif', fontSize: 'clamp(2.6rem, 5vw, 4rem)', fontWeight: 300, lineHeight: 1.05, color: colors.navy, margin: 0 }}>
+              Een platform <em style={{ color: colors.blush }}>in</em> beweging.
+            </h2>
+            <p style={{ fontFamily: '"Lora", serif', fontStyle: 'italic', fontSize: '1.05rem', lineHeight: 1.7, marginTop: '1.5rem' }}>
+              We bouwen niet alles tegelijk. Elke fase verdiept de vorige.
+            </p>
+          </div>
+
+          <div style={{ position: 'relative', paddingLeft: '3rem' }}>
+            <div style={{ position: 'absolute', left: '0.7rem', top: '0.5rem', bottom: '0.5rem', width: '1px', backgroundColor: `${colors.navy}60` }} />
+            {[
+              { num: "I", date: "Nu live", title: "Lifestyle Coaching", desc: "Mentaal, fysiek, voeding, sport en longevity — de kern waar alles uit groeit." },
+              { num: "II", date: "Q3 2026", title: "Webshop & Unity Cashback", desc: "De collectie opent, en het puntensysteem begint te draaien." },
+              { num: "III", date: "Q4 2026", title: "Partner- & consulentennetwerk", desc: "Het weefsel breidt uit; partners, consulenten en affiliate komen samen." },
+              { num: "IV", date: "2027", title: "Events, seminars & catering", desc: "Bijeenkomsten in het echt — gedragen door onze eigen tafel." },
+              { num: "V", date: "Later", title: "Tools, app, podcast & community", desc: "Een eigen ruimte waar het verhaal en de praktijk doorgaan." },
+            ].map((phase, i) => (
+              <motion.div
+                key={i}
+                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}
+                style={{ position: 'relative', marginBottom: '3.5rem' }}
+              >
+                <div style={{ position: 'absolute', left: '-3rem', top: '0.6rem', width: '14px', height: '14px', borderRadius: '50%', backgroundColor: colors.bone, border: `1px solid ${colors.navy}` }} />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem 2rem', alignItems: 'baseline', marginBottom: '0.6rem' }}>
+                  <div style={{ fontFamily: '"Crimson Pro", serif', fontSize: '2rem', fontStyle: 'italic', color: colors.blush, lineHeight: 1 }}>
+                    {phase.num}.
+                  </div>
+                  <h3 style={{ fontFamily: '"Crimson Pro", serif', fontSize: '1.7rem', fontWeight: 400, color: colors.navy, margin: 0 }}>
+                    {phase.title}
+                  </h3>
+                  <span style={{ fontFamily: '"Karla", sans-serif', textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.65rem', color: colors.navy, opacity: 0.8 }}>
+                    {phase.date}
+                  </span>
+                </div>
+                <p style={{ fontFamily: '"Lora", serif', fontStyle: 'italic', fontSize: '1rem', lineHeight: 1.7, opacity: 0.85, margin: 0, maxWidth: '620px' }}>
+                  {phase.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* DEELNEMEN (RSVP / Form) */}
       <section style={{ padding: '15vh 4%' }}>
         <div style={{ maxWidth: '600px', margin: '0 auto' }}>
@@ -280,7 +533,7 @@ export function V4UJournal() {
           <div style={{ fontFamily: '"Karla", sans-serif', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '0.5rem' }}>© 2026 Lifestyle Coaching</div>
         </div>
         <div style={{ display: 'flex', gap: '3rem', fontFamily: '"Lora", serif', fontSize: '0.9rem', fontStyle: 'italic' }}>
-          <a href="#" style={{ color: colors.charcoal, textDecoration: 'none' }}>vforunity.be</a>
+          <a href="#" style={{ color: colors.charcoal, textDecoration: 'none' }}>univibes.nl</a>
           <a href="#" style={{ color: colors.charcoal, textDecoration: 'none' }}>Instagram</a>
           <a href="#" style={{ color: colors.charcoal, textDecoration: 'none' }}>Contact</a>
         </div>

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Circle, Activity, Brain, Apple } from 'lucide-react';
+import { ArrowRight, Circle, Activity, Brain, Apple, Leaf, FlaskConical, Wheat, Sparkles, BookOpen, ShoppingBag } from 'lucide-react';
 
 // Palette
 const colors = {
@@ -150,6 +150,195 @@ export function V4USanctuary() {
         </motion.div>
       </section>
 
+      {/* V · 4 · Unity Intro */}
+      <section style={{ padding: '6rem 5%', borderTop: `1px solid ${colors.divider}`, textAlign: 'center' }}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ maxWidth: '720px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', alignItems: 'center', marginBottom: '2rem', color: colors.accent, fontFamily: '"Fraunces", serif', fontSize: '1.4rem', letterSpacing: '0.2em' }}>
+            <span>V</span>
+            <span style={{ width: '24px', height: '1px', backgroundColor: colors.accent, opacity: 0.6 }} />
+            <span>4</span>
+            <span style={{ width: '24px', height: '1px', backgroundColor: colors.accent, opacity: 0.6 }} />
+            <span>UNITY</span>
+          </div>
+          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.3rem', lineHeight: 1.6, opacity: 0.85 }}>
+            Verweven met waarheid, geworteld in stabiliteit, gedragen door eendracht — een platform dat zachter staat dan een merk en dieper dan een dienst.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* Sectie A — De Webshop */}
+      <section style={{ backgroundColor: colors.bgLight, color: colors.textLight, padding: '10rem 5%', borderTop: `1px solid ${colors.divider}` }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '5rem' }}>
+            <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1.2rem', marginBottom: '1rem' }}>
+              De Webshop
+            </div>
+            <h2 style={{ fontFamily: '"Fraunces", serif', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, marginBottom: '1.5rem' }}>
+              Een <span style={{ fontStyle: 'italic', color: colors.accent }}>zorgvuldig samengestelde</span> collectie
+            </h2>
+            <div style={{ width: '60px', height: '1px', backgroundColor: colors.accent, margin: '0 auto' }} />
+          </motion.div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1px', backgroundColor: colors.divider, border: `1px solid ${colors.divider}` }}>
+            {[
+              { icon: <Leaf size={22} strokeWidth={1} />, title: "Gezondheid", desc: "Producten die de basis van welzijn ondersteunen, dagelijks en zonder ruis." },
+              { icon: <FlaskConical size={22} strokeWidth={1} />, title: "Supplementen", desc: "Doelgericht aangevuld waar voeding alleen niet meer toereikend is." },
+              { icon: <Wheat size={22} strokeWidth={1} />, title: "Voeding", desc: "Sport, dieet en herstel — brandstof afgestemd op je tempo." },
+              { icon: <Sparkles size={22} strokeWidth={1} />, title: "Wellness", desc: "Lichaamsverzorging die rituelen vormt rondom rust en aandacht." },
+              { icon: <BookOpen size={22} strokeWidth={1} />, title: "Programma's", desc: "Coaching-trajecten en voedingsadvies in helder gedoseerde modules." },
+              { icon: <ShoppingBag size={22} strokeWidth={1} />, title: "Selecties", desc: "Gecureerde bundels rond een thema — slaap, focus, herstel." }
+            ].map((cat, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ backgroundColor: i % 2 === 0 ? colors.bgLight : '#EDE6D8', padding: '3rem 2.5rem' }}>
+                <div style={{ color: colors.accent, marginBottom: '1.5rem' }}>{cat.icon}</div>
+                <h3 style={{ fontFamily: '"Fraunces", serif', fontSize: '1.4rem', fontWeight: 400, marginBottom: '0.75rem' }}>{cat.title}</h3>
+                <p style={{ fontSize: '0.95rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.75 }}>{cat.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginTop: '4rem' }}>
+            <button style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', backgroundColor: 'transparent', border: `1px solid ${colors.accent}`, color: colors.textLight, padding: '1rem 2.5rem', fontSize: '0.9rem', letterSpacing: '0.05em', cursor: 'pointer', borderRadius: '2px' }}>
+              <span>Ontdek de shop</span>
+              <ArrowRight size={16} strokeWidth={1.5} />
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Sectie B — Unity Cashback */}
+      <section style={{ backgroundColor: colors.bgLight, color: colors.textLight, padding: '10rem 5%', borderTop: `1px solid ${colors.divider}` }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '5rem' }}>
+            <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1.2rem', marginBottom: '1rem' }}>
+              Unity Cashback
+            </div>
+            <h2 style={{ fontFamily: '"Fraunces", serif', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300, marginBottom: '1.5rem' }}>
+              Eendracht <span style={{ fontStyle: 'italic', color: colors.accent }}>tegen inflatie</span>
+            </h2>
+            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.15rem', opacity: 0.8, maxWidth: '560px', margin: '0 auto' }}>
+              Wat je in jezelf investeert, draagt iets terug. Een puntensysteem dat je trouw beloont, stil maar consistent.
+            </p>
+          </motion.div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '4rem' }}>
+            {[
+              { num: 'I', title: 'Koop', desc: 'Producten of programma\u2019s via univibes.nl, met dezelfde aandacht als ons coaching-werk.' },
+              { num: 'II', title: 'Spaar', desc: 'Punten worden toegekend op basis van het aankoopbedrag — automatisch, zonder kleine letters.' },
+              { num: 'III', title: 'Verzilver', desc: 'Gebruik je punten als korting op een volgende aankoop, of laat ze cashback worden.' }
+            ].map((step, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ borderTop: `1px solid ${colors.accent}`, paddingTop: '2rem' }}>
+                <div style={{ fontFamily: '"Fraunces", serif', fontSize: '2.5rem', color: colors.accent, fontWeight: 300, marginBottom: '1.5rem', letterSpacing: '0.05em' }}>{step.num}</div>
+                <h3 style={{ fontFamily: '"Fraunces", serif', fontSize: '1.4rem', fontWeight: 400, marginBottom: '1rem' }}>{step.title}</h3>
+                <p style={{ fontSize: '0.95rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.75 }}>{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sectie C — Het Netwerk */}
+      <section style={{ padding: '10rem 5%', borderTop: `1px solid ${colors.divider}` }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '5rem' }}>
+            <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1.2rem', marginBottom: '1rem' }}>
+              Het Netwerk
+            </div>
+            <h2 style={{ fontFamily: '"Fraunces", serif', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300 }}>
+              Eén weefsel, <span style={{ fontStyle: 'italic', color: colors.accent }}>drie rollen</span>
+            </h2>
+          </motion.div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem' }}>
+            {[
+              { label: 'Partner', desc: '"Winkels, webshops, voedingsconsulenten, yoga-studio\u2019s, sportcentra — ondernemers die hun vak delen met onze gemeenschap."' },
+              { label: 'Consulent', desc: '"Coaches en specialisten die zelfstandig werken, maar onder de V4U-vlag dezelfde toon en zorg dragen."' },
+              { label: 'Ambassador', desc: '"Leden die leden aanbrengen, en samen meedelen in de groei. Het netwerk dat zichzelf draagt."' }
+            ].map((role, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ borderLeft: `1px solid ${colors.accent}`, paddingLeft: '2rem' }}>
+                <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1.3rem', marginBottom: '1.5rem', letterSpacing: '0.05em' }}>{role.label}</div>
+                <p style={{ fontFamily: '"Fraunces", serif', fontStyle: 'italic', fontSize: '1.15rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.85 }}>{role.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginTop: '5rem' }}>
+            <button style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', background: 'none', border: 'none', color: colors.accent, fontSize: '1rem', cursor: 'pointer', padding: 0 }}>
+              <span>Word partner, consulent of ambassador</span>
+              <ArrowRight size={18} strokeWidth={1.5} />
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Sectie D — Events & Catering */}
+      <section style={{ backgroundColor: colors.bgLight, color: colors.textLight, padding: '10rem 5%', borderTop: `1px solid ${colors.divider}` }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '5rem' }}>
+            <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1.2rem', marginBottom: '1rem' }}>
+              Events & Catering
+            </div>
+            <h2 style={{ fontFamily: '"Fraunces", serif', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300 }}>
+              Momenten van <span style={{ fontStyle: 'italic', color: colors.accent }}>samenkomst</span>
+            </h2>
+          </motion.div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
+            {[
+              { date: '12.06', place: 'Antwerpen', type: 'Stilte-retreat', sub: 'Een weekend zonder schermen, met aandacht voor adem en voeding.' },
+              { date: '04.10', place: 'Gent', type: 'Seminar — Longevity', sub: 'Over duurzame energie, herstel en het lange spel met je lichaam.' },
+              { date: '22.11', place: 'Brugge', type: 'Community-avond', sub: 'Een open tafel voor leden, partners en wie ons werk wil leren kennen.' }
+            ].map((ev, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ border: `1px solid ${colors.divider}`, padding: '2.5rem 2rem', borderRadius: '2px' }}>
+                <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1rem', marginBottom: '1rem', letterSpacing: '0.1em' }}>
+                  {ev.date} · {ev.place}
+                </div>
+                <h3 style={{ fontFamily: '"Fraunces", serif', fontSize: '1.4rem', fontWeight: 400, marginBottom: '1rem' }}>{ev.type}</h3>
+                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', lineHeight: 1.6, opacity: 0.75 }}>{ev.sub}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.1rem', opacity: 0.75, maxWidth: '640px', margin: '0 auto' }}>
+            Onze eigen catering — KBO-geregistreerd — verzorgt de tafel. Voor onze evenementen, en op aanvraag voor feesten en traiteur.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Sectie E — De Reis Vooruit */}
+      <section style={{ padding: '10rem 5%', borderTop: `1px solid ${colors.divider}` }}>
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '6rem' }}>
+            <div style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1.2rem', marginBottom: '1rem' }}>
+              De Reis Vooruit
+            </div>
+            <h2 style={{ fontFamily: '"Fraunces", serif', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 300 }}>
+              Een platform dat <span style={{ fontStyle: 'italic', color: colors.accent }}>geduldig groeit</span>
+            </h2>
+          </motion.div>
+
+          <div style={{ position: 'relative', paddingLeft: '3rem' }}>
+            <div style={{ position: 'absolute', left: '0.5rem', top: '0.5rem', bottom: '0.5rem', width: '1px', backgroundColor: colors.accent, opacity: 0.4 }} />
+            {[
+              { phase: 'Fase 1', label: 'Nu live', title: 'Lifestyle Coaching', desc: 'Mentaal, fysiek, voeding, sport en longevity — de kern, aanwezig en consistent.' },
+              { phase: 'Fase 2', label: 'Q3 2026', title: 'Webshop & Unity Cashback', desc: 'De gecureerde collectie en het puntensysteem komen samen in één plek.' },
+              { phase: 'Fase 3', label: 'Q4 2026', title: 'Partner-, Consulenten- & Affiliate-netwerk', desc: 'Het weefsel breidt uit — onder één vlag, met meerdere stemmen.' },
+              { phase: 'Fase 4', label: '2027', title: 'Events, seminars & catering', desc: 'Fysieke samenkomsten, retraites en de eigen catering-tak.' },
+              { phase: 'Fase 5', label: 'Later', title: 'Tools, app, podcast & community', desc: 'Een digitaal platform dat het ritueel verlengt tussen sessies door.' }
+            ].map((p, i) => (
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ position: 'relative', paddingBottom: '3.5rem' }}>
+                <div style={{ position: 'absolute', left: '-2.55rem', top: '0.6rem', width: '10px', height: '10px', borderRadius: '50%', border: `1px solid ${colors.accent}`, backgroundColor: colors.bgDark }} />
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'baseline', marginBottom: '0.75rem' }}>
+                  <span style={{ fontFamily: '"Fraunces", serif', fontSize: '1.4rem', fontWeight: 400 }}>{p.phase}</span>
+                  <span style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: colors.accent, fontSize: '1rem' }}>· {p.label}</span>
+                </div>
+                <h3 style={{ fontFamily: '"Fraunces", serif', fontSize: '1.2rem', fontWeight: 300, fontStyle: 'italic', marginBottom: '0.75rem', opacity: 0.95 }}>{p.title}</h3>
+                <p style={{ fontSize: '0.95rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.7 }}>{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section style={{ backgroundColor: colors.bgLight, color: colors.textLight, padding: '12rem 5%', textAlign: 'center' }}>
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} style={{ maxWidth: '600px', margin: '0 auto' }}>
@@ -168,7 +357,7 @@ export function V4USanctuary() {
       {/* Footer */}
       <footer style={{ backgroundColor: colors.bgDark, color: colors.textDark, padding: '4rem 5%', borderTop: `1px solid ${colors.divider}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem', opacity: 0.6, fontWeight: 300 }}>
         <div style={{ fontFamily: '"Fraunces", serif', fontSize: '1.2rem' }}>V4U</div>
-        <div>vforunity.be</div>
+        <div>univibes.nl</div>
         <div>© {new Date().getFullYear()} V4U</div>
       </footer>
       

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Linkedin, CheckCircle2, Brain, Activity, Apple, Moon, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ArrowRight, Play, Linkedin, CheckCircle2, Brain, Activity, Apple, Moon, ArrowUpRight, ArrowDownRight, ShoppingBag, Pill, Salad, Sparkles, Dumbbell, BookOpen, Coins, Wallet, TrendingUp, Network, Users, Handshake, Award, Calendar, MapPin, Utensils } from 'lucide-react';
 
 const colors = {
   bg: '#FFFFFF',
@@ -52,7 +52,7 @@ export function V4UMethod() {
           </div>
           
           <div style={{ display: 'none', gap: '2rem', '@media (minWidth: 768px)': { display: 'flex' } }}>
-            {['Methode', 'Pijlers', 'Verhalen', 'Prijzen'].map((item) => (
+            {['Methode', 'Pijlers', 'Shop', 'Netwerk', 'Events', 'Prijzen'].map((item) => (
               <a key={item} href="#" style={{ color: colors.textMuted, textDecoration: 'none', fontSize: '0.875rem', fontWeight: 500, transition: 'color 0.2s ease' }} onMouseOver={(e) => e.currentTarget.style.color = colors.text} onMouseOut={(e) => e.currentTarget.style.color = colors.textMuted}>
                 {item}
               </a>
@@ -266,6 +266,255 @@ export function V4UMethod() {
         </div>
       </section>
 
+      {/* V · 4 · UNITY mini chip strip */}
+      <section style={{ padding: '4rem 2rem', borderTop: `1px solid ${colors.border}`, borderBottom: `1px solid ${colors.border}`, backgroundColor: colors.bg }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.375rem 0.875rem', backgroundColor: colors.bgAlt, border: `1px solid ${colors.border}`, borderRadius: '99px', justifySelf: 'start' }}>
+            <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.text, letterSpacing: '0.1em' }}>V · 4 · UNITY</span>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, letterSpacing: '0.05em' }}>V — Verweven, Veritas, Victory.</div>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, letterSpacing: '0.05em' }}>4 — Stabiliteit, structuur, eerlijke fundering.</div>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, letterSpacing: '0.05em' }}>Unity — Eendracht. Samen sterker dan alleen.</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Webshop */}
+      <section style={{ padding: '8rem 2rem', backgroundColor: colors.bgAlt }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} style={{ marginBottom: '4rem' }}>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>04 / Shop</div>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: 700, letterSpacing: '-0.02em', maxWidth: '600px' }}>Alles wat je nodig hebt, op één plek.</h2>
+            <p style={{ color: colors.textMuted, maxWidth: '560px', fontSize: '1rem', lineHeight: 1.6, marginTop: '1rem' }}>
+              De univibes.nl shop bundelt gezondheid, voeding en wellness met onze coaching-programma's. Geen losse hype, wel zorgvuldig geselecteerd.
+            </p>
+          </motion.div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+            {[
+              { icon: <Pill size={22} strokeWidth={1.5} />, title: 'Gezondheidsproducten', desc: 'Bewezen formules voor dagelijks welzijn.' },
+              { icon: <Sparkles size={22} strokeWidth={1.5} />, title: 'Voedingssupplementen', desc: 'Gericht aanvullen wat je dieet mist.' },
+              { icon: <Salad size={22} strokeWidth={1.5} />, title: 'Voeding & Sport', desc: 'Brandstof voor training, herstel en focus.' },
+              { icon: <Dumbbell size={22} strokeWidth={1.5} />, title: 'Dieet-essentials', desc: 'Praktische staples voor je voedingsplan.' },
+              { icon: <Apple size={22} strokeWidth={1.5} />, title: 'Wellness & Lichaamszorg', desc: 'Verzorging die binnen het systeem past.' },
+              { icon: <BookOpen size={22} strokeWidth={1.5} />, title: 'Coaching & Voedingsadvies', desc: 'Programma\u2019s en plannen op maat.' }
+            ].map((item, i) => (
+              <motion.div key={i} variants={cardHover} initial="rest" whileHover="hover" style={{ padding: '2rem', backgroundColor: colors.bg, border: `1px solid ${colors.border}`, borderRadius: '8px', cursor: 'default', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: colors.primaryLight, color: colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{item.icon}</div>
+                <div>
+                  <h3 style={{ fontSize: '1.0625rem', fontWeight: 600, marginBottom: '0.5rem' }}>{item.title}</h3>
+                  <p style={{ color: colors.textMuted, fontSize: '0.9375rem', lineHeight: 1.6, marginBottom: '1rem' }}>{item.desc}</p>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: colors.primary, fontSize: '0.8125rem', fontWeight: 600 }}>
+                    Bekijk categorie <ArrowRight size={14} />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '3rem', display: 'flex', justifyContent: 'flex-start' }}>
+            <button style={{ padding: '0.875rem 1.5rem', backgroundColor: colors.primary, color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '0.9375rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+              Ontdek de shop <ArrowUpRight size={16} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Unity Cashback */}
+      <section style={{ padding: '8rem 2rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} style={{ marginBottom: '4rem', display: 'flex', flexDirection: 'column', gap: '1rem', '@media (minWidth: 768px)': { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' } }}>
+          <div>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>05 / Unity Cashback</div>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: 700, letterSpacing: '-0.02em', maxWidth: '560px' }}>Wat je investeert in jezelf, krijgt iets terug.</h2>
+          </div>
+          <p style={{ color: colors.textMuted, maxWidth: '380px', fontSize: '1rem', lineHeight: 1.6 }}>
+            Eendracht tegen inflatie. Een eerlijk puntensysteem voor de community.
+          </p>
+        </motion.div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+          {[
+            { num: '01', icon: <ShoppingBag size={22} strokeWidth={1.5} />, title: 'Koop', desc: 'Bestel producten of programma\u2019s via univibes.nl.', progress: 33 },
+            { num: '02', icon: <Coins size={22} strokeWidth={1.5} />, title: 'Spaar punten', desc: 'Punten naar rato van je aankoopbedrag.', progress: 66 },
+            { num: '03', icon: <Wallet size={22} strokeWidth={1.5} />, title: 'Verzilver', desc: 'Korting op je volgende order of cashback uitbetaling.', progress: 100 }
+          ].map((step, i) => (
+            <motion.div key={i} variants={cardHover} initial="rest" whileHover="hover" style={{ padding: '2rem', backgroundColor: colors.bg, border: `1px solid ${colors.border}`, borderRadius: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+                <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '1.25rem', color: colors.border, fontWeight: 400 }}>{step.num}</div>
+                <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: colors.primaryLight, color: colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{step.icon}</div>
+              </div>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '0.75rem' }}>{step.title}</h3>
+              <p style={{ color: colors.textMuted, fontSize: '0.9375rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>{step.desc}</p>
+              <div style={{ height: '4px', borderRadius: '999px', backgroundColor: colors.bgAlt, overflow: 'hidden' }}>
+                <motion.div initial={{ width: 0 }} whileInView={{ width: `${step.progress}%` }} viewport={{ once: true }} transition={{ duration: 0.8, ease: 'easeOut' }} style={{ height: '100%', backgroundColor: colors.primary }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.5rem', fontFamily: '"JetBrains Mono", monospace', fontSize: '0.6875rem', color: colors.textMuted, letterSpacing: '0.05em' }}>
+                <span>+50 PT</span>
+                <span>{step.progress}%</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div style={{ marginTop: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: colors.textMuted, fontSize: '0.875rem' }}>
+          <TrendingUp size={16} color={colors.primary} />
+          <span>Slim sparen. Slim investeren. Eendracht tegen inflatie.</span>
+        </div>
+      </section>
+
+      {/* Het Netwerk */}
+      <section style={{ padding: '8rem 2rem', backgroundColor: colors.bgAlt }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} style={{ marginBottom: '4rem' }}>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>06 / Het Netwerk</div>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: 700, letterSpacing: '-0.02em', maxWidth: '600px' }}>Eén platform, drie verbindingen.</h2>
+            <p style={{ color: colors.textMuted, maxWidth: '560px', fontSize: '1rem', lineHeight: 1.6, marginTop: '1rem' }}>
+              Partners, consulenten en ambassadors vormen samen het weefsel achter univibes.nl. Iedereen wint mee als de community groeit.
+            </p>
+          </motion.div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'center', marginBottom: '4rem' }}>
+            {/* Hub & spoke diagram */}
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <svg width="100%" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" style={{ maxWidth: '420px', height: 'auto', display: 'block' }}>
+                <defs>
+                  <pattern id="grid-net" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill={colors.border} />
+                  </pattern>
+                </defs>
+                <rect width="400" height="320" fill="url(#grid-net)" />
+                <line x1="200" y1="160" x2="80" y2="80" stroke={colors.border} strokeWidth="1" strokeDasharray="4 4" />
+                <line x1="200" y1="160" x2="320" y2="80" stroke={colors.border} strokeWidth="1" strokeDasharray="4 4" />
+                <line x1="200" y1="160" x2="200" y2="280" stroke={colors.border} strokeWidth="1" strokeDasharray="4 4" />
+
+                <g transform="translate(80, 80)">
+                  <circle cx="0" cy="0" r="32" fill={colors.bg} stroke={colors.text} strokeWidth="1.5" />
+                  <text x="0" y="4" textAnchor="middle" fontSize="10" fontFamily='"JetBrains Mono", monospace' fill={colors.text}>PARTNERS</text>
+                </g>
+                <g transform="translate(320, 80)">
+                  <circle cx="0" cy="0" r="32" fill={colors.bg} stroke={colors.text} strokeWidth="1.5" />
+                  <text x="0" y="4" textAnchor="middle" fontSize="9" fontFamily='"JetBrains Mono", monospace' fill={colors.text}>CONSULENTEN</text>
+                </g>
+                <g transform="translate(200, 280)">
+                  <circle cx="0" cy="0" r="32" fill={colors.bg} stroke={colors.text} strokeWidth="1.5" />
+                  <text x="0" y="4" textAnchor="middle" fontSize="10" fontFamily='"JetBrains Mono", monospace' fill={colors.text}>AFFILIATE</text>
+                </g>
+
+                <g transform="translate(200, 160)">
+                  <circle cx="0" cy="0" r="36" fill={colors.primary} />
+                  <text x="0" y="5" textAnchor="middle" fontSize="14" fontFamily='"JetBrains Mono", monospace' fontWeight="700" fill="#fff">V4U</text>
+                </g>
+              </svg>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {[
+                { icon: <Handshake size={20} strokeWidth={1.5} />, title: 'Word Partner', desc: 'Winkels, studio\u2019s, voedingsconsulenten, sportcentra.' },
+                { icon: <Users size={20} strokeWidth={1.5} />, title: 'Word Consulent', desc: 'Zelfstandige coaches en specialisten onder één vlag.' },
+                { icon: <Award size={20} strokeWidth={1.5} />, title: 'Word Ambassador', desc: 'Leden brengen leden — deel mee in de groei.' }
+              ].map((node, i) => (
+                <motion.div key={i} variants={cardHover} initial="rest" whileHover="hover" style={{ padding: '1.5rem', backgroundColor: colors.bg, border: `1px solid ${colors.border}`, borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: colors.primaryLight, color: colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{node.icon}</div>
+                    <div>
+                      <div style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem' }}>{node.title}</div>
+                      <div style={{ color: colors.textMuted, fontSize: '0.875rem', lineHeight: 1.5 }}>{node.desc}</div>
+                    </div>
+                  </div>
+                  <ArrowRight size={18} color={colors.primary} style={{ flexShrink: 0 }} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Events & Catering */}
+      <section style={{ padding: '8rem 2rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} style={{ marginBottom: '3rem' }}>
+          <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>07 / Events</div>
+          <h2 style={{ fontSize: '2.5rem', fontWeight: 700, letterSpacing: '-0.02em', maxWidth: '600px' }}>Een agenda om naartoe te leven.</h2>
+        </motion.div>
+
+        <div style={{ border: `1px solid ${colors.border}`, borderRadius: '8px', overflow: 'hidden' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 1fr 140px', padding: '1rem 1.5rem', backgroundColor: colors.bgAlt, borderBottom: `1px solid ${colors.border}`, fontFamily: '"JetBrains Mono", monospace', fontSize: '0.6875rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em', gap: '1rem' }}>
+            <div>Datum</div>
+            <div>Type</div>
+            <div>Plaats</div>
+            <div style={{ textAlign: 'right' }}>Status</div>
+          </div>
+          {[
+            { date: '15.03.26', type: 'Health-retreat — Mind & Body', place: 'Antwerpen, BE' },
+            { date: '04.05.26', type: 'Seminar — Voeding & Energie', place: 'Rotterdam, NL' },
+            { date: '21.06.26', type: 'Community-bijeenkomst', place: 'Online + Gent' }
+          ].map((e, i, arr) => (
+            <div key={i} style={{ display: 'grid', gridTemplateColumns: '120px 1fr 1fr 140px', padding: '1.25rem 1.5rem', backgroundColor: colors.bg, borderBottom: i === arr.length - 1 ? 'none' : `1px solid ${colors.border}`, alignItems: 'center', fontSize: '0.9375rem', gap: '1rem' }}>
+              <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.8125rem', color: colors.text, fontWeight: 500 }}>{e.date}</div>
+              <div style={{ fontWeight: 600, color: colors.text }}>{e.type}</div>
+              <div style={{ color: colors.textMuted, display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+                <MapPin size={14} /> {e.place}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', backgroundColor: colors.primaryLight, color: colors.primary, fontFamily: '"JetBrains Mono", monospace', fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.05em', borderRadius: '999px', fontWeight: 600 }}>
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: colors.primary }} /> Beschikbaar
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop: '2rem', padding: '1.5rem', backgroundColor: colors.bgAlt, border: `1px solid ${colors.border}`, borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ width: '40px', height: '40px', borderRadius: '8px', backgroundColor: colors.bg, color: colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${colors.border}`, flexShrink: 0 }}>
+            <Utensils size={18} strokeWidth={1.5} />
+          </div>
+          <div style={{ fontSize: '0.9375rem', color: colors.text }}>
+            <span style={{ fontWeight: 600 }}>Eigen catering — KBO geregistreerd.</span>
+            <span style={{ color: colors.textMuted }}> Traiteur voor seminars, retreats, feesten en company events.</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Roadmap */}
+      <section style={{ padding: '8rem 2rem', backgroundColor: colors.bgAlt }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} style={{ marginBottom: '4rem' }}>
+            <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>08 / Roadmap</div>
+            <h2 style={{ fontSize: '2.5rem', fontWeight: 700, letterSpacing: '-0.02em', maxWidth: '600px' }}>De reis vooruit.</h2>
+            <p style={{ color: colors.textMuted, maxWidth: '560px', fontSize: '1rem', lineHeight: 1.6, marginTop: '1rem' }}>
+              Univibes.nl groeit in fasen — bewust, gefundeerd, zonder shortcuts.
+            </p>
+          </motion.div>
+
+          <div style={{ position: 'relative' }}>
+            <div style={{ position: 'absolute', top: '11px', left: '11px', right: '11px', height: '1px', backgroundColor: colors.border }} />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '2rem', position: 'relative' }}>
+              {[
+                { phase: 'Fase 1', status: 'Live', title: 'Lifestyle Coaching', desc: 'Mentaal, fysiek, voeding, sport, longevity.', active: true },
+                { phase: 'Fase 2', status: 'Q3 2026', title: 'Shop & Cashback', desc: 'Webshop met Unity-puntensysteem.', active: false },
+                { phase: 'Fase 3', status: 'Q4 2026', title: 'Netwerk & Affiliate', desc: 'Partners, consulenten en ambassadors.', active: false },
+                { phase: 'Fase 4', status: '2027', title: 'Events & Catering', desc: 'Seminars, retreats en eigen traiteur.', active: false },
+                { phase: 'Fase 5', status: 'Later', title: 'Tools & Community', desc: 'App, podcast en community-platform.', active: false }
+              ].map((f, i) => (
+                <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08, ease: 'easeOut' }} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', backgroundColor: f.active ? colors.primary : colors.bg, border: `2px solid ${f.active ? colors.primary : colors.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', zIndex: 1 }}>
+                    {f.active && <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#fff' }} />}
+                  </div>
+                  <div>
+                    <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.6875rem', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>{f.phase}</div>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', backgroundColor: f.active ? colors.primaryLight : colors.bg, color: f.active ? colors.primary : colors.textMuted, border: `1px solid ${f.active ? colors.primary : colors.border}`, fontFamily: '"JetBrains Mono", monospace', fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.05em', borderRadius: '999px', fontWeight: 600, marginBottom: '0.875rem' }}>
+                      {f.status}
+                    </span>
+                    <h3 style={{ fontSize: '1.0625rem', fontWeight: 600, marginBottom: '0.5rem' }}>{f.title}</h3>
+                    <p style={{ color: colors.textMuted, fontSize: '0.875rem', lineHeight: 1.6 }}>{f.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing / CTA */}
       <section style={{ padding: '4rem 2rem 8rem', maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ backgroundColor: colors.text, color: colors.bg, borderRadius: '16px', padding: '4rem', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
@@ -320,7 +569,7 @@ export function V4UMethod() {
             <div>
               <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.75rem', color: colors.text, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem', fontWeight: 600 }}>Contact</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <a href="https://vforunity.be" style={{ color: colors.textMuted, textDecoration: 'none', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>vforunity.be <ArrowUpRight size={12} /></a>
+                <a href="https://univibes.nl" style={{ color: colors.textMuted, textDecoration: 'none', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>univibes.nl <ArrowUpRight size={12} /></a>
                 <a href="#" style={{ color: colors.textMuted, textDecoration: 'none', fontSize: '0.875rem' }}>Instagram</a>
                 <a href="#" style={{ color: colors.textMuted, textDecoration: 'none', fontSize: '0.875rem' }}>LinkedIn</a>
               </div>
