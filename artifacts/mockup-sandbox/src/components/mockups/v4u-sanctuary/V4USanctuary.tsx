@@ -78,7 +78,7 @@ export function V4USanctuary() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease: easing }} style={{ flex: '1 1 500px', height: '70vh', position: 'relative' }}>
-            <img src={`${import.meta.env.BASE_URL}v4u-hero.png`} alt="V4U Sanctuary" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
+            <img src={`${import.meta.env.BASE_URL}/v4u-hero.png`} alt="V4U Sanctuary" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
           </motion.div>
 
         </div>
@@ -90,7 +90,7 @@ export function V4USanctuary() {
           
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} style={{ flex: '1 1 400px' }}>
             <div style={{ position: 'relative', paddingBottom: '120%' }}>
-              <img src={`${import.meta.env.BASE_URL}v4u-founder.png`} alt="Founder" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
+              <img src={`${import.meta.env.BASE_URL}/v4u-founder.png`} alt="Founder" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
             </div>
           </motion.div>
 

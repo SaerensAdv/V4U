@@ -57,7 +57,7 @@ export function V4UTogether() {
           
           <motion.div initial="hidden" animate="visible" variants={fadeUp} style={{ flex: '1 1 400px', position: 'relative' }}>
             <div style={{ position: 'relative', borderRadius: '32px', overflow: 'hidden', boxShadow: `0 30px 60px -30px ${colors.accent}40`, aspectRatio: '3/4' }}>
-              <img src={`${import.meta.env.BASE_URL}v4u-founder.png`} alt="Founder" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={`${import.meta.env.BASE_URL}/v4u-founder.png`} alt="Founder" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             {/* Soft decorative element */}
             <div style={{ position: 'absolute', bottom: '-1.5rem', right: '-1.5rem', backgroundColor: colors.cream, padding: '1rem 1.5rem', borderRadius: '24px', boxShadow: `0 10px 30px -10px ${colors.text}20`, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -155,7 +155,7 @@ export function V4UTogether() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4rem', alignItems: 'center' }}>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ flex: '1 1 400px' }}>
             <div style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', aspectRatio: '4/3', boxShadow: `0 30px 60px -30px ${colors.text}30` }}>
-              <img src={`${import.meta.env.BASE_URL}v4u-tea.png`} alt="Warm tea" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={`${import.meta.env.BASE_URL}/v4u-tea.png`} alt="Warm tea" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           </motion.div>
 

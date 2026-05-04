@@ -90,7 +90,7 @@ export function V4UMove() {
       {/* Hero */}
       <section style={{ backgroundColor: colors.blue, color: colors.white, position: 'relative', overflow: 'hidden', padding: '12rem 5% 6rem' }}>
         <div style={{ position: 'absolute', right: 0, bottom: 0, width: '50%', height: '100%', zIndex: 0, opacity: 0.8, mixBlendMode: 'luminosity' }}>
-          <img src={`\${import.meta.env.BASE_URL}v4u-hero.png`} alt="Momentum" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'left center' }} />
+          <img src={`${import.meta.env.BASE_URL}/v4u-hero.png`} alt="Momentum" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'left center' }} />
           <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to right, \${colors.blue} 0%, transparent 100%)` }} />
         </div>
 

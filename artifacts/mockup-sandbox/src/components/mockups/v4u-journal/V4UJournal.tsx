@@ -70,7 +70,7 @@ export function V4UJournal() {
           style={{ position: 'absolute', right: '5%', top: '15vh', width: '45vw', height: '70vh', zIndex: 1 }}
         >
           <img 
-            src={`${import.meta.env.BASE_URL}v4u-cover.png`} 
+            src={`${import.meta.env.BASE_URL}/v4u-cover.png`} 
             alt="V for Unity Cover" 
             style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
           />
@@ -115,7 +115,7 @@ export function V4UJournal() {
         
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '6rem' }}>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} style={{ flex: '1 1 400px' }}>
-            <img src={`${import.meta.env.BASE_URL}v4u-founder.png`} alt="Founder" style={{ width: '100%', height: 'auto', aspectRatio: '3/4', objectFit: 'cover' }} />
+            <img src={`${import.meta.env.BASE_URL}/v4u-founder.png`} alt="Founder" style={{ width: '100%', height: 'auto', aspectRatio: '3/4', objectFit: 'cover' }} />
             <div style={{ marginTop: '1rem', borderTop: `1px solid ${colors.charcoal}40`, paddingTop: '0.5rem', display: 'flex', justifyContent: 'space-between', fontFamily: '"Karla", sans-serif', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
               <span>Oprichter, V4U</span>
               <span style={{ fontStyle: 'italic', fontFamily: '"Lora", serif', textTransform: 'none', fontSize: '0.8rem' }}>Antwerpen</span>
@@ -196,13 +196,13 @@ export function V4UJournal() {
         <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem', alignItems: 'center' }}>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ gridColumn: '1 / span 5' }}>
-              <img src={`${import.meta.env.BASE_URL}v4u-essay-1.png`} alt="Forest" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }} />
+              <img src={`${import.meta.env.BASE_URL}/v4u-essay-1.png`} alt="Forest" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }} />
               <div style={{ marginTop: '1rem', borderTop: `1px solid ${colors.charcoal}20`, paddingTop: '0.5rem', fontFamily: '"Karla", sans-serif', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Fig. 1 — De ruimte opzoeken.
               </div>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ gridColumn: '7 / span 6' }}>
-              <img src={`${import.meta.env.BASE_URL}v4u-essay-2.png`} alt="Journal" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }} />
+              <img src={`${import.meta.env.BASE_URL}/v4u-essay-2.png`} alt="Journal" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }} />
               <div style={{ marginTop: '1rem', borderTop: `1px solid ${colors.charcoal}20`, paddingTop: '0.5rem', fontFamily: '"Karla", sans-serif', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Fig. 2 — Reflectie als praktijk.
               </div>
@@ -210,7 +210,7 @@ export function V4UJournal() {
           </div>
           
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} style={{ width: '50%', margin: '8rem auto 0 auto' }}>
-            <img src={`${import.meta.env.BASE_URL}v4u-essay-3.png`} alt="Window" style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover' }} />
+            <img src={`${import.meta.env.BASE_URL}/v4u-essay-3.png`} alt="Window" style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover' }} />
             <div style={{ marginTop: '1rem', borderTop: `1px solid ${colors.charcoal}20`, paddingTop: '0.5rem', fontFamily: '"Karla", sans-serif', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
               Fig. 3 — Een nieuw perspectief.
             </div>
