@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/spiritual-coach/"
+title = "Spiritual Coach"
+version = "1.0.0"
+id = "artifacts/spiritual-coach"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/spiritual-coach/" ]
+localPort = 21112
+
+[services.development]
+run = "pnpm --filter @workspace/spiritual-coach run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spiritual-coach", "run", "build" ]
+publicDir = "artifacts/spiritual-coach/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21112"
+BASE_PATH = "/spiritual-coach/"

@@ -24,3 +24,9 @@ id = "aJCoq031C-J0PeGCdekCn"
 uri = "file://artifacts/life-coach/public/coach.png"
 type = "image"
 title = "Warm coach portrait"
+
+[[generated]]
+id = "DmVz081wRFvQUVK3OG30z"
+uri = "file://artifacts/spiritual-coach/public/hero.png"
+type = "image"
+title = "meditating under cosmic sky"
