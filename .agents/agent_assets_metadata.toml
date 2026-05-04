@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "ihQuycoeIZUUDjPF6w2Rj"
+uri = "file://artifacts/coaching-landing/public/hero.png"
+type = "image"
+title = "luxurious private advisory office"
