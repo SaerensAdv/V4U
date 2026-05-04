@@ -136,7 +136,7 @@ export function BusinessCoach() {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative hidden lg:block">
             <div className="absolute inset-0 bg-gradient-to-tr from-gray-900/20 to-transparent z-10" />
             <img 
-              src="/business-coach-hero.png" 
+              src={`${import.meta.env.BASE_URL}business-coach-hero.png`} 
               alt="Executive consulting meeting" 
               className="w-full h-[600px] object-cover"
               style={{ border: `1px solid ${THEME.border}` }}

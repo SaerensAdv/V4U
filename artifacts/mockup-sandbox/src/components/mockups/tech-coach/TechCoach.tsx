@@ -204,7 +204,7 @@ export function TechCoach() {
             }}
           >
             <img 
-              src="/tech-coach-hero.png" 
+              src={`${import.meta.env.BASE_URL}tech-coach-hero.png`} 
               alt="System Architecture" 
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               onError={(e) => {

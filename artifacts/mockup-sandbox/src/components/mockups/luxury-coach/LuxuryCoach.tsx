@@ -45,7 +45,7 @@ export function LuxuryCoach() {
       {/* Hero */}
       <section style={{ position: 'relative', height: '100vh', display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-          <img src="/luxury-hero.png" alt="Luxury Wellness" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
+          <img src={`${import.meta.env.BASE_URL}luxury-hero.png`} alt="Luxury Wellness" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div style={{ position: 'absolute', inset: 0, backgroundColor: colors.bg, opacity: 0.6, mixBlendMode: 'multiply' }} />
           <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to bottom, transparent 0%, ${colors.bg} 100%)`, opacity: 0.8 }} />
         </div>
@@ -118,7 +118,7 @@ export function LuxuryCoach() {
       {/* About */}
       <section style={{ padding: '0', backgroundColor: colors.lightBg, display: 'flex', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 500px', minHeight: '600px', position: 'relative' }}>
-          <img src="/luxury-portrait.png" alt="Coach Portrait" style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }} />
+          <img src={`${import.meta.env.BASE_URL}luxury-portrait.png`} alt="Coach Portrait" style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }} />
         </div>
         <div style={{ flex: '1 1 500px', padding: '8rem 5%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} style={{ maxWidth: '500px', margin: '0 auto' }}>

@@ -65,7 +65,7 @@ export function RebelCoach() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex flex-col justify-center px-6 md:px-12 py-20 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-40">
-          <img src="/rebel-hero.png" alt="Rebel Coach" className="w-full h-full object-cover object-center" />
+          <img src={`${import.meta.env.BASE_URL}rebel-hero.png`} alt="Rebel Coach" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 0%, ${colors.bg} 100%)` }}></div>
           <div className="absolute inset-0" style={{ background: `linear-gradient(to right, ${colors.bg} 0%, transparent 100%)` }}></div>
         </div>
