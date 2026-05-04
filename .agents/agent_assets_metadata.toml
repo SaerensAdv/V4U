@@ -30,3 +30,45 @@ id = "DmVz081wRFvQUVK3OG30z"
 uri = "file://artifacts/spiritual-coach/public/hero.png"
 type = "image"
 title = "meditating under cosmic sky"
+
+[[generated]]
+id = "KjJ0io6DvGUv6pXZcqRcs"
+uri = "file://artifacts/mockup-sandbox/public/business-coach-hero.png"
+type = "image"
+title = "executive coaching modern office"
+
+[[generated]]
+id = "CxLp579UIQrH1dk_s_kX2"
+uri = "file://artifacts/mockup-sandbox/public/rebel-hero.png"
+type = "image"
+title = "Moody rebellious black and white individual"
+
+[[generated]]
+id = "Daa8lGER5EzXZ7DLKKxYU"
+uri = "file://artifacts/mockup-sandbox/public/luxury-hero.png"
+type = "image"
+title = "Luxury hero woman in retreat"
+
+[[generated]]
+id = "tsOKcneBNQS9cSblXrvPB"
+uri = "file://artifacts/mockup-sandbox/public/luxury-portrait.png"
+type = "image"
+title = "Warm professional coach portrait"
+
+[[generated]]
+id = "sYOb413lwkof2ifErwVz3"
+uri = "file://artifacts/mockup-sandbox/src/assets/images/nature-hero.png"
+type = "image"
+title = "Lush forest landscape"
+
+[[generated]]
+id = "BYFvAjo-YkBvqT_cvDqU5"
+uri = "file://artifacts/mockup-sandbox/src/assets/images/nature-coach.png"
+type = "image"
+title = "Coach in nature"
+
+[[generated]]
+id = "pTF9vwnuMzmEGQ2QUWRyy"
+uri = "file://artifacts/mockup-sandbox/public/tech-coach-hero.png"
+type = "image"
+title = "dark abstract tech futuristic background"
