@@ -248,7 +248,6 @@ const V4UPlatform: React.FC = () => {
   return (
     <div className="v4up" style={{ minHeight: '100vh' }}>
       <style>{FONTS}</style>
-
       {/* ───────── NAV ───────── */}
       <nav style={{
         position: 'sticky', top: 0, zIndex: 50, background: c.bone + 'EE', backdropFilter: 'blur(8px)',
@@ -270,22 +269,19 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </nav>
-
       {/* ───────── HERO ───────── */}
       <section style={{ padding: '80px 32px 120px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 80, alignItems: 'center' }}>
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div variants={fadeUp} className="v4up-pill" style={{ marginBottom: 28 }}>
-              <CircleDot size={12} color={c.tang} /> <span className="v4up-mono" style={{ fontSize: 11, letterSpacing: '0.15em' }}>UNIVIBES.NL · EEN PLATFORM IN OPBOUW · 6 PIJLERS</span>
+              <CircleDot size={12} color={c.tang} /> <span className="v4up-mono" style={{ fontSize: 11, letterSpacing: '0.15em' }}>V for Unity</span>
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="v4up-display" style={{ fontSize: 'clamp(48px, 6vw, 84px)', marginBottom: 28 }}>
               Een lifestyle-platform voor wie de <span className="v4up-italic" style={{ color: c.sage }}>cyclus</span> wil doorbreken.
             </motion.h1>
 
-            <motion.p variants={fadeUp} style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
-              Univibes.nl bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
-            </motion.p>
+            <motion.p variants={fadeUp} style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>Vforunity.com bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.</motion.p>
 
             <motion.div variants={fadeUp} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>
               <a href={BEVESTIGING_URL} className="v4up-btn v4up-btn-primary">Word lid <ArrowRight size={16} /></a>
@@ -311,7 +307,6 @@ const V4UPlatform: React.FC = () => {
           </motion.div>
         </div>
       </section>
-
       {/* ───────── MANIFESTO MARQUEE ───────── */}
       <section style={{ background: c.ink, color: c.bone, padding: '24px 0', borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
         <div className="v4up-marquee">
@@ -335,7 +330,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── PHILOSOPHY (V·4·UNITY) ───────── */}
       <section style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 80 }}>
@@ -360,7 +354,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── HET ECOSYSTEEM (6 cards) ───────── */}
       <section id="platform" style={{ background: c.boneDeep, padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -403,7 +396,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── FOUNDER (small) ───────── */}
       <section style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 980, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 56, alignItems: 'center' }}>
@@ -429,9 +421,7 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 32px' }}><div className="v4up-divider" /></div>
-
       {/* ───────── PIJLER 01: COACHING ───────── */}
       <section id="coaching" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -466,7 +456,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── PIJLER 02: WEBSHOP ───────── */}
       <section id="shop" style={{ background: c.ink, color: c.bone, padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -506,7 +495,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── PIJLER 03: CASHBACK ───────── */}
       <section id="cashback" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -563,7 +551,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── PIJLER 04: NETWERK ───────── */}
       <section id="netwerk" style={{ background: c.sageDeep, color: c.bone, padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -599,7 +586,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── PIJLER 05: EVENTS & CATERING ───────── */}
       <section id="events" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -645,7 +631,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── PIJLER 06: TOOLS & PODCAST ───────── */}
       <section id="tools" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -679,7 +664,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── DE ROADMAP (overzicht, geen pijler) ───────── */}
       <section id="roadmap" style={{ background: c.boneDeep, padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -718,7 +702,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── MEMBERSHIP TIERS ───────── */}
       <section id="word-lid" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -776,7 +759,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── FAQ-LITE ───────── */}
       <section style={{ background: c.boneDeep, padding: '120px 32px' }}>
         <div style={{ maxWidth: 880, margin: '0 auto' }}>
@@ -801,7 +783,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── FINAL CTA ───────── */}
       <section style={{ background: c.ink, color: c.bone, padding: '140px 32px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 30%, ${c.sage}33, transparent 60%), radial-gradient(circle at 80% 70%, ${c.tang}22, transparent 50%)` }} />
@@ -819,7 +800,6 @@ const V4UPlatform: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* ───────── FOOTER ───────── */}
       <footer style={{ background: c.warm, color: c.bone, padding: '80px 32px 40px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>

@@ -12,12 +12,9 @@ export default function Home() {
   return (
     <div className="min-h-[100dvh] w-full flex items-center justify-center p-6 sm:p-12 relative overflow-hidden bg-background">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,_hsl(var(--accent))_0%,_transparent_60%)] opacity-30 pointer-events-none" />
-      
       <div className="max-w-2xl w-full relative z-10">
         <div className="mb-12 flex flex-col gap-4">
-          <div className="font-mono text-xs tracking-[0.18em] text-primary uppercase">
-            V4U · UNIVIBES.NL
-          </div>
+          <div className="font-mono text-xs tracking-[0.18em] text-primary uppercase">V4U · V 4 unity</div>
           <h1 className="font-serif text-5xl sm:text-7xl leading-[1.05] tracking-tight">
             Klant-bevestigings<wbr/>formulier
           </h1>
