@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "ihQuycoeIZUUDjPF6w2Rj"
@@ -120,3 +119,9 @@ id = "GDEZI776VBgHLLGg9c_2M"
 uri = "file://artifacts/mockup-sandbox/public/v4u-essay-3.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "5WuM9Gp2IGQw-VJ0kzDRs"
+uri = "file://docs/v4u/05-scope-of-work.md"
+type = "text"
+title = "Scope of Work — V4U Platform · Fase 1"

@@ -1,7 +1,7 @@
 # V4U / V for Unity — Documentatie
 
 Dit is de werkmap met alle inhoudelijke en operationele documentatie voor het
-V4U / V for Unity platform (`vforunity.com`).
+V4U / V for Unity platform (`vforunity.be`).
 
 Deze docs vormen de **bron van waarheid** waarop de website later gebouwd wordt.
 Lees ze in de volgorde van de bestandsnamen — de prefixes (`00-`, `10-`, …)
@@ -13,10 +13,10 @@ geven de leesvolgorde.
 
 | Lezer | Wat lees je eerst |
 |---|---|
-| **Klant / opdrachtgever** | `00-foundation.md` (visie + besluiten in 1 doc) → daarna de pijlers die voor jou belangrijk zijn |
+| **Klant / opdrachtgever** | `05-scope-of-work.md` (commerciële afspraken) → `00-foundation.md` (visie + besluiten) → daarna de pijlers die voor jou belangrijk zijn |
 | **Bouw-team** | `00-foundation.md` → `10-sitemap.md` → `20-design-system.md` → per pagina/pijler |
 | **Copywriter** | `30-tone-and-copy.md` → `40-pages/*` → `50-pillars/*/copy.md` |
-| **Nieuwe agent / nieuwe samenwerker** | Hier (README) → `00-foundation.md` |
+| **Nieuwe agent / nieuwe samenwerker** | Hier (README) → `05-scope-of-work.md` → `00-foundation.md` |
 
 ---
 
@@ -26,6 +26,7 @@ geven de leesvolgorde.
 docs/v4u/
   README.md                       ← je leest het nu
   00-foundation.md                ← master: visie, besluiten, fasering
+  05-scope-of-work.md             ← commercieel kader Fase 1 (€1.500 forfait, scope, vervolgwerk)
   10-sitemap.md                   ← URL-structuur fase A → B → C
   20-design-system.md             ← palette, typografie, componenten, tokens
   30-tone-and-copy.md             ← stem, do's en don'ts, microcopy-bibliotheek
@@ -51,8 +52,8 @@ docs/v4u/
     2026-05-05-foundation-en-coaching.md
 ```
 
-> **Status nu:** `README.md`, `00-foundation.md`, en het eerste
-> klant-bevestigingsformulier bestaan.
+> **Status nu:** `README.md`, `00-foundation.md`, `05-scope-of-work.md`,
+> en het eerste klant-bevestigingsformulier bestaan.
 > De andere bestanden worden één voor één uitgewerkt via mini-brainstorms.
 > Volgorde van pijler-brainstorms: Coaching → Cashback → Webshop → Netwerk → Events → Tools.
 >
