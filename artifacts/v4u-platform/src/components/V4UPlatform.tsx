@@ -826,7 +826,7 @@ const V4UPlatform: React.FC = () => {
             ))}
           </div>
           <div style={{ paddingTop: 32, borderTop: `1px solid rgba(246,241,232,0.1)`, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, fontSize: 12, color: c.bone + '88' }}>
-            <span>© 2026 V for Unity · univibes.nl · Alle rechten voorbehouden</span>
+            <span>© 2026 V for Unity · Alle rechten voorbehouden</span>
             <span className="v4up-mono" style={{ letterSpacing: '0.15em' }}>VERWEVEN · STABIEL · SAMEN</span>
           </div>
         </div>

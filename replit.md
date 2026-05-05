@@ -52,6 +52,15 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 - Bone `#F6F1E8`, Ink `#0E1014`, Sage `#3F5E50`, Tangerine `#E8763C`
 - Type: Instrument Serif (display) · Geist (body) · JetBrains Mono (eyebrows)
 
+### Theme exploration (canvas)
+
+V4U Platform staat in 3 themavarianten naast elkaar op de canvas (groep `v4u-platform/` in mockup-sandbox) zodat de klant een richting kan kiezen:
+- `V4UPlatform.tsx` — Current: bone + sage + tangerine, Instrument Serif (komt overeen met live `v4u-platform` artifact)
+- `V4UStudio.tsx` — Editorial light gallery: off-white + forest green + copper, Fraunces serif, vierkante knoppen
+- `V4UTwilight.tsx` — Nocturnal dark: aubergine + champagne + soft gold, Cormorant Garamond italic, gouden pill-knoppen
+
+Alle drie self-contained (CSS via `useEffect`, unieke class-prefixes `v4up-` / `v4us-` / `v4ut-`, unieke keyframe-namen) — collision-free side-by-side. Identieke 9 secties + Dutch copy; alleen thema/typografie/sfeer verschilt. Wanneer klant kiest: porten naar `artifacts/v4u-platform/src/components/V4UPlatform.tsx` (productieversie met anchor-CTA naar bevestigingsformulier).
+
 ### V4U docs
 
 - `docs/v4u/README.md` — index
