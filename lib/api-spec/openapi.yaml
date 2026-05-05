@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: bevestigingen
+    description: V4U klant-bevestigingsformulier inzendingen
 paths:
   /healthz:
     get:
@@ -24,6 +26,122 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /v4u-bevestigingen:
+    post:
+      operationId: createBevestiging
+      tags: [bevestigingen]
+      summary: Submit a klant-bevestiging form (public)
+      description: Public endpoint for clients to submit their completed confirmation form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBevestigingBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BevestigingSummary"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    get:
+      operationId: listBevestigingen
+      tags: [bevestigingen]
+      summary: List all submissions (admin)
+      description: Admin-only endpoint to list all submitted forms. Requires X-Admin-Token header.
+      parameters:
+        - name: X-Admin-Token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bevestiging"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /v4u-bevestigingen/{id}:
+    get:
+      operationId: getBevestiging
+      tags: [bevestigingen]
+      summary: Get a single submission (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: X-Admin-Token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Submission detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bevestiging"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteBevestiging
+      tags: [bevestigingen]
+      summary: Delete a submission (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: X-Admin-Token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +151,68 @@ components:
           type: string
       required:
         - status
-
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    CreateBevestigingBody:
+      type: object
+      properties:
+        naam:
+          type: ["string", "null"]
+        functie:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        filledQuestions:
+          type: string
+        totalQuestions:
+          type: string
+        answers:
+          type: object
+          additionalProperties: true
+      required:
+        - filledQuestions
+        - totalQuestions
+        - answers
+    BevestigingSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        submittedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - submittedAt
+    Bevestiging:
+      type: object
+      properties:
+        id:
+          type: integer
+        naam:
+          type: ["string", "null"]
+        functie:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        filledQuestions:
+          type: string
+        totalQuestions:
+          type: string
+        answers:
+          type: object
+          additionalProperties: true
+        submittedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - filledQuestions
+        - totalQuestions
+        - answers
+        - submittedAt

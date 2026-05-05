@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./apiError";
+export * from "./bevestiging";
+export * from "./bevestigingAnswers";
+export * from "./bevestigingSummary";
+export * from "./createBevestigingBody";
+export * from "./createBevestigingBodyAnswers";
 export * from "./healthStatus";

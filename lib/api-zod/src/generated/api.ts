@@ -14,3 +14,71 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Public endpoint for clients to submit their completed confirmation form
+ * @summary Submit a klant-bevestiging form (public)
+ */
+export const CreateBevestigingBody = zod.object({
+  naam: zod.string().nullish(),
+  functie: zod.string().nullish(),
+  email: zod.string().nullish(),
+  filledQuestions: zod.string(),
+  totalQuestions: zod.string(),
+  answers: zod.record(zod.string(), zod.unknown()),
+});
+
+/**
+ * Admin-only endpoint to list all submitted forms. Requires X-Admin-Token header.
+ * @summary List all submissions (admin)
+ */
+export const ListBevestigingenHeader = zod.object({
+  "X-Admin-Token": zod.string(),
+});
+
+export const ListBevestigingenResponseItem = zod.object({
+  id: zod.number(),
+  naam: zod.string().nullish(),
+  functie: zod.string().nullish(),
+  email: zod.string().nullish(),
+  filledQuestions: zod.string(),
+  totalQuestions: zod.string(),
+  answers: zod.record(zod.string(), zod.unknown()),
+  submittedAt: zod.coerce.date(),
+});
+export const ListBevestigingenResponse = zod.array(
+  ListBevestigingenResponseItem,
+);
+
+/**
+ * @summary Get a single submission (admin)
+ */
+export const GetBevestigingParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetBevestigingHeader = zod.object({
+  "X-Admin-Token": zod.string(),
+});
+
+export const GetBevestigingResponse = zod.object({
+  id: zod.number(),
+  naam: zod.string().nullish(),
+  functie: zod.string().nullish(),
+  email: zod.string().nullish(),
+  filledQuestions: zod.string(),
+  totalQuestions: zod.string(),
+  answers: zod.record(zod.string(), zod.unknown()),
+  submittedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a submission (admin)
+ */
+export const DeleteBevestigingParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteBevestigingHeader = zod.object({
+  "X-Admin-Token": zod.string(),
+});

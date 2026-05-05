@@ -5,18 +5,27 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ApiError,
+  Bevestiging,
+  BevestigingSummary,
+  CreateBevestigingBody,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +108,337 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Public endpoint for clients to submit their completed confirmation form
+ * @summary Submit a klant-bevestiging form (public)
+ */
+export const getCreateBevestigingUrl = () => {
+  return `/api/v4u-bevestigingen`;
+};
+
+export const createBevestiging = async (
+  createBevestigingBody: CreateBevestigingBody,
+  options?: RequestInit,
+): Promise<BevestigingSummary> => {
+  return customFetch<BevestigingSummary>(getCreateBevestigingUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(createBevestigingBody),
+  });
+};
+
+export const getCreateBevestigingMutationOptions = <
+  TError = ErrorType<ApiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createBevestiging>>,
+    TError,
+    { data: BodyType<CreateBevestigingBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createBevestiging>>,
+  TError,
+  { data: BodyType<CreateBevestigingBody> },
+  TContext
+> => {
+  const mutationKey = ["createBevestiging"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createBevestiging>>,
+    { data: BodyType<CreateBevestigingBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return createBevestiging(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateBevestigingMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createBevestiging>>
+>;
+export type CreateBevestigingMutationBody = BodyType<CreateBevestigingBody>;
+export type CreateBevestigingMutationError = ErrorType<ApiError>;
+
+/**
+ * @summary Submit a klant-bevestiging form (public)
+ */
+export const useCreateBevestiging = <
+  TError = ErrorType<ApiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createBevestiging>>,
+    TError,
+    { data: BodyType<CreateBevestigingBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createBevestiging>>,
+  TError,
+  { data: BodyType<CreateBevestigingBody> },
+  TContext
+> => {
+  return useMutation(getCreateBevestigingMutationOptions(options));
+};
+
+/**
+ * Admin-only endpoint to list all submitted forms. Requires X-Admin-Token header.
+ * @summary List all submissions (admin)
+ */
+export const getListBevestigingenUrl = () => {
+  return `/api/v4u-bevestigingen`;
+};
+
+export const listBevestigingen = async (
+  options?: RequestInit,
+): Promise<Bevestiging[]> => {
+  return customFetch<Bevestiging[]>(getListBevestigingenUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListBevestigingenQueryKey = () => {
+  return [`/api/v4u-bevestigingen`] as const;
+};
+
+export const getListBevestigingenQueryOptions = <
+  TData = Awaited<ReturnType<typeof listBevestigingen>>,
+  TError = ErrorType<ApiError>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listBevestigingen>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListBevestigingenQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof listBevestigingen>>
+  > = ({ signal }) => listBevestigingen({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listBevestigingen>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListBevestigingenQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listBevestigingen>>
+>;
+export type ListBevestigingenQueryError = ErrorType<ApiError>;
+
+/**
+ * @summary List all submissions (admin)
+ */
+
+export function useListBevestigingen<
+  TData = Awaited<ReturnType<typeof listBevestigingen>>,
+  TError = ErrorType<ApiError>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listBevestigingen>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListBevestigingenQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get a single submission (admin)
+ */
+export const getGetBevestigingUrl = (id: number) => {
+  return `/api/v4u-bevestigingen/${id}`;
+};
+
+export const getBevestiging = async (
+  id: number,
+  options?: RequestInit,
+): Promise<Bevestiging> => {
+  return customFetch<Bevestiging>(getGetBevestigingUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetBevestigingQueryKey = (id: number) => {
+  return [`/api/v4u-bevestigingen/${id}`] as const;
+};
+
+export const getGetBevestigingQueryOptions = <
+  TData = Awaited<ReturnType<typeof getBevestiging>>,
+  TError = ErrorType<ApiError>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getBevestiging>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetBevestigingQueryKey(id);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getBevestiging>>> = ({
+    signal,
+  }) => getBevestiging(id, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!id,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getBevestiging>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetBevestigingQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getBevestiging>>
+>;
+export type GetBevestigingQueryError = ErrorType<ApiError>;
+
+/**
+ * @summary Get a single submission (admin)
+ */
+
+export function useGetBevestiging<
+  TData = Awaited<ReturnType<typeof getBevestiging>>,
+  TError = ErrorType<ApiError>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getBevestiging>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetBevestigingQueryOptions(id, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Delete a submission (admin)
+ */
+export const getDeleteBevestigingUrl = (id: number) => {
+  return `/api/v4u-bevestigingen/${id}`;
+};
+
+export const deleteBevestiging = async (
+  id: number,
+  options?: RequestInit,
+): Promise<void> => {
+  return customFetch<void>(getDeleteBevestigingUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteBevestigingMutationOptions = <
+  TError = ErrorType<ApiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteBevestiging>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteBevestiging>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["deleteBevestiging"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteBevestiging>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteBevestiging(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteBevestigingMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteBevestiging>>
+>;
+
+export type DeleteBevestigingMutationError = ErrorType<ApiError>;
+
+/**
+ * @summary Delete a submission (admin)
+ */
+export const useDeleteBevestiging = <
+  TError = ErrorType<ApiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteBevestiging>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteBevestiging>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getDeleteBevestigingMutationOptions(options));
+};
