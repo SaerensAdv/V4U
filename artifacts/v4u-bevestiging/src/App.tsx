@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Formulier from "@/pages/formulier";
 import Overzicht from "@/pages/overzicht";
+import Admin from "@/pages/admin";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/formulier" component={Formulier} />
       <Route path="/overzicht" component={Overzicht} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -32,9 +32,20 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 
 ### Active artifacts
 
-- `artifacts/api-server` — scaffold (no V4U routes yet)
-- `artifacts/mockup-sandbox` — canvas + V4U Platform v6 mockup at `src/components/mockups/v4u-platform/V4UPlatform.tsx`
-- `artifacts/v4u-bevestiging` — Dutch client confirmation form (react-vite, no backend, localStorage-only). All 27 questions from `docs/v4u/_klant-bevestiging/2026-05-05-foundation-en-coaching.md`. Routes: `/`, `/formulier`, `/overzicht`. Three submit actions on `/overzicht`: print-to-PDF, copy markdown to clipboard, mailto.
+- `artifacts/api-server` — Express API. V4U routes mounted at `/api/v4u-bevestigingen` (POST publiek, GET list/by-id + DELETE admin-only via `X-Admin-Token` header → timing-safe vs `V4U_ADMIN_PASSWORD`).
+- `artifacts/mockup-sandbox` — canvas + V4U Platform v6 mockup at `src/components/mockups/v4u-platform/V4UPlatform.tsx`. NB: `v4u-together` mockup heeft een preexisting framer-motion `Easing` typing-error; raakt productiecode niet.
+- `artifacts/v4u-bevestiging` — Dutch client confirmation form (react-vite). 27 vragen uit `docs/v4u/_klant-bevestiging/2026-05-05-foundation-en-coaching.md`. Routes: `/`, `/formulier`, `/overzicht`, `/admin`. Op `/overzicht`: primaire knop **"Verstuur naar V4U"** (POST naar API → DB). Backups: print-to-PDF, copy markdown, mailto. Admin-pagina toont alle inzendingen met expand/delete/JSON-download.
+- `artifacts/v4u-platform` — V6 platform mockup als echte website (`/`). Alle 9 CTA-knoppen linken naar `/v4u-bevestiging/` zodat de klant via één hand-off het formulier opent.
+
+### Database
+
+- `bevestigingen` tabel in `lib/db/src/schema/bevestigingen.ts` — id (serial), naam, functie, email, filledQuestions, totalQuestions, answers (jsonb), submittedAt.
+
+### Klant hand-off (twee links)
+
+1. Design preview — `/` (v4u-platform)
+2. Bevestigingsformulier — `/v4u-bevestiging/`
+3. Founder admin — `/v4u-bevestiging/admin` (wachtwoord = `V4U_ADMIN_PASSWORD` secret)
 
 ### Brand tokens (V4U)
 

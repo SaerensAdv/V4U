@@ -2,12 +2,58 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useFormStore } from "@/store/useFormStore";
 import { sections } from "@/data/questions";
-import { Download, Copy, Mail, ArrowLeft } from "lucide-react";
+import { Download, Copy, Mail, ArrowLeft, Send, Check } from "lucide-react";
 import { toast } from "sonner";
-import React from "react";
+import React, { useState } from "react";
+import { useCreateBevestiging } from "@workspace/api-client-react";
 
 export default function Overzicht() {
   const { answers } = useFormStore();
+  const [submitted, setSubmitted] = useState(false);
+  const createBevestiging = useCreateBevestiging();
+
+  const totalQuestions = sections.reduce((acc, s) => acc + s.questions.length, 0);
+  const filledQuestions = sections.reduce(
+    (acc, s) =>
+      acc +
+      s.questions.filter((q) => {
+        const a = answers[q.id];
+        if (!a) return false;
+        if (q.type === "radio-with-note") return Boolean(a.selection);
+        if (q.type === "textarea") return Boolean((a.textInput as string)?.trim());
+        if (q.type === "signature") {
+          const sig = (a.textInput as Record<string, string>) || {};
+          return Boolean(sig.naam || sig.handtekening);
+        }
+        return false;
+      }).length,
+    0,
+  );
+
+  const handleSubmit = async () => {
+    const sig = (answers["D-2"]?.textInput as Record<string, string>) || {};
+    try {
+      await createBevestiging.mutateAsync({
+        data: {
+          naam: sig.naam || null,
+          functie: sig.functie || null,
+          email: null,
+          filledQuestions: String(filledQuestions),
+          totalQuestions: String(totalQuestions),
+          answers: answers as Record<string, unknown>,
+        },
+      });
+      setSubmitted(true);
+      toast.success("Verzonden naar V4U", {
+        description: "Je antwoorden zijn veilig opgeslagen. We nemen snel contact op.",
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Onbekende fout";
+      toast.error("Versturen mislukt", {
+        description: `${msg} — gebruik desnoods 'Mail naar V4U' als backup.`,
+      });
+    }
+  };
 
   const getMarkdownDump = () => {
     let md = `# V4U Klant-bevestigingsformulier\n\n`;
@@ -89,6 +135,37 @@ export default function Overzicht() {
             Controleer je antwoorden hieronder. Klaar? Gebruik één van de acties om het formulier naar ons door te sturen of te bewaren voor je eigen administratie.
           </p>
 
+          <div className="mb-4">
+            <Button
+              size="lg"
+              onClick={handleSubmit}
+              disabled={createBevestiging.isPending || submitted}
+              className="w-full h-16 rounded-full text-base bg-primary hover:bg-primary/90 text-primary-foreground shadow-md transition-colors disabled:opacity-70"
+              data-testid="button-verstuur-naar-v4u"
+            >
+              {submitted ? (
+                <>
+                  <Check className="mr-2 w-5 h-5" />
+                  Verzonden — V4U heeft je antwoorden ontvangen
+                </>
+              ) : createBevestiging.isPending ? (
+                <>
+                  <Send className="mr-2 w-5 h-5 animate-pulse" />
+                  Versturen…
+                </>
+              ) : (
+                <>
+                  <Send className="mr-2 w-5 h-5" />
+                  Verstuur naar V4U
+                </>
+              )}
+            </Button>
+            <p className="text-xs text-muted-foreground mt-2 text-center">
+              {filledQuestions} / {totalQuestions} vragen ingevuld · veilig
+              opgeslagen op de V4U-server
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Button size="lg" onClick={handlePrint} className="h-14 rounded-full text-base bg-card text-foreground border border-border hover:border-primary/50 shadow-sm transition-colors">
               <Download className="mr-2 w-5 h-5" />
@@ -98,9 +175,9 @@ export default function Overzicht() {
               <Copy className="mr-2 w-5 h-5" />
               Kopieer antwoorden
             </Button>
-            <Button size="lg" onClick={handleMail} className="h-14 rounded-full text-base bg-secondary hover:bg-secondary/90 text-secondary-foreground">
+            <Button size="lg" onClick={handleMail} className="h-14 rounded-full text-base bg-card text-foreground border border-border hover:border-primary/50 shadow-sm transition-colors">
               <Mail className="mr-2 w-5 h-5" />
-              Mail naar V4U
+              Mail (backup)
             </Button>
           </div>
         </div>
