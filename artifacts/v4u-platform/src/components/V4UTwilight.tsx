@@ -26,6 +26,8 @@ const c = {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const BEVESTIGING_URL = '/v4u-bevestiging/';
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease } }
@@ -50,7 +52,7 @@ const FONTS = `
 .v4ut-mono { font-family: 'JetBrains Mono', monospace; }
 .v4ut-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: ${c.gold}; }
 .v4ut-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid ${c.border}; border-radius: 999px; font-size: 12px; background: ${c.surface}; color: ${c.text}; }
-.v4ut-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 500; font-size: 14px; transition: transform 0.3s ${ease.join(',')}, background 0.3s, color 0.3s, border-color 0.3s; cursor: pointer; border: 0; font-family: 'Manrope', sans-serif; }
+.v4ut-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 500; font-size: 14px; transition: transform 0.3s ${ease.join(',')}, background 0.3s, color 0.3s, border-color 0.3s; cursor: pointer; border: 0; font-family: 'Manrope', sans-serif; text-decoration: none; }
 .v4ut-btn-primary { background: ${c.gold}; color: ${c.ink}; }
 .v4ut-btn-primary:hover { background: #E5B888; transform: translateY(-1px); }
 .v4ut-btn-ghost { background: transparent; color: ${c.text}; border: 1px solid rgba(240, 230, 214, 0.30); }
@@ -277,9 +279,9 @@ const V4UTwilight: React.FC = () => {
             {navLinks.map((l) => (
               <a key={l} href={`#${l.toLowerCase()}`} className="v4ut-link" style={{ fontSize: 14, color: c.text }}>{l}</a>
             ))}
-            <button className="v4ut-btn v4ut-btn-primary" style={{ padding: '10px 18px', fontSize: 13 }}>
+            <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-primary" style={{ padding: '10px 18px', fontSize: 13 }}>
               Word lid <ArrowRight size={14} />
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -302,8 +304,8 @@ const V4UTwilight: React.FC = () => {
             </motion.p>
 
             <motion.div variants={fadeUp} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 56 }}>
-              <button className="v4ut-btn v4ut-btn-primary">Word lid <ArrowRight size={16} /></button>
-              <button className="v4ut-btn v4ut-btn-ghost">Verken het platform <ArrowUpRight size={16} /></button>
+              <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-primary">Word lid <ArrowRight size={16} /></a>
+              <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-ghost">Verken het platform <ArrowUpRight size={16} /></a>
             </motion.div>
 
             <motion.div variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, paddingTop: 32, borderTop: `1px solid ${c.borderSoft}` }}>
@@ -491,7 +493,7 @@ const V4UTwilight: React.FC = () => {
             })}
           </div>
           <div style={{ marginTop: 44 }}>
-            <button className="v4ut-btn v4ut-btn-primary">Plan een kennismaking <ArrowRight size={16} /></button>
+            <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-primary">Plan een kennismaking <ArrowRight size={16} /></a>
           </div>
         </div>
       </motion.section>
@@ -535,7 +537,7 @@ const V4UTwilight: React.FC = () => {
           </div>
 
           <div style={{ marginTop: 56, textAlign: 'center' }}>
-            <button className="v4ut-btn v4ut-btn-primary">Schrijf je in voor de shop-launch <ArrowRight size={16} /></button>
+            <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-primary">Schrijf je in voor de shop-launch <ArrowRight size={16} /></a>
           </div>
         </div>
       </motion.section>
@@ -728,7 +730,7 @@ const V4UTwilight: React.FC = () => {
             })}
           </div>
           <div style={{ marginTop: 44 }}>
-            <button className="v4ut-btn v4ut-btn-ghost">Schrijf je in voor early access <ArrowRight size={16} /></button>
+            <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-ghost">Schrijf je in voor early access <ArrowRight size={16} /></a>
           </div>
         </div>
       </motion.section>
@@ -825,9 +827,9 @@ const V4UTwilight: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                <button className={t.featured ? 'v4ut-btn v4ut-btn-primary' : 'v4ut-btn v4ut-btn-ghost'} style={{ justifyContent: 'center' }}>
+                <a href={BEVESTIGING_URL} className={t.featured ? 'v4ut-btn v4ut-btn-primary' : 'v4ut-btn v4ut-btn-ghost'} style={{ justifyContent: 'center' }}>
                   {t.featured ? 'Word Member' : `Kies ${t.name}`} <ArrowRight size={14} />
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -878,8 +880,8 @@ const V4UTwilight: React.FC = () => {
             Coaching is live. Shop, cashback, netwerk en events bouwen we publiek mee op — leden bouwen mee, krijgen vroege toegang en delen mee in de groei.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="v4ut-btn v4ut-btn-primary" style={{ padding: '18px 30px', fontSize: 15 }}>Word lid <ArrowRight size={16} /></button>
-            <button className="v4ut-btn v4ut-btn-ghost" style={{ padding: '18px 30px', fontSize: 15 }}>Plan kennismaking</button>
+            <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-primary" style={{ padding: '18px 30px', fontSize: 15 }}>Word lid <ArrowRight size={16} /></a>
+            <a href={BEVESTIGING_URL} className="v4ut-btn v4ut-btn-ghost" style={{ padding: '18px 30px', fontSize: 15 }}>Plan kennismaking</a>
           </div>
         </div>
       </section>

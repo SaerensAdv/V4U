@@ -41,9 +41,14 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 
 - `bevestigingen` tabel in `lib/db/src/schema/bevestigingen.ts` — id (serial), naam, functie, email, filledQuestions, totalQuestions, answers (jsonb), submittedAt.
 
-### Klant hand-off (twee links)
+### Klant hand-off (links)
 
-1. Design preview — `/` (v4u-platform)
+1. Design preview met theme-switcher — `/` (v4u-platform)
+   - Default (Current): `/`
+   - Studio: `/?theme=studio`
+   - Twilight: `/?theme=twilight`
+   - Azure: `/?theme=azure`
+   - Floating widget rechtsonder ("Thema: …") laat klant tussen 4 thema's wisselen op één URL.
 2. Bevestigingsformulier — `/v4u-bevestiging/`
 3. Founder admin — `/v4u-bevestiging/admin` (wachtwoord = `V4U_ADMIN_PASSWORD` secret)
 
@@ -52,15 +57,21 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 - Bone `#F6F1E8`, Ink `#0E1014`, Sage `#3F5E50`, Tangerine `#E8763C`
 - Type: Instrument Serif (display) · Geist (body) · JetBrains Mono (eyebrows)
 
-### Theme exploration (canvas)
+### Theme exploration (canvas + productie)
 
-V4U Platform staat in 4 themavarianten naast elkaar op de canvas (groep `v4u-platform/` in mockup-sandbox) zodat de klant een richting kan kiezen:
-- `V4UPlatform.tsx` — Current: bone + sage + tangerine, Instrument Serif (komt overeen met live `v4u-platform` artifact)
+V4U Platform bestaat in 4 themavarianten:
+- `V4UPlatform.tsx` — Current: bone + sage + tangerine, Instrument Serif (default)
 - `V4UStudio.tsx` — Editorial light gallery: off-white + forest green + copper, Fraunces serif, vierkante knoppen
 - `V4UTwilight.tsx` — Nocturnal dark: aubergine + champagne + soft gold, Cormorant Garamond italic, gouden pill-knoppen
-- `V4UAzure.tsx` — Helder & kalm met blauwe accenten: cream + midnight navy + cobalt blue, Instrument Serif, pill-knoppen (warme V4U-DNA behouden, oranje vervangen door cobalt)
+- `V4UAzure.tsx` — Helder & kalm met blauwe accenten: cream + midnight navy + cobalt blue, Instrument Serif, pill-knoppen
 
-Alle vier self-contained (CSS via `useEffect`, unieke class-prefixes `v4up-` / `v4us-` / `v4ut-` / `v4ua-`, unieke keyframe-namen en SVG-IDs) — collision-free side-by-side. Identieke 9 secties + Dutch copy; alleen thema/typografie/sfeer verschilt. Wanneer klant kiest: porten naar `artifacts/v4u-platform/src/components/V4UPlatform.tsx` (productieversie met anchor-CTA naar bevestigingsformulier).
+Alle vier self-contained (CSS via `useEffect`, unieke class-prefixes `v4up-` / `v4us-` / `v4ut-` / `v4ua-`, unieke keyframe-namen en SVG-IDs) — collision-free.
+
+Twee plekken waar ze leven:
+1. **Canvas** — `artifacts/mockup-sandbox/src/components/mockups/v4u-platform/V4U*.tsx` (4 iframes side-by-side voor interne vergelijking)
+2. **Productie** — `artifacts/v4u-platform/src/components/V4U*.tsx` (alle 4 wonen in 1 artifact, `App.tsx` rendert de juiste op basis van `?theme=` query param). `BEVESTIGING_URL = '/v4u-bevestiging/'` constant + alle CTA-`<button>`s zijn `<a href={BEVESTIGING_URL}>` in alle 4 productie-varianten. `ThemeSwitcher.tsx` is een floating widget rechtsonder met 4 swatches die `?theme=` zet via `window.location.href` (full reload zorgt voor schone CSS-state).
+
+Wanneer klant uiteindelijk kiest: maak gekozen variant default in `App.tsx` (verwijder switcher + 3 andere imports + bestanden). Tot die tijd: hand-off-link = `/` met switcher.
 
 ### V4U docs
 

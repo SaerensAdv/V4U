@@ -26,6 +26,8 @@ const c = {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const BEVESTIGING_URL = '/v4u-bevestiging/';
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease } }
@@ -45,7 +47,7 @@ const FONTS = `
 .v4us-mono { font-family: 'JetBrains Mono', monospace; }
 .v4us-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: ${c.copper}; }
 .v4us-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid ${c.border}; border-radius: 4px; font-size: 12px; background: ${c.surface}; }
-.v4us-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 4px; font-weight: 500; font-size: 14px; transition: background 0.3s ${ease.join(',')}, color 0.3s, border-color 0.3s; cursor: pointer; border: 0; letter-spacing: 0.01em; }
+.v4us-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 4px; font-weight: 500; font-size: 14px; transition: background 0.3s ${ease.join(',')}, color 0.3s, border-color 0.3s; cursor: pointer; border: 0; letter-spacing: 0.01em; text-decoration: none; }
 .v4us-btn-primary { background: ${c.forest}; color: ${c.surface}; border: 1px solid ${c.forest}; }
 .v4us-btn-primary:hover { background: ${c.ink}; border-color: ${c.ink}; }
 .v4us-btn-ghost { background: ${c.surface}; color: ${c.ink}; border: 1px solid ${c.forest}; }
@@ -264,9 +266,9 @@ const V4UStudio: React.FC = () => {
             {navLinks.map((l) => (
               <a key={l} href={`#${l.toLowerCase()}`} className="v4us-link" style={{ fontSize: 14, color: c.ink }}>{l}</a>
             ))}
-            <button className="v4us-btn v4us-btn-primary" style={{ padding: '10px 18px', fontSize: 13 }}>
+            <a href={BEVESTIGING_URL} className="v4us-btn v4us-btn-primary" style={{ padding: '10px 18px', fontSize: 13 }}>
               Word lid <ArrowRight size={14} />
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -288,8 +290,8 @@ const V4UStudio: React.FC = () => {
             </motion.p>
 
             <motion.div variants={fadeUp} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 60 }}>
-              <button className="v4us-btn v4us-btn-primary">Word lid <ArrowRight size={16} /></button>
-              <button className="v4us-btn v4us-btn-ghost">Verken het platform <ArrowUpRight size={16} /></button>
+              <a href={BEVESTIGING_URL} className="v4us-btn v4us-btn-primary">Word lid <ArrowRight size={16} /></a>
+              <a href={BEVESTIGING_URL} className="v4us-btn v4us-btn-ghost">Verken het platform <ArrowUpRight size={16} /></a>
             </motion.div>
 
             <motion.div variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32, paddingTop: 40, borderTop: `1px solid ${c.divider}` }}>
@@ -462,7 +464,7 @@ const V4UStudio: React.FC = () => {
             })}
           </div>
           <div style={{ marginTop: 56 }}>
-            <button className="v4us-btn v4us-btn-primary">Plan een kennismaking <ArrowRight size={16} /></button>
+            <a href={BEVESTIGING_URL} className="v4us-btn v4us-btn-primary">Plan een kennismaking <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
@@ -502,7 +504,7 @@ const V4UStudio: React.FC = () => {
           </div>
 
           <div style={{ marginTop: 72, textAlign: 'center' }}>
-            <button className="v4us-btn v4us-btn-primary" style={{ background: c.copper, borderColor: c.copper }}>Schrijf je in voor de shop-launch <ArrowRight size={16} /></button>
+            <a href={BEVESTIGING_URL} className="v4us-btn v4us-btn-primary" style={{ background: c.copper, borderColor: c.copper }}>Schrijf je in voor de shop-launch <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
@@ -678,7 +680,7 @@ const V4UStudio: React.FC = () => {
             })}
           </div>
           <div style={{ marginTop: 56 }}>
-            <button className="v4us-btn v4us-btn-ghost">Schrijf je in voor early access <ArrowRight size={16} /></button>
+            <a href={BEVESTIGING_URL} className="v4us-btn v4us-btn-ghost">Schrijf je in voor early access <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
@@ -765,7 +767,7 @@ const V4UStudio: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                <button
+                <a href={BEVESTIGING_URL}
                   className={t.featured ? 'v4us-btn' : 'v4us-btn v4us-btn-ghost'}
                   style={{
                     justifyContent: 'center',
@@ -775,7 +777,7 @@ const V4UStudio: React.FC = () => {
                   }}
                 >
                   {t.featured ? 'Word Member' : `Kies ${t.name}`} <ArrowRight size={14} />
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -823,8 +825,8 @@ const V4UStudio: React.FC = () => {
             Coaching is live. Shop, cashback, netwerk en events bouwen we publiek mee op — leden bouwen mee, krijgen vroege toegang en delen mee in de groei.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="v4us-btn" style={{ padding: '17px 28px', fontSize: 15, background: c.copper, color: c.paper, border: `1px solid ${c.copper}` }}>Word lid <ArrowRight size={16} /></button>
-            <button className="v4us-btn" style={{ padding: '17px 28px', fontSize: 15, background: 'transparent', color: c.paper, border: `1px solid ${c.paper + '55'}` }}>Plan kennismaking</button>
+            <a href={BEVESTIGING_URL} className="v4us-btn" style={{ padding: '17px 28px', fontSize: 15, background: c.copper, color: c.paper, border: `1px solid ${c.copper}` }}>Word lid <ArrowRight size={16} /></a>
+            <a href={BEVESTIGING_URL} className="v4us-btn" style={{ padding: '17px 28px', fontSize: 15, background: 'transparent', color: c.paper, border: `1px solid ${c.paper + '55'}` }}>Plan kennismaking</a>
           </div>
         </div>
       </section>

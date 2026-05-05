@@ -280,7 +280,7 @@ const V4UPlatform: React.FC = () => {
               Een lifestyle-platform voor wie de <span className="v4up-italic" style={{ color: c.sage }}>cyclus</span> wil doorbreken.
             </motion.h1>
 
-            <motion.p variants={fadeUp} style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>Vforunity.com bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.</motion.p>
+            <motion.p variants={fadeUp} style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>Vforunity.be bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.</motion.p>
 
             <motion.div variants={fadeUp} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>
               <a href={BEVESTIGING_URL} className="v4up-btn v4up-btn-primary">Word lid <ArrowRight size={16} /></a>
@@ -413,7 +413,7 @@ const V4UPlatform: React.FC = () => {
             <p style={{ fontSize: 17, lineHeight: 1.65, color: c.warm, marginBottom: 16 }}>
               Eén uurtje praten per maand werkte niet voor mij. Niet bij de huisarts, niet bij een psycholoog, niet bij een online cursus. Wat ik nodig had was iets <em>verweven</em> — mentaal, fysiek, voeding, gemeenschap, betaalbaarheid. Allemaal in één plek, allemaal in hetzelfde ritme.
             </p>
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: c.warm, marginBottom: 28 }}>Vforunity.com is dat antwoord. Geen elitaire wellness, geen quick-fix coaching. Een beweging die met je mee-bouwt — en met de jaren voller wordt.</p>
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: c.warm, marginBottom: 28 }}>Vforunity.be is dat antwoord. Geen elitaire wellness, geen quick-fix coaching. Een beweging die met je mee-bouwt — en met de jaren voller wordt.</p>
             <a href="#" className="v4up-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14 }}>Lees het volledige founder-verhaal <ArrowRight size={14} /></a>
           </div>
         </div>
@@ -764,7 +764,7 @@ const V4UPlatform: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {[
               { q: 'Is dit nu coaching of een webshop?', a: 'Het is een platform. Coaching is de eerste pijler die staat. Shop, cashback, netwerk en events bouwen we publiek mee op — je krijgt vroege toegang als lid.' },
-              { q: 'Waarom de naam V4U / Vforunity.com?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Vforunity.com is het thuis van die filosofie.' },
+              { q: 'Waarom de naam V4U / Vforunity.be?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Vforunity.be is het thuis van die filosofie.' },
               { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Voor wie meer nodig heeft dan één uur per maand, en voor wie therapie niet werkte zoals het bij mij niet werkte.' },
               { q: 'Wat als ik enkel iets wil kopen, geen lid?', a: 'Mag. De shop is straks toegankelijk voor iedereen — leden krijgen alleen voordeligere prijzen en cashback-multiplier.' },
               { q: 'Hoe word ik partner of consulent?', a: 'Vanaf Q4 2026 — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' }
