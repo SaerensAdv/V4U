@@ -257,7 +257,6 @@ const V4UPlatform: React.FC = () => {
           <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: c.ink }}>
             <div style={{ width: 32, height: 32, background: c.ink, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c.bone, fontFamily: 'Instrument Serif, serif', fontSize: 18 }}>V</div>
             <span className="v4up-display" style={{ fontSize: 22 }}>V<span className="v4up-italic" style={{ color: c.tang }}>4</span>U</span>
-            <span className="v4up-mono v4up-hide-mobile" style={{ fontSize: 10, letterSpacing: '0.2em', color: c.sage, marginLeft: 4 }}>UNIVIBES.NL</span>
           </a>
           <div className="v4up-hide-mobile" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
             {navLinks.map((l) => (
