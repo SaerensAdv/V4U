@@ -126,7 +126,7 @@ const EcoRing: React.FC = () => {
         <g>
           <circle cx={cx} cy={cy} r="58" fill={c.ink} />
           <text x={cx} y={cy + 6} textAnchor="middle" fill={c.bone} style={{ fontFamily: 'Instrument Serif, serif', fontSize: 32, letterSpacing: '0.02em' }}>V · 4 · U</text>
-          <text x={cx} y={cy + 28} textAnchor="middle" fill={c.tangSoft} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.3em' }}>UNIVIBES.NL</text>
+          <text x={cx} y={cy + 28} textAnchor="middle" fill={c.tangSoft} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.3em' }}>VFORUNITY.BE</text>
         </g>
       </svg>
 
@@ -784,7 +784,7 @@ const V4UPlatform: React.FC = () => {
       <section style={{ background: c.ink, color: c.bone, padding: '140px 32px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 30%, ${c.sage}33, transparent 60%), radial-gradient(circle at 80% 70%, ${c.tang}22, transparent 50%)` }} />
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 800, margin: '0 auto' }}>
-          <div className="v4up-mono" style={{ fontSize: 11, letterSpacing: '0.2em', color: c.tang, marginBottom: 24 }}>UNIVIBES.NL · DE BEWEGING</div>
+          <div className="v4up-mono" style={{ fontSize: 11, letterSpacing: '0.2em', color: c.tang, marginBottom: 24 }}>VFORUNITY.BE · DE BEWEGING</div>
           <h2 className="v4up-display" style={{ fontSize: 'clamp(48px, 5.5vw, 80px)', marginBottom: 32 }}>
             Word vandaag <span className="v4up-italic" style={{ color: c.tang }}>lid</span> van het platform.
           </h2>
@@ -812,7 +812,7 @@ const V4UPlatform: React.FC = () => {
               { title: 'Platform', links: ['Coaching', 'Shop', 'Cashback', 'Netwerk', 'Events'] },
               { title: 'Filosofie', links: ['V · 4 · Unity', 'Founder-verhaal', 'Roadmap', 'Manifest'] },
               { title: 'Word lid', links: ['Vrij account', 'Member', 'Inner Circle', 'Partner worden', 'Consulent worden'] },
-              { title: 'Contact', links: ['hello@univibes.nl', 'KBO 0XXX.XXX.XXX', 'België & Nederland'] }
+              { title: 'Contact', links: ['hello@vforunity.be', 'KBO 0XXX.XXX.XXX', 'België & Nederland'] }
             ].map((col) => (
               <div key={col.title}>
                 <div className="v4up-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.sageMuted, marginBottom: 16 }}>{col.title.toUpperCase()}</div>

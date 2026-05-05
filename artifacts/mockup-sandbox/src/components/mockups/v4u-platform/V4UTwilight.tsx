@@ -138,7 +138,7 @@ const EcoRing: React.FC = () => {
         <g>
           <circle cx={cx} cy={cy} r="58" fill={c.surfaceElev} stroke={c.gold} strokeOpacity="0.4" strokeWidth="1" />
           <text x={cx} y={cy + 6} textAnchor="middle" fill={c.text} style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: 32, letterSpacing: '0.02em' }}>V · 4 · U</text>
-          <text x={cx} y={cy + 28} textAnchor="middle" fill={c.gold} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.3em' }}>UNIVIBES.NL</text>
+          <text x={cx} y={cy + 28} textAnchor="middle" fill={c.gold} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.3em' }}>VFORUNITY.BE</text>
         </g>
       </svg>
 
@@ -271,7 +271,7 @@ const V4UTwilight: React.FC = () => {
           <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: c.text }}>
             <div style={{ width: 32, height: 32, background: c.gold, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c.ink, fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: 18 }}>V</div>
             <span className="v4ut-display" style={{ fontSize: 24 }}>V<span className="v4ut-italic" style={{ color: c.gold }}>4</span>U</span>
-            <span className="v4ut-mono v4ut-hide-mobile" style={{ fontSize: 10, letterSpacing: '0.22em', color: c.gold, marginLeft: 4 }}>UNIVIBES.NL</span>
+            <span className="v4ut-mono v4ut-hide-mobile" style={{ fontSize: 10, letterSpacing: '0.22em', color: c.gold, marginLeft: 4 }}>VFORUNITY.BE</span>
           </a>
           <div className="v4ut-hide-mobile" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
             {navLinks.map((l) => (
@@ -290,7 +290,7 @@ const V4UTwilight: React.FC = () => {
         <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 80, alignItems: 'center', position: 'relative' }}>
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div variants={fadeUp} className="v4ut-pill" style={{ marginBottom: 32 }}>
-              <CircleDot size={12} color={c.gold} /> <span className="v4ut-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.text }}>UNIVIBES.NL · EEN PLATFORM IN OPBOUW · 6 PIJLERS</span>
+              <CircleDot size={12} color={c.gold} /> <span className="v4ut-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.text }}>VFORUNITY.BE · EEN PLATFORM IN OPBOUW · 6 PIJLERS</span>
             </motion.div>
 
             <motion.h1 variants={fadeUp} className="v4ut-display" style={{ fontSize: 'clamp(52px, 6.4vw, 92px)', marginBottom: 32, color: c.text }}>
@@ -298,7 +298,7 @@ const V4UTwilight: React.FC = () => {
             </motion.h1>
 
             <motion.p variants={fadeUp} style={{ fontSize: 19, lineHeight: 1.65, color: c.muted, marginBottom: 40, maxWidth: 540, fontWeight: 300 }}>
-              Univibes.nl bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
+              Vforunity.be bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
             </motion.p>
 
             <motion.div variants={fadeUp} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 56 }}>
@@ -448,7 +448,7 @@ const V4UTwilight: React.FC = () => {
               Eén uurtje praten per maand werkte niet voor mij. Niet bij de huisarts, niet bij een psycholoog, niet bij een online cursus. Wat ik nodig had was iets <em style={{ color: c.text }}>verweven</em> — mentaal, fysiek, voeding, gemeenschap, betaalbaarheid. Allemaal in één plek, allemaal in hetzelfde ritme.
             </p>
             <p style={{ fontSize: 17, lineHeight: 1.7, color: c.muted, marginBottom: 30, fontWeight: 300 }}>
-              Univibes.nl is dat antwoord. Geen elitaire wellness, geen quick-fix coaching. Een beweging die met je mee-bouwt — en met de jaren voller wordt.
+              Vforunity.be is dat antwoord. Geen elitaire wellness, geen quick-fix coaching. Een beweging die met je mee-bouwt — en met de jaren voller wordt.
             </p>
             <a href="#" className="v4ut-link-gold" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14 }}>Lees het volledige founder-verhaal <ArrowRight size={14} /></a>
           </div>
@@ -712,7 +712,7 @@ const V4UTwilight: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
             {[
               { icon: Compass, title: 'V4U App', desc: 'Coaching, voortgang, voeding en cashback in één plek. Eigen iOS + Android.' },
-              { icon: Mic, title: 'Univibes Podcast', desc: 'Wekelijkse gesprekken met experten — mentaal, fysiek, ondernemen, longevity.' },
+              { icon: Mic, title: 'V4U Podcast', desc: 'Wekelijkse gesprekken met experten — mentaal, fysiek, ondernemen, longevity.' },
               { icon: Users, title: 'Community-platform', desc: 'Forum, groepen, accountability buddies. Geen socialmedia-modder.' }
             ].map((t) => {
               const Icon = t.icon;
@@ -849,7 +849,7 @@ const V4UTwilight: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {[
               { q: 'Is dit nu coaching of een webshop?', a: 'Het is een platform. Coaching is de eerste pijler die staat. Shop, cashback, netwerk en events bouwen we publiek mee op — je krijgt vroege toegang als lid.' },
-              { q: 'Waarom de naam V4U / Univibes.nl?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Univibes.nl is het thuis van die filosofie.' },
+              { q: 'Waarom de naam V4U / Vforunity.be?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Vforunity.be is het thuis van die filosofie.' },
               { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Voor wie meer nodig heeft dan één uur per maand, en voor wie therapie niet werkte zoals het bij mij niet werkte.' },
               { q: 'Wat als ik enkel iets wil kopen, geen lid?', a: 'Mag. De shop is straks toegankelijk voor iedereen — leden krijgen alleen voordeligere prijzen en cashback-multiplier.' },
               { q: 'Hoe word ik partner of consulent?', a: 'Vanaf Q4 2026 — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' }
@@ -870,7 +870,7 @@ const V4UTwilight: React.FC = () => {
       <section style={{ background: c.ink, color: c.text, padding: '150px 32px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 30%, rgba(217, 168, 118, 0.18), transparent 60%), radial-gradient(circle at 80% 70%, rgba(199, 123, 123, 0.10), transparent 50%)` }} />
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 800, margin: '0 auto' }}>
-          <div className="v4ut-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.gold, marginBottom: 26 }}>UNIVIBES.NL · DE BEWEGING</div>
+          <div className="v4ut-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.gold, marginBottom: 26 }}>VFORUNITY.BE · DE BEWEGING</div>
           <h2 className="v4ut-display" style={{ fontSize: 'clamp(52px, 6vw, 88px)', marginBottom: 34 }}>
             Word vandaag <span className="v4ut-italic" style={{ color: c.gold }}>lid</span> van het platform.
           </h2>
@@ -899,7 +899,7 @@ const V4UTwilight: React.FC = () => {
               { title: 'Platform', links: ['Coaching', 'Shop', 'Cashback', 'Netwerk', 'Events'] },
               { title: 'Filosofie', links: ['V · 4 · Unity', 'Founder-verhaal', 'Roadmap', 'Manifest'] },
               { title: 'Word lid', links: ['Vrij account', 'Member', 'Inner Circle', 'Partner worden', 'Consulent worden'] },
-              { title: 'Contact', links: ['hello@univibes.nl', 'KBO 0XXX.XXX.XXX', 'België & Nederland'] }
+              { title: 'Contact', links: ['hello@vforunity.be', 'KBO 0XXX.XXX.XXX', 'België & Nederland'] }
             ].map((col) => (
               <div key={col.title}>
                 <div className="v4ut-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.gold, marginBottom: 18 }}>{col.title.toUpperCase()}</div>
@@ -912,7 +912,7 @@ const V4UTwilight: React.FC = () => {
             ))}
           </div>
           <div style={{ paddingTop: 32, borderTop: `1px solid ${c.borderSoft}`, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, fontSize: 12, color: c.muted }}>
-            <span>© 2026 V for Unity · univibes.nl · Alle rechten voorbehouden</span>
+            <span>© 2026 V for Unity · vforunity.be · Alle rechten voorbehouden</span>
             <span className="v4ut-mono" style={{ letterSpacing: '0.22em', color: c.gold }}>VERWEVEN · STABIEL · SAMEN</span>
           </div>
         </div>
