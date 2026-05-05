@@ -47,11 +47,18 @@ docs/v4u/
     tools/
   60-roadmap.md                   ← concrete sprints fase A → B → C
   90-tech-architecture.md         ← later, als de bouw start
+  _klant-bevestiging/             ← ondertekende bevestigingsformulieren van klant per fase
+    2026-05-05-foundation-en-coaching.md
 ```
 
-> **Status nu:** alleen `README.md` en `00-foundation.md` bestaan.
+> **Status nu:** `README.md`, `00-foundation.md`, en het eerste
+> klant-bevestigingsformulier bestaan.
 > De andere bestanden worden één voor één uitgewerkt via mini-brainstorms.
 > Volgorde van pijler-brainstorms: Coaching → Cashback → Webshop → Netwerk → Events → Tools.
+>
+> **Werkproces met de klant:** elke pijler-brainstorm levert eerst een
+> klant-bevestigingsformulier op in `_klant-bevestiging/`. Pas na
+> ingevuld terug-formulier worden de pijler-docs definitief geschreven.
 
 ---
 
