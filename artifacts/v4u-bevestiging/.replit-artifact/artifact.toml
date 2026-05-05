@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/v4u-bevestiging/"
+title = "V4U Klant-bevestigingsformulier"
+version = "1.0.0"
+id = "artifacts/v4u-bevestiging"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/v4u-bevestiging/" ]
+localPort = 26095
+
+[services.development]
+run = "pnpm --filter @workspace/v4u-bevestiging run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/v4u-bevestiging", "run", "build" ]
+publicDir = "artifacts/v4u-bevestiging/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26095"
+BASE_PATH = "/v4u-bevestiging/"
