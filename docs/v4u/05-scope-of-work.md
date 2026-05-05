@@ -1,15 +1,15 @@
 ---
 status: concept — wacht op handtekening van beide partijen
 opgesteld: 2026-05-05
-eigenaar: [Jouw naam]
+eigenaar: Axel Saerens
 versie: 2.0
 ---
 
 # Scope of Work — V4U Platform · Fase 1
 
-**Uitvoerder:** [Jouw naam] — [bedrijfsnaam] — [BTW-nummer indien van toepassing]
-**Opdrachtgever:** [Naam klant] — V for Unity (V4U)
-**Bedrag:** € 1.500 forfaitair, [excl./incl.] BTW
+**Uitvoerder:** Axel Saerens — Saerens Advertising — BE1019436742
+**Opdrachtgever:** Geert Verween — V for Unity (V4U)
+**Bedrag:** € 1.500 forfaitair, excl. BTW
 
 ---
 
@@ -19,7 +19,7 @@ versie: 2.0
 
 **Doel van Fase 1:** een werkende basisversie van het platform live krijgen om de eerste klanten te kunnen bedienen. Niet een compleet platform met alle integraties — die worden geleidelijk uitgebouwd op basis van wat de eerste klanten effectief nodig blijken te hebben.
 
-Het 2h30 intake-gesprek op [datum] viel buiten dit kader (kosteloos).
+Het 2h30 intake-gesprek op 05/05/2026 viel buiten dit kader (kosteloos).
 
 ---
 
@@ -79,7 +79,7 @@ Voor de persoonsgegevens die via het platform worden verzameld, ben jij verwerki
 ## 7. Algemene voorwaarden
 
 - B2B-overeenkomst onder **Belgisch recht**.
-- **Geschillen**: eerst minnelijk; bij blijvende onenigheid uitsluitend bevoegd: rechtbank van het arrondissement [jouw woonplaats].
+- **Geschillen**: eerst minnelijk; bij blijvende onenigheid uitsluitend bevoegd: ondernemingsrechtbank Gent, afdeling Oudenaarde (bevoegd voor Geraardsbergen).
 - **Betalingstermijn vervolgwerk**: 14 dagen na factuurdatum. Bij laattijdigheid: nalatigheidsinteresten en forfaitaire schadevergoeding van € 40 conform de wet van 2 augustus 2002.
 - **Beëindiging**: beide partijen kunnen schriftelijk beëindigen. Gepresteerde uren worden afgerekend aan € 75/u; over- of onderbetaling wordt verrekend.
 - **Geheimhouding**: alle bedrijfsinformatie wordt vertrouwelijk behandeld.
@@ -90,7 +90,7 @@ Voor de persoonsgegevens die via het platform worden verzameld, ben jij verwerki
 
 | | Naam | Datum | Handtekening |
 |---|---|---|---|
-| Uitvoerder | [Jouw naam] | | |
-| Opdrachtgever | [Naam klant] | | |
+| Uitvoerder | Axel Saerens | | |
+| Opdrachtgever | Geert Verween | | |
 
 *Versie 2.0 — opgesteld op 2026-05-05. Wijzigingen vereisen een ondertekend addendum.*
