@@ -764,7 +764,7 @@ const V4UPlatform: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {[
               { q: 'Is dit nu coaching of een webshop?', a: 'Het is een platform. Coaching is de eerste pijler die staat. Shop, cashback, netwerk en events bouwen we publiek mee op — je krijgt vroege toegang als lid.' },
-              { q: 'Waarom de naam V4U / Univibes.nl?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Univibes.nl is het thuis van die filosofie.' },
+              { q: 'Waarom de naam V4U / Vforunity.com?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Vforunity.com is het thuis van die filosofie.' },
               { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Voor wie meer nodig heeft dan één uur per maand, en voor wie therapie niet werkte zoals het bij mij niet werkte.' },
               { q: 'Wat als ik enkel iets wil kopen, geen lid?', a: 'Mag. De shop is straks toegankelijk voor iedereen — leden krijgen alleen voordeligere prijzen en cashback-multiplier.' },
               { q: 'Hoe word ik partner of consulent?', a: 'Vanaf Q4 2026 — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' }
