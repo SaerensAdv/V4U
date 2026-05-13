@@ -250,20 +250,30 @@ const PhilosophySection: React.FC = () => {
       raf = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener('scroll', schedule, { passive: true });
+    // capture:true on document catches scroll on ANY element (window, body,
+    // sub-scrollers) — needed because scroll doesn't bubble. This makes us
+    // resilient to body-scroll-hack and any future scroll container changes.
+    document.addEventListener('scroll', schedule, { passive: true, capture: true });
     window.addEventListener('resize', schedule);
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', schedule);
+      document.removeEventListener('scroll', schedule, { capture: true } as EventListenerOptions);
       window.removeEventListener('resize', schedule);
     };
   }, [pinned, progress, N]);
+
+  // Detect which element is actually scrolling (body in iframe-hack mode, html otherwise)
+  const getScroller = (): HTMLElement => {
+    const body = document.body;
+    if (body && (body.scrollHeight > body.clientHeight + 1)) return body;
+    return (document.scrollingElement || document.documentElement) as HTMLElement;
+  };
 
   // Click on tab/dot → scroll the page so this segment is centered.
   const scrollToTab = (i: number) => {
     const el = wrapperRef.current;
     if (!el) return;
-    const scrollEl = (document.scrollingElement || document.documentElement) as HTMLElement;
+    const scrollEl = getScroller();
     const wrapperTop = scrollEl.scrollTop + el.getBoundingClientRect().top;
     const range = el.offsetHeight - window.innerHeight;
     const target = wrapperTop + (range * i) / Math.max(1, N - 1);
@@ -459,6 +469,33 @@ const PhilosophySection: React.FC = () => {
 // Main component
 // ─────────────────────────────────────────────────────
 const V4UAurora: React.FC = () => {
+  // When embedded in an iframe (Replit canvas wrapper), the parent iframe
+  // handles scroll and our document never scrolls — so position:sticky and
+  // scroll listeners do nothing. Promote <body> to its own scroll container
+  // so scrolling happens INSIDE the artifact.
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.self === window.top) return; // standalone tab — leave default
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = {
+      htmlH: html.style.height, htmlOv: html.style.overflow,
+      bodyH: body.style.height, bodyOv: body.style.overflowY, bodyM: body.style.margin,
+    };
+    html.style.height = '100%';
+    html.style.overflow = 'hidden';
+    body.style.height = '100vh';
+    body.style.overflowY = 'auto';
+    body.style.margin = '0';
+    return () => {
+      html.style.height = prev.htmlH;
+      html.style.overflow = prev.htmlOv;
+      body.style.height = prev.bodyH;
+      body.style.overflowY = prev.bodyOv;
+      body.style.margin = prev.bodyM;
+    };
+  }, []);
+
   const navItems: { label: string; live?: boolean; tip?: string }[] = [
     { label: 'Lifestyle Coaching', live: true },
     { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
