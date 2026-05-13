@@ -31,18 +31,6 @@ type = "image"
 title = "meditating under cosmic sky"
 
 [[generated]]
-id = "KjJ0io6DvGUv6pXZcqRcs"
-uri = "file://artifacts/mockup-sandbox/public/business-coach-hero.png"
-type = "image"
-title = "executive coaching modern office"
-
-[[generated]]
-id = "CxLp579UIQrH1dk_s_kX2"
-uri = "file://artifacts/mockup-sandbox/public/rebel-hero.png"
-type = "image"
-title = "Moody rebellious black and white individual"
-
-[[generated]]
 id = "Daa8lGER5EzXZ7DLKKxYU"
 uri = "file://artifacts/mockup-sandbox/public/luxury-hero.png"
 type = "image"
