@@ -532,6 +532,32 @@ const PhilosophySection: React.FC = () => {
 // Main component
 // ─────────────────────────────────────────────────────
 const V4UAurora: React.FC = () => {
+  // When embedded in an iframe (e.g. the Replit canvas wrapper), the parent
+  // iframe handles scroll and our document never scrolls. That breaks
+  // position:sticky, IntersectionObserver, getBoundingClientRect-based math,
+  // and wheel preventDefault. Promote <body> to its own scroll container so
+  // scrolling happens INSIDE the artifact, where sticky/observer/wheel work.
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.self === window.top) return; // standalone tab — leave default
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = {
+      htmlH: html.style.height, htmlOv: html.style.overflow,
+      bodyH: body.style.height, bodyOv: body.style.overflowY,
+    };
+    html.style.height = '100%';
+    html.style.overflow = 'hidden';
+    body.style.height = '100vh';
+    body.style.overflowY = 'auto';
+    return () => {
+      html.style.height = prev.htmlH;
+      html.style.overflow = prev.htmlOv;
+      body.style.height = prev.bodyH;
+      body.style.overflowY = prev.bodyOv;
+    };
+  }, []);
+
   const navItems: { label: string; live?: boolean; tip?: string }[] = [
     { label: 'Lifestyle Coaching', live: true },
     { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
