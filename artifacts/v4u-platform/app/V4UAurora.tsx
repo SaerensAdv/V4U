@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
@@ -32,16 +31,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const BEVESTIGING_URL = '/v4u-bevestiging/';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } }
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } }
-};
-
 const FONTS = `
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -52,7 +41,7 @@ const FONTS = `
   radial-gradient(ellipse 80% 50% at 50% 70%, rgba(46, 91, 230, 0.18), transparent 65%),
   radial-gradient(ellipse 50% 40% at 95% 95%, rgba(0, 200, 255, 0.22), transparent 60%);
   filter: blur(1px); }
-.v4urau > section, .v4urau > nav, .v4urau > footer, .v4urau > div { position: relative; z-index: 1; }
+.v4urau > section, .v4urau > nav, .v4urau > footer { position: relative; z-index: 1; }
 .v4urau-display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
 .v4urau-italic { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
 .v4urau-mono { font-family: 'JetBrains Mono', monospace; }
@@ -275,25 +264,25 @@ const V4UAurora: React.FC = () => {
       {/* ───────── HERO ───────── */}
       <section style={{ padding: '80px 32px 120px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 80, alignItems: 'center' }}>
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp} className="v4urau-pill" style={{ marginBottom: 28 }}>
+          <div>
+            <div className="v4urau-pill" style={{ marginBottom: 28 }}>
               <CircleDot size={12} color={c.blue} /> <span className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.warm }}>VFORUNITY.BE · EEN PLATFORM IN OPBOUW · 6 PIJLERS</span>
-            </motion.div>
+            </div>
 
-            <motion.h1 variants={fadeUp} className="v4urau-display" style={{ fontSize: 'clamp(48px, 6vw, 84px)', marginBottom: 28 }}>
+            <h1 className="v4urau-display" style={{ fontSize: 'clamp(48px, 6vw, 84px)', marginBottom: 28 }}>
               Een lifestyle-platform voor wie de <span className="v4urau-italic" style={{ color: c.blue }}>cyclus</span> wil doorbreken.
-            </motion.h1>
+            </h1>
 
-            <motion.p variants={fadeUp} style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
+            <p style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
               Vforunity.be bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
-            </motion.p>
+            </p>
 
-            <motion.div variants={fadeUp} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>
               <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary">Word lid <ArrowRight size={16} /></a>
               <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-ghost">Verken het platform <ArrowUpRight size={16} /></a>
-            </motion.div>
+            </div>
 
-            <motion.div variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, paddingTop: 32, borderTop: `1px solid ${c.border}` }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, paddingTop: 32, borderTop: `1px solid ${c.border}` }}>
               {[
                 { k: '6', v: 'pijlers in opbouw' },
                 { k: '1', v: 'lidmaatschap' },
@@ -304,12 +293,12 @@ const V4UAurora: React.FC = () => {
                   <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.15em', color: c.blue, marginTop: 4 }}>{s.v.toUpperCase()}</div>
                 </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease }}>
+          <div>
             <EcoRing />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -377,13 +366,9 @@ const V4UAurora: React.FC = () => {
             {ecoCards.map((card) => {
               const Icon = card.icon;
               return (
-                <motion.div
+                <div
                   key={card.num}
                   className="v4urau-card"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, ease }}
                   style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -398,7 +383,7 @@ const V4UAurora: React.FC = () => {
                     <span className="v4urau-mono" style={{ fontSize: 11, color: card.tag === 'Live' ? c.blue : c.sec, letterSpacing: '0.15em' }}>{card.tag.toUpperCase()}</span>
                     <ArrowUpRight size={16} color={c.ink} />
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
