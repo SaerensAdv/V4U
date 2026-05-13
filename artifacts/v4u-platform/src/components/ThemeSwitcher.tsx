@@ -1,30 +1,30 @@
 import { useEffect, useState } from "react";
 
-type ThemeKey = "current" | "studio" | "twilight" | "azure";
+type ThemeKey = "azure" | "cosmos" | "aurora" | "nocturne";
 
 const THEMES: { key: ThemeKey; label: string; swatch: string }[] = [
-  { key: "current", label: "Current", swatch: "#E66B2C" },
-  { key: "studio", label: "Studio", swatch: "#A8552B" },
-  { key: "twilight", label: "Twilight", swatch: "#D4AF6A" },
   { key: "azure", label: "Azure", swatch: "#2A5FBF" },
+  { key: "cosmos", label: "Cosmos", swatch: "#7B4FFF" },
+  { key: "aurora", label: "Aurora", swatch: "#A8C0FF" },
+  { key: "nocturne", label: "Nocturne", swatch: "#00D4FF" },
 ];
 
 function setThemeParam(key: ThemeKey) {
   const url = new URL(window.location.href);
-  if (key === "current") url.searchParams.delete("theme");
+  if (key === "azure") url.searchParams.delete("theme");
   else url.searchParams.set("theme", key);
   window.location.href = url.toString();
 }
 
 export function getActiveTheme(): ThemeKey {
-  if (typeof window === "undefined") return "current";
+  if (typeof window === "undefined") return "azure";
   const t = new URLSearchParams(window.location.search).get("theme");
-  if (t === "studio" || t === "twilight" || t === "azure") return t;
-  return "current";
+  if (t === "cosmos" || t === "aurora" || t === "nocturne") return t;
+  return "azure";
 }
 
 export default function ThemeSwitcher() {
-  const [active, setActive] = useState<ThemeKey>("current");
+  const [active, setActive] = useState<ThemeKey>("azure");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export default function ThemeSwitcher() {
             color: "#fff",
             borderRadius: 14,
             padding: 10,
-            minWidth: 200,
+            minWidth: 220,
             boxShadow: "0 10px 40px rgba(0,0,0,0.35)",
             backdropFilter: "blur(8px)",
           }}
@@ -66,7 +66,7 @@ export default function ThemeSwitcher() {
               fontFamily: "ui-monospace, Menlo, monospace",
             }}
           >
-            Kies thema
+            Kies blauw-richting
           </div>
           {THEMES.map((t) => {
             const isActive = active === t.key;
@@ -109,7 +109,14 @@ export default function ThemeSwitcher() {
                     flex: "none",
                   }}
                 />
-                <span style={{ flex: 1 }}>{t.label}</span>
+                <span style={{ flex: 1 }}>
+                  {t.label}
+                  {t.key === "azure" && (
+                    <span style={{ fontSize: 10, opacity: 0.5, marginLeft: 6 }}>
+                      default
+                    </span>
+                  )}
+                </span>
                 {isActive && (
                   <span style={{ fontSize: 11, opacity: 0.65 }}>actief</span>
                 )}
@@ -124,7 +131,7 @@ export default function ThemeSwitcher() {
               lineHeight: 1.4,
             }}
           >
-            Vier richtingen — zelfde inhoud, ander gevoel.
+            Vier blauw-richtingen — zelfde inhoud, ander gevoel.
           </div>
         </div>
       )}
@@ -153,12 +160,12 @@ export default function ThemeSwitcher() {
             height: 12,
             borderRadius: "50%",
             background:
-              THEMES.find((t) => t.key === active)?.swatch ?? "#E66B2C",
+              THEMES.find((t) => t.key === active)?.swatch ?? "#2A5FBF",
             boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.25)",
           }}
         />
         <span style={{ fontWeight: 500 }}>
-          Thema: {THEMES.find((t) => t.key === active)?.label ?? "Current"}
+          Thema: {THEMES.find((t) => t.key === active)?.label ?? "Azure"}
         </span>
         <span style={{ opacity: 0.55, fontSize: 11 }}>
           {open ? "✕" : "▾"}

@@ -59,19 +59,25 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 
 ### Theme exploration (canvas + productie)
 
-V4U Platform bestaat in 4 themavarianten:
-- `V4UPlatform.tsx` — Current: bone + sage + tangerine, Instrument Serif (default)
-- `V4UStudio.tsx` — Editorial light gallery: off-white + forest green + copper, Fraunces serif, vierkante knoppen
-- `V4UTwilight.tsx` — Nocturnal dark: aubergine + champagne + soft gold, Cormorant Garamond italic, gouden pill-knoppen
-- `V4UAzure.tsx` — Helder & kalm met blauwe accenten: cream + midnight navy + cobalt blue, Instrument Serif, pill-knoppen
+Klant heeft Azure gekozen als richting. V4U Platform bestaat nu in 4 blauw-varianten (Azure = default, plus 3 nieuwe blauwere richtingen geïnspireerd op cosmic/neon-referentiebeeld):
+- `V4UAzure.tsx` — **DEFAULT**. Helder & kalm met blauwe accenten: cream + midnight navy + cobalt blue, Instrument Serif, pill-knoppen. Prefix `v4ua-`.
+- `V4UCosmos.tsx` — Diepe cosmische nacht: deep indigo bg (#0A0E2E) + electric cyan (#4FC3FF) + violet (#7B4FFF) glow + neon-oranje accent. Fixed cosmic-bg radial gradients + twinkling starfield overlay. Prefix `v4uco-`.
+- `V4UAurora.tsx` — Lichte ijsblauwe gradient (cream → ice blue → sky blue) met aurora-radial-washes (lavender, cobalt, cyan). Cobalt accent (#2E5BE6) + soft sky tint (#A8C0FF). Prefix `v4urau-`.
+- `V4UNocturne.tsx` — Mid-navy bg (#0E1B3A) met cobalt mesh-glow (cobalt + cyan + violet radial blobs) + subtiele grid-overlay met radial mask. Cobalt (#4D8FFF) + cyan (#00D4FF) accents. Prefix `v4un-`.
 
-Alle vier self-contained (CSS via `useEffect`, unieke class-prefixes `v4up-` / `v4us-` / `v4ut-` / `v4ua-`, unieke keyframe-namen en SVG-IDs) — collision-free.
+Alle vier self-contained (CSS via `useEffect`, unieke class-prefixes, unieke keyframe-namen en SVG-IDs) — collision-free. Cosmos en Nocturne gebruiken semantic ink/bone-swap zodat dark mode werkt zonder elke inline style te herschrijven: `ink` wordt licht (text + "inverted" sectie-bg dat als licht editorial-paneel verschijnt op de donkere page).
 
 Twee plekken waar ze leven:
-1. **Canvas** — `artifacts/mockup-sandbox/src/components/mockups/v4u-platform/V4U*.tsx` (4 iframes side-by-side voor interne vergelijking)
-2. **Productie** — `artifacts/v4u-platform/src/components/V4U*.tsx` (alle 4 wonen in 1 artifact, `App.tsx` rendert de juiste op basis van `?theme=` query param). `BEVESTIGING_URL = '/v4u-bevestiging/'` constant + alle CTA-`<button>`s zijn `<a href={BEVESTIGING_URL}>` in alle 4 productie-varianten. `ThemeSwitcher.tsx` is een floating widget rechtsonder met 4 swatches die `?theme=` zet via `window.location.href` (full reload zorgt voor schone CSS-state).
+1. **Canvas** — `artifacts/mockup-sandbox/src/components/mockups/v4u-platform/V4U*.tsx` (oude varianten staan hier nog voor referentie; werkbaar maar niet meer in productie).
+2. **Productie** — `artifacts/v4u-platform/src/components/V4U*.tsx` (alle 4 wonen in 1 artifact, `App.tsx` rendert de juiste op basis van `?theme=` query param). `BEVESTIGING_URL = '/v4u-bevestiging/'` constant + alle CTA-`<button>`s zijn `<a href={BEVESTIGING_URL}>` in alle 4 productie-varianten. `ThemeSwitcher.tsx` is een floating widget rechtsonder met 4 swatches die `?theme=` zet via `window.location.href`.
 
-Wanneer klant uiteindelijk kiest: maak gekozen variant default in `App.tsx` (verwijder switcher + 3 andere imports + bestanden). Tot die tijd: hand-off-link = `/` met switcher.
+Hand-off-URLs:
+- Default (Azure): `/`
+- Cosmos: `/?theme=cosmos`
+- Aurora: `/?theme=aurora`
+- Nocturne: `/?theme=nocturne`
+
+Wanneer klant uiteindelijk kiest tussen deze 4: maak gekozen variant default in `App.tsx` (verwijder switcher + 3 andere imports + bestanden).
 
 ### V4U docs
 
