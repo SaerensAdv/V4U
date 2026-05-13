@@ -331,10 +331,11 @@ const PhilosophySection: React.FC = () => {
                   className="v4urau-mono"
                   style={{
                     textTransform: 'uppercase', letterSpacing: '0.18em',
-                    fontSize: 14, color: c.blue, fontWeight: 500,
-                    padding: '12px 24px', border: `1px solid ${c.border}`, borderRadius: 100,
-                    background: 'rgba(255,255,255,0.4)',
+                    fontSize: 14, color: c.blueDeep, fontWeight: 600,
+                    padding: '14px 26px', border: `1px solid ${c.borderStrong}`, borderRadius: 100,
+                    background: 'rgba(255,255,255,0.85)',
                     backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+                    boxShadow: '0 4px 16px -8px rgba(46,91,230,0.25)',
                   }}
                 >
                   {active.meaning}
@@ -344,9 +345,9 @@ const PhilosophySection: React.FC = () => {
                   animate={reduceMotion ? undefined : { opacity: 1 }}
                   transition={{ delay: 0.3, duration: 0.5 }}
                   style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: 'clamp(20px, 2vw, 28px)', lineHeight: 1.5,
-                    color: c.ink, fontWeight: 300, maxWidth: '36ch', margin: 0,
+                    fontFamily: "'Instrument Serif', serif",
+                    fontSize: 'clamp(24px, 2.4vw, 34px)', lineHeight: 1.4,
+                    color: c.inkDeep, fontWeight: 400, maxWidth: '32ch', margin: 0,
                   }}
                 >
                   {renderBody(active.body, active.accent)}
