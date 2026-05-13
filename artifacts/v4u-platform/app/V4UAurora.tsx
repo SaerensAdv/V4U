@@ -205,6 +205,7 @@ const philosophyItems = [
 
 const PhilosophySection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const sentinelRefs = useRef<Array<HTMLDivElement | null>>([null, null, null]);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -218,27 +219,26 @@ const PhilosophySection: React.FC = () => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Direct scroll listener: compute progress through the pinned range and pick the active tab.
+  // IntersectionObserver: 3 tiling sentinels (each 100vh tall, stacked).
+  // Whichever covers the viewport's vertical center line is the active tab.
+  // This works inside iframes / nested scroll contexts where window.scroll events may not fire.
   React.useEffect(() => {
     if (!pinned) return;
-    const compute = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = Math.max(1, rect.height - vh); // pinned scroll range
-      const scrolled = -rect.top; // 0 when section top hits viewport top
-      const progress = Math.max(0, Math.min(1, scrolled / total));
-      const next = progress < 1 / 3 ? 0 : progress < 2 / 3 ? 1 : 2;
-      setActive((prev) => (prev === next ? prev : next));
-    };
-    compute();
-    window.addEventListener('scroll', compute, { passive: true });
-    window.addEventListener('resize', compute);
-    return () => {
-      window.removeEventListener('scroll', compute);
-      window.removeEventListener('resize', compute);
-    };
+    const sentinels = sentinelRefs.current.filter((el): el is HTMLDivElement => !!el);
+    if (sentinels.length === 0) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const idx = sentinels.indexOf(entry.target as HTMLDivElement);
+          if (idx >= 0) setActive(idx);
+        });
+      },
+      // Effective root rect = horizontal line at viewport center
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
+    );
+    sentinels.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
   }, [pinned]);
 
   const item = philosophyItems[active];
@@ -255,15 +255,12 @@ const PhilosophySection: React.FC = () => {
   };
 
   const scrollToTab = (i: number) => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const total = Math.max(1, rect.height - vh);
-    // Land in the middle of each band: 1/6, 3/6, 5/6
-    const ratios = [1 / 6, 3 / 6, 5 / 6];
-    const target = window.scrollY + rect.top + total * ratios[i];
-    window.scrollTo({ top: target, behavior: 'smooth' });
+    // scrollIntoView works correctly inside any scroll container (window, iframe, etc.)
+    // 'center' lands the sentinel right on the observer's center band.
+    const sentinel = sentinelRefs.current[i];
+    if (sentinel) {
+      sentinel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   };
 
   const onTabsKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -319,7 +316,20 @@ const PhilosophySection: React.FC = () => {
   }
 
   return (
-    <section ref={sectionRef} aria-labelledby="filosofie-heading" style={{ position: 'relative', height: '250vh', isolation: 'isolate' }}>
+    <section ref={sectionRef} aria-labelledby="filosofie-heading" style={{ position: 'relative', height: '300vh', isolation: 'isolate' }}>
+      {/* Tiling sentinels: 3 × 100vh stacked. Observer fires when one covers viewport center. */}
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          ref={(el) => { sentinelRefs.current[i] = el; }}
+          aria-hidden
+          style={{
+            position: 'absolute', left: 0, right: 0,
+            top: `${i * 100}vh`, height: '100vh',
+            pointerEvents: 'none',
+          }}
+        />
+      ))}
       <div style={{
         position: 'sticky', top: 0, height: '100vh', overflow: 'hidden',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
