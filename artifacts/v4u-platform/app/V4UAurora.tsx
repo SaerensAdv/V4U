@@ -205,7 +205,6 @@ const philosophyItems = [
 
 const PhilosophySection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const sentinelRefs = useRef<Array<HTMLDivElement | null>>([null, null, null]);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -219,24 +218,27 @@ const PhilosophySection: React.FC = () => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // IntersectionObserver: track which sentinel sits at the viewport's vertical center.
+  // Direct scroll listener: compute progress through the pinned range and pick the active tab.
   React.useEffect(() => {
     if (!pinned) return;
-    const sentinels = sentinelRefs.current.filter((el): el is HTMLDivElement => !!el);
-    if (sentinels.length === 0) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        // Pick the sentinel currently intersecting (within the centered band)
-        const hit = entries.find((e) => e.isIntersecting);
-        if (!hit) return;
-        const idx = sentinels.indexOf(hit.target as HTMLDivElement);
-        if (idx >= 0) setActive(idx);
-      },
-      // 1px tall horizontal band right at the viewport center
-      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
-    );
-    sentinels.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    const compute = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = Math.max(1, rect.height - vh); // pinned scroll range
+      const scrolled = -rect.top; // 0 when section top hits viewport top
+      const progress = Math.max(0, Math.min(1, scrolled / total));
+      const next = progress < 1 / 3 ? 0 : progress < 2 / 3 ? 1 : 2;
+      setActive((prev) => (prev === next ? prev : next));
+    };
+    compute();
+    window.addEventListener('scroll', compute, { passive: true });
+    window.addEventListener('resize', compute);
+    return () => {
+      window.removeEventListener('scroll', compute);
+      window.removeEventListener('resize', compute);
+    };
   }, [pinned]);
 
   const item = philosophyItems[active];
@@ -253,11 +255,14 @@ const PhilosophySection: React.FC = () => {
   };
 
   const scrollToTab = (i: number) => {
-    const sentinel = sentinelRefs.current[i];
-    if (!sentinel) return;
-    const rect = sentinel.getBoundingClientRect();
-    // Center the sentinel in the viewport so the observer fires on it.
-    const target = window.scrollY + rect.top - window.innerHeight / 2 + rect.height / 2;
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const total = Math.max(1, rect.height - vh);
+    // Land in the middle of each band: 1/6, 3/6, 5/6
+    const ratios = [1 / 6, 3 / 6, 5 / 6];
+    const target = window.scrollY + rect.top + total * ratios[i];
     window.scrollTo({ top: target, behavior: 'smooth' });
   };
 
@@ -314,20 +319,7 @@ const PhilosophySection: React.FC = () => {
   }
 
   return (
-    <section ref={sectionRef} aria-labelledby="filosofie-heading" style={{ position: 'relative', height: '300vh', isolation: 'isolate' }}>
-      {/* Sentinels: 3 invisible markers spaced through the section. Observer fires when one crosses viewport center. */}
-      {[0, 1, 2].map((i) => (
-        <div
-          key={i}
-          ref={(el) => { sentinelRefs.current[i] = el; }}
-          aria-hidden
-          style={{
-            position: 'absolute', left: 0, right: 0,
-            top: `calc(${(i + 0.5) * 100}vh - 1px)`,
-            height: 2, pointerEvents: 'none',
-          }}
-        />
-      ))}
+    <section ref={sectionRef} aria-labelledby="filosofie-heading" style={{ position: 'relative', height: '250vh', isolation: 'isolate' }}>
       <div style={{
         position: 'sticky', top: 0, height: '100vh', overflow: 'hidden',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
