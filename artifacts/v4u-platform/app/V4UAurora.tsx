@@ -219,9 +219,7 @@ const PhilosophySection: React.FC = () => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // IntersectionObserver: 3 tiling sentinels (each 100vh tall, stacked).
-  // Whichever covers the viewport's vertical center line is the active tab.
-  // This works inside iframes / nested scroll contexts where window.scroll events may not fire.
+  // IntersectionObserver: 3 tiling sentinels — handles the scroll-position-driven case
   React.useEffect(() => {
     if (!pinned) return;
     const sentinels = sentinelRefs.current.filter((el): el is HTMLDivElement => !!el);
@@ -234,12 +232,98 @@ const PhilosophySection: React.FC = () => {
           if (idx >= 0) setActive(idx);
         });
       },
-      // Effective root rect = horizontal line at viewport center
       { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
     );
     sentinels.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
   }, [pinned]);
+
+  // Wheel-jacking: intercept wheel events while the section is on screen and we
+  // haven't reached the last tab yet. This makes the section feel "pinned" and
+  // works in any scroll context (including embedded iframes).
+  const lastWheelRef = useRef(0);
+  React.useEffect(() => {
+    if (!pinned) return;
+    const THROTTLE = 650;
+    const onWheel = (e: WheelEvent) => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // The section is "engaged" when its visible area fills most of the viewport
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(vh, rect.bottom);
+      const visible = Math.max(0, visibleBottom - visibleTop);
+      if (visible < vh * 0.6) return; // section must dominate the screen
+      const dy = e.deltaY;
+      if (Math.abs(dy) < 4) return;
+      const now = performance.now();
+      if (now - lastWheelRef.current < THROTTLE) {
+        // Still cooling down — eat scroll input so the page doesn't drift
+        if ((dy > 0 && active < 2) || (dy < 0 && active > 0)) {
+          e.preventDefault();
+        }
+        return;
+      }
+      if (dy > 0 && active < 2) {
+        e.preventDefault();
+        lastWheelRef.current = now;
+        setActive((prev) => Math.min(2, prev + 1));
+      } else if (dy < 0 && active > 0) {
+        e.preventDefault();
+        lastWheelRef.current = now;
+        setActive((prev) => Math.max(0, prev - 1));
+      }
+      // At boundary (active===2 + scroll down, or active===0 + scroll up): allow normal scroll
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [pinned, active]);
+
+  // Touch support for mobile-ish trackpads / touchscreens that don't fire wheel
+  const touchStartRef = useRef<{ y: number; t: number } | null>(null);
+  React.useEffect(() => {
+    if (!pinned) return;
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartRef.current = { y: e.touches[0].clientY, t: performance.now() };
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const start = touchStartRef.current;
+      if (!start) return;
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(vh, rect.bottom);
+      const visible = Math.max(0, visibleBottom - visibleTop);
+      if (visible < vh * 0.6) return;
+      const dy = start.y - e.touches[0].clientY; // positive = swipe up = next
+      if (Math.abs(dy) < 30) return;
+      const now = performance.now();
+      if (now - lastWheelRef.current < 650) {
+        if ((dy > 0 && active < 2) || (dy < 0 && active > 0)) e.preventDefault();
+        return;
+      }
+      if (dy > 0 && active < 2) {
+        e.preventDefault();
+        lastWheelRef.current = now;
+        touchStartRef.current = { y: e.touches[0].clientY, t: now };
+        setActive((prev) => Math.min(2, prev + 1));
+      } else if (dy < 0 && active > 0) {
+        e.preventDefault();
+        lastWheelRef.current = now;
+        touchStartRef.current = { y: e.touches[0].clientY, t: now };
+        setActive((prev) => Math.max(0, prev - 1));
+      }
+    };
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, [pinned, active]);
 
   const item = philosophyItems[active];
   const renderBody = (body: string, accent: string) => {
