@@ -32,25 +32,13 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 
 ### Active artifacts
 
-- `artifacts/api-server` — Express API. V4U routes mounted at `/api/v4u-bevestigingen` (POST publiek, GET list/by-id + DELETE admin-only via `X-Admin-Token` header → timing-safe vs `V4U_ADMIN_PASSWORD`).
-- `artifacts/mockup-sandbox` — canvas + V4U Platform v6 mockup at `src/components/mockups/v4u-platform/V4UPlatform.tsx`. NB: `v4u-together` mockup heeft een preexisting framer-motion `Easing` typing-error; raakt productiecode niet.
-- `artifacts/v4u-bevestiging` — Dutch client confirmation form (react-vite). 27 vragen uit `docs/v4u/_klant-bevestiging/2026-05-05-foundation-en-coaching.md`. Routes: `/`, `/formulier`, `/overzicht`, `/admin`. Op `/overzicht`: primaire knop **"Verstuur naar V4U"** (POST naar API → DB). Backups: print-to-PDF, copy markdown, mailto. Admin-pagina toont alle inzendingen met expand/delete/JSON-download.
-- `artifacts/v4u-platform` — **Next.js 16 (App Router)** website op `/`. Single-page Aurora-thema. Alle CTA-knoppen linken naar `/v4u-bevestiging/`. Productie draait via `next start` (Node-service, port 25880); `/` wordt static-pre-rendered voor SEO. Klaar om later API routes / server components toe te voegen.
+- `artifacts/api-server` — Express API. Enkel `/api/healthz` momenteel. V4U-bevestiging routes zijn verwijderd samen met dat artifact (mei 2026).
+- `artifacts/mockup-sandbox` — canvas voor design-experimenten. Bevat oude V4U thema-mockups onder `src/components/mockups/v4u-*/`. NB: `v4u-together` heeft een pre-existing framer-motion `Easing` typing-error; raakt productiecode niet.
+- `artifacts/v4u-platform` — **Next.js 16 (App Router)** website op `/`. Single-page Aurora-thema. CTA-knoppen wijzen voorlopig naar `#` (placeholder; `BEVESTIGING_URL` constant bovenaan `app/V4UAurora.tsx`) — bevestigingsformulier-artifact is verwijderd.
 
 ### Database
 
-- `bevestigingen` tabel in `lib/db/src/schema/bevestigingen.ts` — id (serial), naam, functie, email, filledQuestions, totalQuestions, answers (jsonb), submittedAt.
-
-### Klant hand-off (links)
-
-1. Design preview met theme-switcher — `/` (v4u-platform)
-   - Default (Current): `/`
-   - Studio: `/?theme=studio`
-   - Twilight: `/?theme=twilight`
-   - Azure: `/?theme=azure`
-   - Floating widget rechtsonder ("Thema: …") laat klant tussen 4 thema's wisselen op één URL.
-2. Bevestigingsformulier — `/v4u-bevestiging/`
-3. Founder admin — `/v4u-bevestiging/admin` (wachtwoord = `V4U_ADMIN_PASSWORD` secret)
+Geen actieve V4U-tabellen. Het oude `bevestigingen` tabel kan nog in de Postgres-DB staan (niet automatisch geschoond bij artifact-delete). Schema-folder `lib/db/src/schema/` is leeg op een placeholder na.
 
 ### Brand tokens (V4U)
 

@@ -12,38 +12,3 @@ export interface HealthStatus {
 export interface ApiError {
   error: string;
 }
-
-export type CreateBevestigingBodyAnswers = { [key: string]: unknown };
-
-export interface CreateBevestigingBody {
-  /** @nullable */
-  naam?: string | null;
-  /** @nullable */
-  functie?: string | null;
-  /** @nullable */
-  email?: string | null;
-  filledQuestions: string;
-  totalQuestions: string;
-  answers: CreateBevestigingBodyAnswers;
-}
-
-export interface BevestigingSummary {
-  id: number;
-  submittedAt: string;
-}
-
-export type BevestigingAnswers = { [key: string]: unknown };
-
-export interface Bevestiging {
-  id: number;
-  /** @nullable */
-  naam?: string | null;
-  /** @nullable */
-  functie?: string | null;
-  /** @nullable */
-  email?: string | null;
-  filledQuestions: string;
-  totalQuestions: string;
-  answers: BevestigingAnswers;
-  submittedAt: string;
-}

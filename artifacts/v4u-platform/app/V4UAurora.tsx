@@ -29,7 +29,7 @@ const c = {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const BEVESTIGING_URL = '/v4u-bevestiging/';
+const BEVESTIGING_URL = '#';
 
 const FONTS = `
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');

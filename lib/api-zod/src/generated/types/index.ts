@@ -7,9 +7,4 @@
  */
 
 export * from "./apiError";
-export * from "./bevestiging";
-export * from "./bevestigingAnswers";
-export * from "./bevestigingSummary";
-export * from "./createBevestigingBody";
-export * from "./createBevestigingBodyAnswers";
 export * from "./healthStatus";
