@@ -219,116 +219,129 @@ const PhilosophySection: React.FC = () => {
   };
 
   return (
-    <section
-      aria-labelledby="filosofie-heading"
-      style={{
-        position: 'relative',
-        background: '#F6F1E8',
-        padding: 'clamp(80px, 10vw, 140px) clamp(24px, 5vw, 80px)',
-        scrollMarginTop: 96,
-      }}
-    >
-      <div style={{
-        maxWidth: 1280, margin: '0 auto',
-        display: 'grid',
-        gridTemplateColumns: 'minmax(220px, 1fr) minmax(0, 2.4fr)',
-        gap: 'clamp(48px, 8vw, 120px)',
-        alignItems: 'start',
-      }}
-        className="v4urau-phil-grid"
-      >
-        {/* LEFT — sticky title block */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          style={{ position: 'sticky', top: 96, display: 'flex', flexDirection: 'column', gap: 20 }}
-          className="v4urau-phil-title-col"
+    <div aria-labelledby="filosofie-heading" id="filosofie">
+      {philosophyItems.map((p, i) => (
+        <section
+          key={p.k}
+          id={`filosofie-${p.k.toLowerCase()}`}
+          aria-label={`${p.k} — ${p.meaning}`}
+          style={{
+            position: 'relative',
+            minHeight: '100vh',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            padding: 'clamp(80px, 10vh, 140px) clamp(24px, 6vw, 96px)',
+            background: i === 0
+              ? 'linear-gradient(180deg, #EEF3FF 0%, #DDE7FF 100%)'
+              : i === 1
+              ? 'linear-gradient(180deg, #DDE7FF 0%, #C9DBFF 100%)'
+              : 'linear-gradient(180deg, #C9DBFF 0%, #DDE7FF 100%)',
+            overflow: 'hidden',
+            scrollMarginTop: 0,
+          }}
         >
-          <span className="v4urau-eyebrow" style={{ color: c.blue }}>00 / De Filosofie</span>
-          <h2
-            id="filosofie-heading"
-            className="v4urau-display"
-            style={{ fontSize: 'clamp(48px, 6.5vw, 88px)', lineHeight: 0.95, margin: 0, color: c.inkDeep, letterSpacing: '-0.02em' }}
-          >
-            V · 4 · Unity
-          </h2>
-        </motion.div>
+          {/* Aurora wash per panel */}
+          <div aria-hidden style={{
+            position: 'absolute', inset: 0, pointerEvents: 'none',
+            background:
+              i === 0 ? 'radial-gradient(ellipse 80% 60% at 20% 30%, rgba(168,192,255,0.55), transparent 60%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(107,91,217,0.30), transparent 60%)'
+            : i === 1 ? 'radial-gradient(ellipse 70% 60% at 80% 25%, rgba(46,91,230,0.30), transparent 60%), radial-gradient(ellipse 60% 50% at 15% 75%, rgba(168,192,255,0.50), transparent 60%)'
+            :          'radial-gradient(ellipse 75% 55% at 50% 20%, rgba(107,91,217,0.30), transparent 60%), radial-gradient(ellipse 60% 60% at 50% 90%, rgba(46,91,230,0.25), transparent 60%)',
+          }} />
 
-        {/* RIGHT — 3 stacked editorial rows */}
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {philosophyItems.map((p, i) => (
-            <motion.article
-              key={p.k}
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(80px, 120px) minmax(0, 1fr)',
-                gap: 'clamp(24px, 5vw, 64px)',
-                alignItems: 'start',
-                padding: 'clamp(36px, 5vw, 56px) 0',
-                borderTop: i === 0 ? 'none' : '1px solid rgba(11, 24, 56, 0.12)',
-              }}
-              className="v4urau-phil-row"
-            >
-              {/* Big italic letter */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 32 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            style={{
+              position: 'relative', zIndex: 1,
+              maxWidth: 1100, width: '100%',
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 7fr)',
+              gap: 'clamp(40px, 6vw, 96px)',
+              alignItems: 'center',
+            }}
+            className="v4urau-phil-fs-row"
+          >
+            {/* LEFT — eyebrow + giant italic letter */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <div className="v4urau-mono" style={{
+                fontSize: 12, letterSpacing: '0.24em', textTransform: 'uppercase',
+                color: c.blue, fontWeight: 500,
+              }}>
+                {String(i + 1).padStart(2, '0')} / 03 — De Filosofie
+              </div>
               <div
                 className="v4urau-display"
                 style={{
-                  fontSize: 'clamp(56px, 6vw, 88px)',
-                  lineHeight: 0.9,
+                  fontSize: 'clamp(140px, 22vw, 320px)',
+                  lineHeight: 0.85,
                   color: c.blue,
                   fontStyle: 'italic',
                   margin: 0,
-                  letterSpacing: '-0.01em',
+                  letterSpacing: '-0.04em',
+                  textShadow: '0 8px 40px rgba(46,91,230,0.18)',
                 }}
+                {...(i === 0 && { id: 'filosofie-heading' })}
               >
                 {p.k}
               </div>
+            </div>
 
-              {/* Meaning + body */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 18, paddingTop: 14 }}>
-                <div
-                  className="v4urau-mono"
-                  style={{
-                    fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase',
-                    color: c.blue, fontWeight: 600,
-                  }}
-                >
-                  {p.meaning}
-                </div>
-                <p
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: 'clamp(17px, 1.4vw, 19px)',
-                    lineHeight: 1.6,
-                    color: c.inkDeep,
-                    fontWeight: 400,
-                    margin: 0,
-                    maxWidth: '52ch',
-                  }}
-                >
-                  {renderBody(p.body, p.accent)}
-                </p>
+            {/* RIGHT — meaning + body */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+              <div className="v4urau-mono" style={{
+                fontSize: 13, letterSpacing: '0.2em', textTransform: 'uppercase',
+                color: c.blueDeep, fontWeight: 600,
+              }}>
+                {p.meaning}
               </div>
-            </motion.article>
-          ))}
-          <div aria-hidden style={{ height: 1, background: 'rgba(11, 24, 56, 0.12)' }} />
-        </div>
-      </div>
+              <p
+                className="v4urau-display"
+                style={{
+                  fontSize: 'clamp(28px, 3.4vw, 48px)',
+                  lineHeight: 1.25,
+                  color: c.inkDeep,
+                  fontWeight: 400,
+                  margin: 0,
+                  maxWidth: '22ch',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                {renderBody(p.body, p.accent)}
+              </p>
+
+              {/* Progress dots */}
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 16 }}>
+                {philosophyItems.map((_, j) => (
+                  <div
+                    key={j}
+                    aria-hidden
+                    style={{
+                      width: j === i ? 32 : 8, height: 8, borderRadius: 999,
+                      background: j === i ? c.blue : 'rgba(46,91,230,0.25)',
+                      transition: 'all 0.4s ease',
+                    }}
+                  />
+                ))}
+                <span className="v4urau-mono" style={{
+                  marginLeft: 12, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
+                  color: c.warm,
+                }}>
+                  {i < philosophyItems.length - 1 ? '↓ Scroll' : '↓ Verder'}
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+      ))}
 
       <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 760px) {
-          .v4urau-phil-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
-          .v4urau-phil-title-col { position: static !important; }
-          .v4urau-phil-row { grid-template-columns: minmax(64px, 96px) 1fr !important; }
+          .v4urau-phil-fs-row { grid-template-columns: 1fr !important; gap: 32px !important; text-align: left; }
         }
       ` }} />
-    </section>
+    </div>
   );
 };
 
