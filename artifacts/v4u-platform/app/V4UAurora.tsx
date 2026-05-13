@@ -113,11 +113,11 @@ const EcoRing: React.FC = () => {
           <circle cx={cx} cy={cy + R} r="2.5" fill={c.ink} />
         </g>
 
-        {/* Center mark — V·4·U */}
+        {/* Center mark — V4U badge logo */}
         <g>
-          <circle cx={cx} cy={cy} r="58" fill={c.ink} />
-          <text x={cx} y={cy + 6} textAnchor="middle" fill={c.bone} style={{ fontFamily: 'Instrument Serif, serif', fontSize: 32, letterSpacing: '0.02em' }}>V · 4 · U</text>
-          <text x={cx} y={cy + 28} textAnchor="middle" fill={c.blueTint} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.3em' }}>VFORUNITY.BE</text>
+          <circle cx={cx} cy={cy} r="62" fill={c.bone} />
+          <image href="/v4u-badge.png" x={cx - 56} y={cy - 56} width="112" height="112" preserveAspectRatio="xMidYMid meet" />
+          <text x={cx} y={cy + 80} textAnchor="middle" fill={c.blue} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 8, letterSpacing: '0.3em' }}>VFORUNITY.BE</text>
         </g>
       </svg>
 
@@ -244,10 +244,9 @@ const V4UAurora: React.FC = () => {
         borderBottom: `1px solid ${c.border}`
       }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '18px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: c.ink }}>
-            <div style={{ width: 32, height: 32, background: c.ink, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c.bone, fontFamily: 'Instrument Serif, serif', fontSize: 18 }}>V</div>
-            <span className="v4urau-display" style={{ fontSize: 22 }}>V<span className="v4urau-italic" style={{ color: c.blue }}>4</span>U</span>
-            <span className="v4urau-mono v4urau-hide-mobile" style={{ fontSize: 10, letterSpacing: '0.2em', color: c.blue, marginLeft: 4 }}>VFORUNITY.BE</span>
+          <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', color: c.ink }} aria-label="V4U — V for Unity">
+            <img src="/v4u-logo.png" alt="V4U" style={{ height: 32, width: 'auto', display: 'block' }} />
+            <span className="v4urau-mono v4urau-hide-mobile" style={{ fontSize: 10, letterSpacing: '0.2em', color: c.blue }}>V FOR UNITY · VFORUNITY.BE</span>
           </a>
           <div className="v4urau-hide-mobile" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
             {navLinks.map((l) => (
@@ -394,10 +393,11 @@ const V4UAurora: React.FC = () => {
         <div style={{ maxWidth: 980, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 56, alignItems: 'center' }}>
           <div style={{ aspectRatio: '4/5', background: `linear-gradient(135deg, ${c.ink}, ${c.blue})`, borderRadius: 18, position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 30% 30%, ${c.blueTint}66, transparent 60%)` }} />
-            <div style={{ position: 'absolute', bottom: 20, left: 20, color: c.bone }}>
+            <div style={{ position: 'absolute', bottom: 20, left: 20, color: c.bone, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', opacity: 0.8, color: c.blueTint }}>OPRICHTER</div>
-              <div className="v4urau-display" style={{ fontSize: 28, marginTop: 4 }}>V4U</div>
+              <img src="/v4u-logo.png" alt="V4U" style={{ height: 28, width: 'auto', display: 'block', filter: 'invert(1) brightness(2)' }} />
             </div>
+            <img src="/v4u-badge.png" alt="" aria-hidden="true" style={{ position: 'absolute', top: 20, right: 20, width: 56, height: 56, borderRadius: '50%', background: c.bone, padding: 4 }} />
           </div>
           <div>
             <div className="v4urau-eyebrow" style={{ marginBottom: 16 }}>02 / Waarom dit bestaat</div>
@@ -815,9 +815,9 @@ const V4UAurora: React.FC = () => {
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 40, marginBottom: 56 }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <div style={{ width: 32, height: 32, background: c.bone, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c.ink, fontFamily: 'Instrument Serif, serif', fontSize: 18 }}>V</div>
-                <span className="v4urau-display" style={{ fontSize: 22 }}>V<span className="v4urau-italic" style={{ color: c.blueTint }}>4</span>U</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+                <img src="/v4u-badge.png" alt="" aria-hidden="true" style={{ width: 36, height: 36, display: 'block', borderRadius: '50%', background: c.bone, padding: 2 }} />
+                <img src="/v4u-logo.png" alt="V4U" style={{ height: 28, width: 'auto', display: 'block', filter: 'invert(1) brightness(2)' }} />
               </div>
               <p style={{ fontSize: 13, color: c.bone + '99', lineHeight: 1.6 }}>Een lifestyle-platform voor wie de cyclus wil doorbreken. Coaching, shop, members/affiliates, partners en events op één plek.</p>
             </div>

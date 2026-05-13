@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { sections } from "@/data/questions";
+import { V4ULogo } from "@/components/v4u-logo";
 
 const TOKEN_KEY = "v4u_admin_token";
 
@@ -180,15 +181,18 @@ export default function Admin() {
           onSubmit={handleLogin}
           className="w-full max-w-md bg-card border border-border rounded-xl p-8 shadow-sm space-y-6"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Lock className="w-5 h-5 text-primary" />
-            </div>
-            <div>
-              <h1 className="font-serif text-2xl">V4U Admin</h1>
-              <p className="text-xs text-muted-foreground">
-                Inzendingen klant-bevestiging
-              </p>
+          <div className="flex flex-col gap-3">
+            <V4ULogo height={28} />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <Lock className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h1 className="font-serif text-2xl">Admin</h1>
+                <p className="text-xs text-muted-foreground">
+                  Inzendingen klant-bevestiging
+                </p>
+              </div>
             </div>
           </div>
 
@@ -232,14 +236,17 @@ export default function Admin() {
   return (
     <div className="min-h-[100dvh] bg-background pb-32">
       <div className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center text-sm font-medium hover:text-primary transition-colors"
-          >
-            <ArrowLeft className="mr-2 w-4 h-4" />
-            Naar formulier
-          </Link>
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <V4ULogo height={28} />
+            <Link
+              href="/"
+              className="hidden sm:flex items-center text-sm font-medium hover:text-primary transition-colors"
+            >
+              <ArrowLeft className="mr-2 w-4 h-4" />
+              Naar formulier
+            </Link>
+          </div>
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"

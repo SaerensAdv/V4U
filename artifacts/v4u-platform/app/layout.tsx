@@ -26,12 +26,26 @@ export const metadata: Metadata = {
     title: "V4U — V for Unity",
     description:
       "Belgisch lifestyle-platform: coaching, cashback-webshop, events en community.",
+    images: [
+      {
+        url: "/v4u-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "V4U — V for Unity",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "V4U — V for Unity",
     description:
       "Belgisch lifestyle-platform: coaching, cashback-webshop, events en community.",
+    images: ["/v4u-logo.png"],
+  },
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
   robots: {
     index: true,

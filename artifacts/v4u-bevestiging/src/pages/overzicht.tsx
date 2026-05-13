@@ -6,6 +6,7 @@ import { Download, Copy, Mail, ArrowLeft, Send, Check } from "lucide-react";
 import { toast } from "sonner";
 import React, { useState } from "react";
 import { useCreateBevestiging } from "@workspace/api-client-react";
+import { V4ULogo } from "@/components/v4u-logo";
 
 export default function Overzicht() {
   const { answers } = useFormStore();
@@ -121,7 +122,7 @@ export default function Overzicht() {
             <ArrowLeft className="mr-2 w-4 h-4" />
             Terug naar formulier
           </Link>
-          <div className="font-serif text-2xl">V<span className="italic text-secondary">4</span>U</div>
+          <V4ULogo height={28} />
         </div>
       </div>
 

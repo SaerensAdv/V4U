@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Check, ArrowRight, ArrowLeft, Save } from "lucide-react";
 import React from "react";
+import { V4ULogo } from "@/components/v4u-logo";
 
 export default function Formulier() {
   const [, setLocation] = useLocation();
@@ -196,7 +197,7 @@ export default function Formulier() {
       {/* Top Nav */}
       <div className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border print-hidden">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="font-serif text-2xl hover:opacity-80 transition-opacity">V<span className="italic text-secondary">4</span>U</Link>
+          <V4ULogo height={28} />
           <div className="flex items-center gap-4 text-sm font-medium">
             <div className="text-muted-foreground hidden sm:block">
               {filledQuestions} van {totalQuestions} ingevuld
