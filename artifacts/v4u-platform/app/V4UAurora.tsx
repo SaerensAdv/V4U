@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
@@ -204,11 +204,11 @@ const philosophyItems = [
 ];
 
 const PhilosophySection: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const reduceMotion = useReducedMotion();
   const N = philosophyItems.length; // 3
+  const panelRefs = useRef<(HTMLElement | null)[]>([]);
 
   React.useEffect(() => {
     const mq = window.matchMedia('(max-width: 760px)');
@@ -220,95 +220,32 @@ const PhilosophySection: React.FC = () => {
 
   const pinned = !isMobile && !reduceMotion;
 
-  // Iframe-proof scrubber: wheel/touch input drives a virtual progress motion
-  // value (0..1). We do NOT rely on document scroll, sticky positioning, or
-  // scroll events — none of which fire reliably inside the Replit canvas iframe.
-  // Wheel events DO fire in iframes regardless, so we use those directly.
-  const progress = useMotionValue(0);
-  const x = useTransform(progress, [0, 1], ['0%', `-${(100 * (N - 1)) / N}%`]);
-  const tabLeft = useTransform(progress, [0, 1], ['0%', `${(100 * (N - 1)) / N}%`]);
-
-  useMotionValueEvent(progress, 'change', (v) => {
-    const seg = Math.min(N - 1, Math.max(0, Math.round(v * (N - 1))));
-    setActive((prev) => (prev === seg ? prev : seg));
-  });
-
-  // Track whether the section dominates the viewport via IntersectionObserver
-  // (works in iframes regardless of scroll-container quirks).
-  const inViewRef = useRef(false);
+  // Track which panel is most-visible via IntersectionObserver.
+  // Iframe-proof: IntersectionObserver works regardless of scroll quirks.
   React.useEffect(() => {
     if (!pinned) return;
-    const sec = sectionRef.current;
-    if (!sec) return;
+    const ratios = new Map<number, number>();
     const obs = new IntersectionObserver(
       (entries) => {
-        inViewRef.current = entries[0].intersectionRatio >= 0.7;
+        entries.forEach((e) => {
+          const i = Number((e.target as HTMLElement).dataset.idx);
+          ratios.set(i, e.intersectionRatio);
+        });
+        let bestI = 0;
+        let bestR = -1;
+        ratios.forEach((r, i) => { if (r > bestR) { bestR = r; bestI = i; } });
+        setActive((prev) => (prev === bestI ? prev : bestI));
       },
-      { threshold: [0, 0.3, 0.5, 0.7, 0.9, 1] }
+      { threshold: [0, 0.25, 0.5, 0.75, 1] }
     );
-    obs.observe(sec);
+    panelRefs.current.forEach((el) => { if (el) obs.observe(el); });
     return () => obs.disconnect();
   }, [pinned]);
 
-  // Wheel hijack: while the section is centered, vertical wheel input drives
-  // progress instead of scrolling the page. At the edges (progress 0 or 1)
-  // and scrolling away, release to normal page scroll.
-  React.useEffect(() => {
-    if (!pinned) return;
-    const VEL = 1 / 1200; // 1200px of wheel delta = full V→Unity sweep
-    const onWheel = (e: WheelEvent) => {
-      if (!inViewRef.current) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      const dy = e.deltaY;
-      if (Math.abs(dy) < 1) return;
-      const cur = progress.get();
-      const atStart = cur <= 0.001;
-      const atEnd = cur >= 0.999;
-      if ((dy < 0 && atStart) || (dy > 0 && atEnd)) return; // release
-      e.preventDefault();
-      const next = Math.max(0, Math.min(1, cur + dy * VEL));
-      progress.set(next);
-    };
-    window.addEventListener('wheel', onWheel, { passive: false });
-    return () => window.removeEventListener('wheel', onWheel);
-  }, [pinned, progress]);
-
-  // Touch hijack for mobile/trackpad
-  const touchRef = useRef<{ y: number; p: number } | null>(null);
-  React.useEffect(() => {
-    if (!pinned) return;
-    const TVEL = 1 / 600;
-    const onStart = (e: TouchEvent) => {
-      if (!inViewRef.current) return;
-      touchRef.current = { y: e.touches[0].clientY, p: progress.get() };
-    };
-    const onMove = (e: TouchEvent) => {
-      const t = touchRef.current;
-      if (!t || !inViewRef.current) return;
-      const dy = t.y - e.touches[0].clientY;
-      const cur = progress.get();
-      const atStart = cur <= 0.001;
-      const atEnd = cur >= 0.999;
-      if ((dy < 0 && atStart) || (dy > 0 && atEnd)) return;
-      e.preventDefault();
-      const next = Math.max(0, Math.min(1, t.p + dy * TVEL));
-      progress.set(next);
-    };
-    const onEnd = () => { touchRef.current = null; };
-    window.addEventListener('touchstart', onStart, { passive: true });
-    window.addEventListener('touchmove', onMove, { passive: false });
-    window.addEventListener('touchend', onEnd, { passive: true });
-    return () => {
-      window.removeEventListener('touchstart', onStart);
-      window.removeEventListener('touchmove', onMove);
-      window.removeEventListener('touchend', onEnd);
-    };
-  }, [pinned, progress]);
-
-  // Tab/dot click → spring-animate progress to that segment
   const scrollToTab = (i: number) => {
-    const target = N <= 1 ? 0 : i / (N - 1);
-    animate(progress, target, { type: 'spring', stiffness: 200, damping: 28 });
+    const el = panelRefs.current[i];
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const renderBody = (body: string, accent: string) => {
@@ -354,145 +291,154 @@ const PhilosophySection: React.FC = () => {
   }
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="filosofie-heading"
-      style={{
-        position: 'relative', height: '100vh', background: c.bone, overflow: 'hidden',
-        display: 'flex', flexDirection: 'column',
-      }}
-    >
-      <div style={{ display: 'contents' }}>
-        {/* Header (heading + tabs) — above the track, always clickable */}
-        <div style={{ position: 'relative', zIndex: 2, padding: '56px 24px 20px' }}>
-          <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gap: 32 }}>
-            <div style={{ textAlign: 'center' }}>
-              <div className="v4urau-eyebrow" style={{ marginBottom: 12, color: c.blue }}>00 / De Filosofie</div>
-              <h2 id="filosofie-heading" className="v4urau-display" style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 0.95, margin: 0, color: c.ink }}>
-                V · 4 · <span className="v4urau-italic" style={{ color: c.blue }}>Unity</span>
-              </h2>
-            </div>
-
-            <div role="tablist" aria-label="V · 4 · Unity"
-              style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
-              <motion.div
-                aria-hidden
-                style={{
-                  position: 'absolute', top: -1, bottom: -1, width: `${100 / N}%`,
-                  left: tabLeft,
-                  background: 'rgba(46,91,230,0.08)',
-                  borderTop: `2px solid ${c.blue}`, borderBottom: `2px solid ${c.blue}`,
-                  pointerEvents: 'none',
-                }}
-              />
-              {philosophyItems.map((p, i) => (
-                <button
-                  key={p.k}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  aria-controls={`filosofie-panel-${i}`}
-                  id={`filosofie-tab-${i}`}
-                  onClick={() => scrollToTab(i)}
-                  style={{
-                    position: 'relative', zIndex: 3, padding: '18px 8px', background: 'transparent', border: 0, cursor: 'pointer',
-                    fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(24px, 3vw, 36px)', lineHeight: 1,
-                    color: i === active ? c.blue : c.warm, fontStyle: i === active ? 'italic' : 'normal',
-                    transition: 'color 0.3s ease',
-                  }}
-                >
-                  {p.k}
-                </button>
-              ))}
-            </div>
+    <div aria-labelledby="filosofie-heading" style={{ position: 'relative', background: c.bone }}>
+      {/* Sticky header — pinned to top of viewport while ANY of the 3 stacked
+          sections is in view. Works natively because the container has 3×100vh
+          of real content below, so the page genuinely scrolls. */}
+      <div
+        style={{
+          position: 'sticky', top: 0, zIndex: 5,
+          padding: '32px 24px 18px',
+          background: 'rgba(246,241,232,0.88)',
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+          borderBottom: `1px solid ${c.border}`,
+        }}
+      >
+        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gap: 20 }}>
+          <div style={{ textAlign: 'center' }}>
+            <div className="v4urau-eyebrow" style={{ marginBottom: 8, color: c.blue }}>00 / De Filosofie</div>
+            <h2 id="filosofie-heading" className="v4urau-display" style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 0.95, margin: 0, color: c.ink }}>
+              V · 4 · <span className="v4urau-italic" style={{ color: c.blue }}>Unity</span>
+            </h2>
           </div>
-        </div>
 
-        {/* Horizontal track — driven by page scroll via x motion value */}
-        <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
-          <motion.div
-            style={{
-              display: 'flex', height: '100%', width: `${N * 100}%`, x,
-            }}
-          >
+          <div role="tablist" aria-label="V · 4 · Unity"
+            style={{ position: 'relative', display: 'grid', gridTemplateColumns: `repeat(${N}, 1fr)`, borderTop: `1px solid ${c.border}` }}>
+            <div
+              aria-hidden
+              style={{
+                position: 'absolute', top: -1, bottom: 0, width: `${100 / N}%`,
+                left: `${(100 * active) / N}%`,
+                background: 'rgba(46,91,230,0.08)',
+                borderTop: `2px solid ${c.blue}`,
+                pointerEvents: 'none',
+                transition: 'left 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            />
             {philosophyItems.map((p, i) => (
-              <div
-                key={p.k}
-                role="tabpanel"
-                id={`filosofie-panel-${i}`}
-                aria-labelledby={`filosofie-tab-${i}`}
-                style={{
-                  flex: `0 0 ${100 / N}%`, height: '100%',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  padding: '0 24px',
-                }}
-              >
-                <div style={{
-                  maxWidth: 1100, width: '100%', display: 'grid',
-                  gridTemplateColumns: 'minmax(180px, 1fr) 2fr', gap: 56, alignItems: 'center',
-                }} className="v4urau-phil-row">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.sec, textTransform: 'uppercase' }}>
-                      {String(i + 1).padStart(2, '0')} / 03 · Begrip
-                    </div>
-                    <div
-                      className="v4urau-display"
-                      style={{
-                        fontSize: 'clamp(120px, 16vw, 220px)',
-                        lineHeight: 0.85, color: c.blue, fontStyle: 'italic', margin: 0,
-                      }}
-                    >
-                      {p.k}
-                    </div>
-                  </div>
-                  <div style={{ display: 'grid', gap: 18 }}>
-                    <div className="v4urau-mono" style={{ fontSize: 13, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase', fontWeight: 600 }}>
-                      {p.meaning}
-                    </div>
-                    <p style={{
-                      fontSize: 'clamp(22px, 2.4vw, 32px)', lineHeight: 1.45,
-                      color: c.ink, fontWeight: 400, margin: 0,
-                      fontFamily: "'Instrument Serif', serif",
-                    }}>
-                      {renderBody(p.body, p.accent)}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Progress dots + scroll hint */}
-        <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, padding: '20px 24px 32px' }}>
-          <div aria-hidden style={{ display: 'flex', gap: 10 }}>
-            {philosophyItems.map((_, i) => (
               <button
-                key={i}
+                key={p.k}
                 type="button"
-                aria-label={`Ga naar paneel ${i + 1}`}
+                role="tab"
+                aria-selected={i === active}
+                aria-controls={`filosofie-panel-${i}`}
+                id={`filosofie-tab-${i}`}
                 onClick={() => scrollToTab(i)}
                 style={{
-                  width: i === active ? 32 : 8, height: 8, borderRadius: 999, padding: 0,
-                  background: i === active ? c.blue : 'rgba(46,91,230,0.25)',
-                  border: 0, cursor: 'pointer',
-                  transition: 'all 0.4s ease',
+                  position: 'relative', zIndex: 3, padding: '14px 8px', background: 'transparent', border: 0, cursor: 'pointer',
+                  fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(20px, 2.4vw, 28px)', lineHeight: 1,
+                  color: i === active ? c.blue : c.warm, fontStyle: i === active ? 'italic' : 'normal',
+                  transition: 'color 0.3s ease',
                 }}
-              />
+              >
+                {p.k}
+              </button>
             ))}
-          </div>
-          <div className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.24em', color: c.sec, textTransform: 'uppercase' }}>
-            ↓ Scroll om verder te gaan
           </div>
         </div>
       </div>
+
+      {/* 3 separate stacked sections — natural 300vh of scrollable content.
+          Each panel slides in from the right when it scrolls into view, so it
+          FEELS like a horizontal sweep while actually being vertical scroll. */}
+      {philosophyItems.map((p, i) => (
+        <section
+          key={p.k}
+          ref={(el) => { panelRefs.current[i] = el; }}
+          data-idx={i}
+          role="tabpanel"
+          id={`filosofie-panel-${i}`}
+          aria-labelledby={`filosofie-tab-${i}`}
+          style={{
+            minHeight: '100vh',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            padding: '120px 24px 80px',
+            position: 'relative',
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, x: 120 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              maxWidth: 1100, width: '100%', display: 'grid',
+              gridTemplateColumns: 'minmax(180px, 1fr) 2fr', gap: 56, alignItems: 'center',
+            }}
+            className="v4urau-phil-row"
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.sec, textTransform: 'uppercase' }}>
+                {String(i + 1).padStart(2, '0')} / 03 · Begrip
+              </div>
+              <div
+                className="v4urau-display"
+                style={{
+                  fontSize: 'clamp(120px, 16vw, 220px)',
+                  lineHeight: 0.85, color: c.blue, fontStyle: 'italic', margin: 0,
+                }}
+              >
+                {p.k}
+              </div>
+            </div>
+            <div style={{ display: 'grid', gap: 18 }}>
+              <div className="v4urau-mono" style={{ fontSize: 13, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase', fontWeight: 600 }}>
+                {p.meaning}
+              </div>
+              <p style={{
+                fontSize: 'clamp(22px, 2.4vw, 32px)', lineHeight: 1.45,
+                color: c.ink, fontWeight: 400, margin: 0,
+                fontFamily: "'Instrument Serif', serif",
+              }}>
+                {renderBody(p.body, p.accent)}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Per-section progress dots, fixed to bottom of viewport while in this section */}
+          {i === active && (
+            <div style={{ position: 'fixed', bottom: 28, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, zIndex: 4, pointerEvents: 'none' }}>
+              <div aria-hidden style={{ display: 'flex', gap: 10, pointerEvents: 'auto' }}>
+                {philosophyItems.map((_, j) => (
+                  <button
+                    key={j}
+                    type="button"
+                    aria-label={`Ga naar paneel ${j + 1}`}
+                    onClick={() => scrollToTab(j)}
+                    style={{
+                      width: j === active ? 32 : 8, height: 8, borderRadius: 999, padding: 0,
+                      background: j === active ? c.blue : 'rgba(46,91,230,0.25)',
+                      border: 0, cursor: 'pointer',
+                      transition: 'all 0.4s ease',
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.24em', color: c.sec, textTransform: 'uppercase' }}>
+                ↓ Scroll om verder te gaan
+              </div>
+            </div>
+          )}
+        </section>
+      ))}
 
       <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 760px) {
           .v4urau-phil-row { grid-template-columns: 1fr !important; gap: 24px !important; text-align: left; }
         }
       ` }} />
-    </section>
+    </div>
   );
 };
 
