@@ -397,7 +397,7 @@ const V4UAurora: React.FC = () => {
               <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', opacity: 0.8, color: c.blueTint }}>OPRICHTER</div>
               <img src="/v4u-logo.png" alt="V4U" style={{ height: 28, width: 'auto', display: 'block', filter: 'invert(1) brightness(2)' }} />
             </div>
-            <img src="/v4u-badge.png" alt="" aria-hidden="true" style={{ position: 'absolute', top: 20, right: 20, width: 56, height: 56, borderRadius: '50%', background: c.bone, padding: 4 }} />
+            <img src="/v4u-badge-white.png" alt="" aria-hidden="true" style={{ position: 'absolute', top: 20, right: 20, width: 56, height: 56, display: 'block' }} />
           </div>
           <div>
             <div className="v4urau-eyebrow" style={{ marginBottom: 16 }}>02 / Waarom dit bestaat</div>
@@ -816,7 +816,7 @@ const V4UAurora: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 40, marginBottom: 56 }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                <img src="/v4u-badge.png" alt="" aria-hidden="true" style={{ width: 36, height: 36, display: 'block', borderRadius: '50%', background: c.bone, padding: 2 }} />
+                <img src="/v4u-badge-white.png" alt="" aria-hidden="true" style={{ width: 36, height: 36, display: 'block' }} />
                 <img src="/v4u-logo.png" alt="V4U" style={{ height: 28, width: 'auto', display: 'block', filter: 'invert(1) brightness(2)' }} />
               </div>
               <p style={{ fontSize: 13, color: c.bone + '99', lineHeight: 1.6 }}>Een lifestyle-platform voor wie de cyclus wil doorbreken. Coaching, shop, members/affiliates, partners en events op één plek.</p>
