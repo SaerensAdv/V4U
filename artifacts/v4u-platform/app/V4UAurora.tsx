@@ -208,20 +208,6 @@ const V4UAurora: React.FC = () => {
   const navLeft = navItems.slice(0, 3);
   const navRight = navItems.slice(3);
 
-  const utilityItems = [
-    'EDITIE 01', 'MEI 2026', 'IN OPBOUW', 'VFORUNITY.BE', 'ANTWERPEN BE',
-    '6 PIJLERS · 1 LIDMAATSCHAP', 'NU LIVE — LIFESTYLE COACHING',
-    'SHOP Q3 2026', 'EVENTS 2027', 'V · 4 · UNITY',
-  ];
-  const utilityStrip = (
-    <span className="v4urau-ed-utility-item">
-      {utilityItems.map((it, i) => (
-        <span key={i} style={{ display: 'inline-flex', gap: '3rem', alignItems: 'center' }}>
-          {it}<span className="dot">·</span>
-        </span>
-      ))}
-    </span>
-  );
   const renderNavLink = (it: { label: string; live?: boolean; tip?: string }) =>
     it.live ? (
       <a key={it.label} href={`#${it.label.toLowerCase()}`} className="v4urau-ed-link">{it.label}</a>
@@ -305,14 +291,8 @@ const V4UAurora: React.FC = () => {
     <div className="v4urau" style={{ minHeight: '100vh' }}>
       <style dangerouslySetInnerHTML={{ __html: FONTS }} />
       <div className="v4urau-aurora-bg" />
-      {/* ───────── NAV (editorial two-row) ───────── */}
+      {/* ───────── NAV (editorial) ───────── */}
       <nav style={{ position: 'sticky', top: 0, zIndex: 50 }}>
-        <div className="v4urau-ed-utility" aria-hidden="true">
-          <div className="v4urau-ed-utility-inner">
-            {utilityStrip}
-            {utilityStrip}
-          </div>
-        </div>
         <div className="v4urau-ed-row">
           <div className="v4urau-ed-grid">
             <div className="v4urau-ed-side v4urau-ed-side-left">
