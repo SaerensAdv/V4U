@@ -4,7 +4,7 @@ import React from 'react';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
-  ShoppingBag, Coins, Network, Calendar, Compass, Mic,
+  ShoppingBag, Calendar, Compass, Mic,
   Leaf, FlaskConical, Wheat, BookOpen, Heart,
   Users, Handshake, Award, MapPin, Utensils,
   CircleDot
@@ -77,8 +77,8 @@ const EcoRing: React.FC = () => {
   const pillars = [
     { label: 'COACHING', icon: Brain },
     { label: 'SHOP', icon: ShoppingBag },
-    { label: 'CASHBACK', icon: Coins },
-    { label: 'NETWERK', icon: Network },
+    { label: 'MEMBERS', icon: Users },
+    { label: 'PARTNERS', icon: Handshake },
     { label: 'EVENTS', icon: Calendar },
     { label: 'TOOLS', icon: Compass }
   ];
@@ -165,12 +165,12 @@ const V4UAurora: React.FC = () => {
   const navLinks = ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'];
 
   const ecoCards = [
-    { num: '01', icon: Brain, title: 'Reality Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
+    { num: '01', icon: Brain, title: 'Lifestyle Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
     { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s — geselecteerd, niet vergaard.', tag: 'Q3 2026' },
-    { num: '03', icon: Coins, title: 'Unity Cashback', body: 'Een puntensysteem dat investeren in jezelf goedkoper maakt. Eendracht tegen inflatie.', tag: 'Q3 2026' },
-    { num: '04', icon: Network, title: 'Het Netwerk', body: 'Partners, consulenten en ambassadors die samen één community vormen.', tag: 'Q4 2026' },
+    { num: '03', icon: Users, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf, samen voordeliger.', tag: 'Q3 2026' },
+    { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Eén weefsel, meer bereik.', tag: 'Q4 2026' },
     { num: '05', icon: Calendar, title: 'Events & Catering', body: 'Seminars, retreats en eigen traiteur (KBO) voor wie samen wil komen.', tag: '2027' },
-    { num: '06', icon: Compass, title: 'Tools & Podcast', body: 'Een eigen app, podcast en community-platform om de beweging te dragen.', tag: 'Later' }
+    { num: '06', icon: Compass, title: 'Tools & Extra', body: 'Een eigen app, podcast en community-platform om de beweging te dragen.', tag: 'Later' }
   ];
 
   const shopCats = [
@@ -188,10 +188,9 @@ const V4UAurora: React.FC = () => {
     { num: '03', title: 'Verzilver of cash uit', body: 'Als korting bij volgende aankoop, of vanaf 5.000 punten cashback uitbetaling.' }
   ];
 
-  const networkRoles = [
+  const partnerRoles = [
     { icon: Handshake, role: 'Partner', desc: 'Winkels, webshops, voedingsconsulenten, yoga-studio\'s en sportcentra die de community willen bereiken.', cta: 'Word partner' },
-    { icon: Award, role: 'Consulent', desc: 'Zelfstandige coaches en specialisten die onder de V4U-vlag werken — toegang tot leden, tools en cashback-streams.', cta: 'Word consulent' },
-    { icon: Users, role: 'Ambassador', desc: 'Leden die nieuwe leden aanbrengen of content delen, en mee-delen in de groei via ambassador-cashback.', cta: 'Word ambassador' }
+    { icon: Award, role: 'Consulent', desc: 'Zelfstandige coaches en specialisten die onder de V4U-vlag werken — toegang tot leden, tools en cashback-streams.', cta: 'Word consulent' }
   ];
 
   const events = [
@@ -202,10 +201,10 @@ const V4UAurora: React.FC = () => {
 
   const roadmap = [
     { phase: 'I', label: 'Nu live', title: 'Lifestyle Coaching', desc: 'Mentaal, fysiek, voeding, sport, longevity.', status: 'live' },
-    { phase: 'II', label: 'Q3 2026', title: 'Webshop & Cashback', desc: 'Producten + Unity-puntensysteem voor leden.', status: 'next' },
-    { phase: 'III', label: 'Q4 2026', title: 'Netwerk & Affiliate', desc: 'Partners, consulenten, ambassador-program.', status: 'planned' },
+    { phase: 'II', label: 'Q3 2026', title: 'Shop & Members/Affiliates', desc: 'Producten + lidmaatschap met cashback en ambassador-programma.', status: 'next' },
+    { phase: 'III', label: 'Q4 2026', title: 'Partners-netwerk', desc: 'Winkels, consulenten en studio\'s sluiten aan op het platform.', status: 'planned' },
     { phase: 'IV', label: '2027', title: 'Events, Seminars & Catering', desc: 'Eigen evenementen + KBO traiteur-tak.', status: 'planned' },
-    { phase: 'V', label: 'Later', title: 'Tools, App & Podcast', desc: 'Community-platform en eigen media-kanaal.', status: 'future' }
+    { phase: 'V', label: 'Later', title: 'Tools & Extra — App, Podcast', desc: 'Community-platform en eigen media-kanaal.', status: 'future' }
   ];
 
   const tiers = [
@@ -274,7 +273,7 @@ const V4UAurora: React.FC = () => {
             </h1>
 
             <p style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
-              Vforunity.be bundelt coaching, voeding, beweging, gemeenschap en cashback in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
+              Vforunity.be bundelt lifestyle coaching, een eigen shop, een members & affiliates-programma, partners en events in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
             </p>
 
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>
@@ -493,20 +492,20 @@ const V4UAurora: React.FC = () => {
         </div>
       </section>
 
-      {/* ───────── PIJLER 03: CASHBACK ───────── */}
-      <section id="cashback" style={{ padding: '120px 32px' }}>
+      {/* ───────── PIJLER 03: MEMBERS & AFFILIATES ───────── */}
+      <section id="members-affiliates" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center', marginBottom: 80 }}>
             <div>
               <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue, marginBottom: 16 }}>PIJLER 03 · Q3 2026</div>
               <h2 className="v4urau-display" style={{ fontSize: 64, marginBottom: 24 }}>
-                Unity <span className="v4urau-italic" style={{ color: c.blue }}>Cashback</span>.
+                Members & <span className="v4urau-italic" style={{ color: c.blue }}>Affiliates</span>.
               </h2>
               <p style={{ fontSize: 18, lineHeight: 1.6, color: c.warm, marginBottom: 16 }}>
-                Een puntensysteem dat investeren in jezelf goedkoper maakt. Wat je in coaching en producten stopt, krijgt iets terug. <em>Eendracht tegen inflatie.</em>
+                Eén lidmaatschap met ledenkortingen, Unity-cashback en het ambassador-programma. Wat je in coaching en producten stopt, krijgt iets terug. <em>Eendracht tegen inflatie.</em>
               </p>
               <p style={{ fontSize: 16, lineHeight: 1.6, color: c.warm }}>
-                Spaar punten via shop-aankopen, coaching, partner-winkels en het ambassador-programma. Verzilver als korting of vanaf 5.000 punten cash uit.
+                Spaar punten via shop-aankopen, coaching en partner-winkels. Breng als affiliate nieuwe leden aan en deel mee in de groei. Verzilver als korting of vanaf 5.000 punten cash uit.
               </p>
             </div>
 
@@ -555,21 +554,21 @@ const V4UAurora: React.FC = () => {
         </div>
       </section>
 
-      {/* ───────── PIJLER 04: NETWERK ───────── */}
-      <section id="netwerk" style={{ background: c.ink, color: c.bone, padding: '120px 32px' }}>
+      {/* ───────── PIJLER 04: PARTNERS ───────── */}
+      <section id="partners" style={{ background: c.ink, color: c.bone, padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ marginBottom: 64, maxWidth: 800 }}>
             <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blueTint, marginBottom: 16 }}>PIJLER 04 · Q4 2026</div>
             <h2 className="v4urau-display" style={{ fontSize: 64, marginBottom: 24 }}>
-              Het <span className="v4urau-italic" style={{ color: c.blueTint }}>Netwerk</span>.
+              De <span className="v4urau-italic" style={{ color: c.blueTint }}>Partners</span>.
             </h2>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: c.bone + 'CC' }}>
-              Drie rollen, één weefsel. Partners, consulenten en ambassadors die samen één community vormen — en mee-delen in de groei.
+              Winkels, webshops, voedingsconsulenten en studio's die mee-bouwen aan het weefsel. Eén netwerk dat de community bereikt — en mee-deelt in de groei.
             </p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-            {networkRoles.map((r) => {
+            {partnerRoles.map((r) => {
               const Icon = r.icon;
               return (
                 <div key={r.role} style={{
@@ -637,12 +636,12 @@ const V4UAurora: React.FC = () => {
         </div>
       </section>
 
-      {/* ───────── PIJLER 06: TOOLS & PODCAST ───────── */}
-      <section id="tools" style={{ padding: '120px 32px' }}>
+      {/* ───────── PIJLER 06: TOOLS & EXTRA ───────── */}
+      <section id="tools-extra" style={{ padding: '120px 32px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 24, marginBottom: 24, flexWrap: 'wrap' }}>
             <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue }}>PIJLER 06 · LATER</div>
-            <h2 className="v4urau-display" style={{ fontSize: 56 }}>Tools & Podcast</h2>
+            <h2 className="v4urau-display" style={{ fontSize: 56 }}>Tools & Extra</h2>
           </div>
           <p style={{ fontSize: 18, lineHeight: 1.55, color: c.warm, maxWidth: 680, marginBottom: 56 }}>
             Een eigen app, podcast en community-platform om de beweging te dragen. Voor wanneer de fundering volledig staat — niet als afleiding, maar als verlenging.
@@ -775,7 +774,7 @@ const V4UAurora: React.FC = () => {
           <h2 className="v4urau-display" style={{ fontSize: 48, textAlign: 'center', marginBottom: 56 }}>Eerlijk over wat dit is — en wat niet.</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {[
-              { q: 'Is dit nu coaching of een webshop?', a: 'Het is een platform. Coaching is de eerste pijler die staat. Shop, cashback, netwerk en events bouwen we publiek mee op — je krijgt vroege toegang als lid.' },
+              { q: 'Is dit nu coaching of een webshop?', a: 'Het is een platform. Coaching is de eerste pijler die staat. Shop, members/affiliates, partners, events en tools & extra bouwen we publiek mee op — je krijgt vroege toegang als lid.' },
               { q: 'Waarom de naam V4U / Vforunity.be?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Vforunity.be is het thuis van die filosofie.' },
               { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Voor wie meer nodig heeft dan één uur per maand, en voor wie therapie niet werkte zoals het bij mij niet werkte.' },
               { q: 'Wat als ik enkel iets wil kopen, geen lid?', a: 'Mag. De shop is straks toegankelijk voor iedereen — leden krijgen alleen voordeligere prijzen en cashback-multiplier.' },
@@ -802,7 +801,7 @@ const V4UAurora: React.FC = () => {
             Word vandaag <span className="v4urau-italic" style={{ color: c.blueTint }}>lid</span> van het platform.
           </h2>
           <p style={{ fontSize: 19, lineHeight: 1.55, color: c.bone + 'CC', marginBottom: 40, maxWidth: 560, marginLeft: 'auto', marginRight: 'auto' }}>
-            Coaching is live. Shop, cashback, netwerk en events bouwen we publiek mee op — leden bouwen mee, krijgen vroege toegang en delen mee in de groei.
+            Coaching is live. Shop, members/affiliates, partners en events bouwen we publiek mee op — leden bouwen mee, krijgen vroege toegang en delen mee in de groei.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary" style={{ padding: '18px 28px', fontSize: 15 }}>Word lid <ArrowRight size={16} /></a>
@@ -820,7 +819,7 @@ const V4UAurora: React.FC = () => {
                 <div style={{ width: 32, height: 32, background: c.bone, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c.ink, fontFamily: 'Instrument Serif, serif', fontSize: 18 }}>V</div>
                 <span className="v4urau-display" style={{ fontSize: 22 }}>V<span className="v4urau-italic" style={{ color: c.blueTint }}>4</span>U</span>
               </div>
-              <p style={{ fontSize: 13, color: c.bone + '99', lineHeight: 1.6 }}>Een lifestyle-platform voor wie de cyclus wil doorbreken. Coaching, shop, cashback, netwerk en events op één plek.</p>
+              <p style={{ fontSize: 13, color: c.bone + '99', lineHeight: 1.6 }}>Een lifestyle-platform voor wie de cyclus wil doorbreken. Coaching, shop, members/affiliates, partners en events op één plek.</p>
             </div>
             {[
               { title: 'Platform', links: ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'] },
