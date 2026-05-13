@@ -92,6 +92,10 @@ V4U Platform artifact is gemigreerd van React+Vite naar **Next.js 16 (App Router
 
 T1 tier-prijzen+namen · T2 cashback-mechaniek · T3 coaching-trajecten · T4 launch-data · T5 KBO-vorm · T6 KBO-traiteur · T7 archetype-namen · T8 Shopify · T9 cashback-handmatig · T10 Stripe/Mollie · T11 ankerplek-locatie
 
+### Designrichtlijn voor nieuwe pagina's
+
+Voor toekomstige sub-pagina's (pijler-detail, manifest, founder, etc.) is **EditorialMagazine** als designtaal gekozen. Referentie: `artifacts/mockup-sandbox/src/components/mockups/v4u-hero/EditorialMagazine.tsx`. Kenmerken: massive Instrument Serif headlines (clamp 72→184px), asymmetrische 12-col grid, dropcap, magazine-masthead eyebrow ("Editie 01 — …"), italic pull-quote-thesis i.p.v. generieke subtitle, dunne horizontale rule + footnote-rij, ingehouden CTA-paar (1 outlined + 1 italic text-link met arrow), generous whitespace (140px+ vertical padding), cobalt italic accent op één sleutelwoord per kop. Aurora-gradient blijft consistent met de homepage. De huidige homepage-hero (V4UAurora.tsx) blijft ongewijzigd.
+
 ### Werkvolgorde pijlers (na coaching)
 
 Cashback → Webshop → Netwerk → Events → Tools
