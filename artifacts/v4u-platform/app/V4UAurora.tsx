@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
-  ArrowRight, ArrowUpRight, Check, Plus,
+  ArrowRight, ArrowUpRight, Check, Plus, Menu, X,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
   ShoppingBag, Calendar, Compass, Mic,
   Leaf, FlaskConical, Wheat, BookOpen, Heart,
@@ -91,17 +91,60 @@ const FONTS = `
 .v4urau-ed-mast { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: ${c.ink}; }
 .v4urau-ed-mast img { height: 36px; width: auto; display: block; }
 .v4urau-ed-mast-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.32em; color: ${c.blue}; text-transform: uppercase; }
+/* ── Mobile menu trigger + drawer ── */
+.v4urau-ed-burger { display: none; background: transparent; border: 1px solid ${c.borderStrong}; border-radius: 999px; width: 40px; height: 40px; align-items: center; justify-content: center; color: ${c.ink}; cursor: pointer; padding: 0; }
+.v4urau-ed-burger:hover { background: ${c.ink}; color: ${c.bone}; border-color: ${c.ink}; }
+.v4urau-ed-burger:focus-visible { outline: 2px solid ${c.blue}; outline-offset: 3px; }
+.v4urau-drawer-backdrop { position: fixed; inset: 0; background: rgba(6, 18, 42, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1); }
+.v4urau-drawer-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
+.v4urau-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(88vw, 360px); background: ${c.bone}; z-index: 100; padding: 24px 28px 32px; transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.22,1,0.36,1); display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overscroll-behavior: contain; box-shadow: -20px 0 60px -30px rgba(6,18,42,0.45); }
+.v4urau-drawer[data-open="true"] { transform: translateX(0); }
+.v4urau-drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.v4urau-drawer-close { background: transparent; border: 1px solid ${c.borderStrong}; border-radius: 999px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: ${c.ink}; cursor: pointer; padding: 0; }
+.v4urau-drawer-close:hover { background: ${c.ink}; color: ${c.bone}; border-color: ${c.ink}; }
+.v4urau-drawer-link { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid ${c.border}; color: ${c.ink}; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+.v4urau-drawer-link[data-soon="true"] { color: ${c.warm}; }
+.v4urau-drawer-link[data-soon="true"]:active { color: ${c.blue}; }
+.v4urau-drawer-tag { font-size: 9.5px; letter-spacing: 0.18em; color: ${c.blue}; opacity: 0.85; }
+.v4urau-drawer-cta { margin-top: 28px; }
+
+/* ── Hero responsive grid ── */
+.v4urau-hero-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+.v4urau-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 32px; border-top: 1px solid ${c.border}; }
+.v4urau-stats-grid > div { min-width: 0; }
+.v4urau-pill-text { font-size: 11px; }
+
+@media (max-width: 880px) {
+  .v4urau-hero-grid { grid-template-columns: 1fr; gap: 56px; }
+  .v4urau-hero-grid > div:last-child { max-width: 380px; margin: 0 auto; width: 100%; }
+}
+
 @media (max-width: 880px) {
   .v4urau-ed-utility { display: none; }
-  .v4urau-ed-grid { display: flex; justify-content: space-between; padding: 14px 20px !important; gap: 12px; }
+  .v4urau-ed-grid { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px !important; gap: 12px; padding-right: 20px !important; padding-left: 20px !important; }
   .v4urau-ed-side { display: none; }
-  .v4urau-ed-cta-anchor { position: static; transform: none; }
+  .v4urau-ed-cta-anchor { display: none; }
   .v4urau-ed-mast img { height: 28px; }
   .v4urau-ed-mast-tag { display: none; }
+  .v4urau-ed-burger { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .v4urau-pill-text { font-size: 10px; letter-spacing: 0.14em; }
+  .v4urau-pill-text-long { display: none; }
+}
+
+@media (max-width: 480px) {
+  .v4urau-stats-grid { grid-template-columns: 1fr 1fr; gap: 16px 20px; padding-top: 24px; }
+  .v4urau-stats-grid > div:nth-child(3) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
   .v4urau-hide-mobile { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v4urau-ring, .v4urau-orbit, .v4urau-marquee-track, .v4urau-ed-utility-inner, .v4urau-drawer, .v4urau-drawer-backdrop { animation: none !important; transition: none !important; }
 }
 `;
 
@@ -217,6 +260,39 @@ const V4UAurora: React.FC = () => {
       </a>
     );
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const burgerRef = React.useRef<HTMLButtonElement>(null);
+  const drawerRef = React.useRef<HTMLElement>(null);
+  const closeBtnRef = React.useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (!menuOpen) { document.body.style.overflow = ''; return; }
+
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMenuOpen(false); return; }
+      if (e.key !== 'Tab' || !drawerRef.current) return;
+      const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      burgerRef.current?.focus();
+    };
+  }, [menuOpen]);
+
   const ecoCards = [
     { num: '01', icon: Brain, title: 'Lifestyle Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
     { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s — geselecteerd, niet vergaard.', tag: 'Q3 2026' },
@@ -299,12 +375,23 @@ const V4UAurora: React.FC = () => {
               {navLeft.map(renderNavLink)}
             </div>
             <a href="/" className="v4urau-ed-mast" aria-label="V4U — V for Unity">
-              <img src="/v4u-logo.png" alt="V4U" />
+              <img src="/v4u-logo.png" alt="V4U" width={140} height={36} />
               <span className="v4urau-ed-mast-tag">V · 4 · Unity</span>
             </a>
             <div className="v4urau-ed-side v4urau-ed-side-right">
               {navRight.map(renderNavLink)}
             </div>
+            <button
+              ref={burgerRef}
+              type="button"
+              className="v4urau-ed-burger"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="v4urau-mobile-drawer"
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu size={18} strokeWidth={1.8} />
+            </button>
           </div>
           <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary v4urau-ed-cta-anchor" style={{ padding: '9px 18px', fontSize: 13 }}>
             Word lid <ArrowRight size={14} />
@@ -312,19 +399,85 @@ const V4UAurora: React.FC = () => {
         </div>
       </nav>
 
+      {/* ───────── MOBILE DRAWER ───────── */}
+      <div
+        className="v4urau-drawer-backdrop"
+        data-open={menuOpen}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        ref={drawerRef}
+        id="v4urau-mobile-drawer"
+        className="v4urau-drawer"
+        data-open={menuOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Hoofdmenu"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        <div className="v4urau-drawer-head">
+          <span className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.22em', color: c.blue, textTransform: 'uppercase' }}>Menu</span>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="v4urau-drawer-close"
+            aria-label="Sluit menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <X size={18} strokeWidth={1.8} />
+          </button>
+        </div>
+        {navItems.map((it) =>
+          it.live ? (
+            <a
+              key={it.label}
+              href={`#${it.label.toLowerCase()}`}
+              className="v4urau-drawer-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>{it.label}</span>
+              <span className="v4urau-drawer-tag">LIVE</span>
+            </a>
+          ) : (
+            <div
+              key={it.label}
+              className="v4urau-drawer-link"
+              data-soon="true"
+              aria-disabled="true"
+            >
+              <span>{it.label}</span>
+              <span className="v4urau-drawer-tag">{(it.tip ?? 'Binnenkort').toUpperCase()}</span>
+            </div>
+          )
+        )}
+        <a
+          href={BEVESTIGING_URL}
+          className="v4urau-btn v4urau-btn-primary v4urau-drawer-cta"
+          onClick={() => setMenuOpen(false)}
+          style={{ justifyContent: 'center' }}
+        >
+          Word lid <ArrowRight size={16} />
+        </a>
+      </aside>
+
       {/* ───────── HERO ───────── */}
-      <section style={{ padding: '80px 32px 120px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 80, alignItems: 'center' }}>
+      <section style={{ padding: 'clamp(48px, 8vw, 80px) clamp(20px, 4vw, 32px) clamp(72px, 10vw, 120px)', position: 'relative', overflow: 'hidden' }}>
+        <div className="v4urau-hero-grid">
           <div>
-            <div className="v4urau-pill" style={{ marginBottom: 28 }}>
-              <CircleDot size={12} color={c.blue} /> <span className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.warm }}>VFORUNITY.BE · EEN PLATFORM IN OPBOUW · 6 PIJLERS</span>
+            <div className="v4urau-pill" style={{ marginBottom: 28, maxWidth: '100%' }}>
+              <CircleDot size={12} color={c.blue} />{' '}
+              <span className="v4urau-mono v4urau-pill-text" style={{ letterSpacing: '0.18em', color: c.warm }}>
+                VFORUNITY.BE<span className="v4urau-pill-text-long"> · EEN PLATFORM IN OPBOUW</span> · 6 PIJLERS
+              </span>
             </div>
 
-            <h1 className="v4urau-display" style={{ fontSize: 'clamp(48px, 6vw, 84px)', marginBottom: 28 }}>
+            <h1 className="v4urau-display" style={{ fontSize: 'clamp(40px, 6vw, 84px)', marginBottom: 28, textWrap: 'balance' as any }}>
               Een lifestyle-platform voor wie de <span className="v4urau-italic" style={{ color: c.blue }}>cyclus</span> wil doorbreken.
             </h1>
 
-            <p style={{ fontSize: 20, lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
+            <p style={{ fontSize: 'clamp(16px, 1.5vw, 20px)', lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
               Vforunity.be bundelt lifestyle coaching, een eigen shop, een members & affiliates-programma, partners en events in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
             </p>
 
@@ -333,14 +486,14 @@ const V4UAurora: React.FC = () => {
               <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-ghost">Verken het platform <ArrowUpRight size={16} /></a>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, paddingTop: 32, borderTop: `1px solid ${c.border}` }}>
+            <div className="v4urau-stats-grid">
               {[
                 { k: '6', v: 'pijlers in opbouw' },
                 { k: '1', v: 'lidmaatschap' },
                 { k: '∞', v: 'leden-cashback' }
               ].map((s) => (
                 <div key={s.v}>
-                  <div className="v4urau-display" style={{ fontSize: 38 }}>{s.k}</div>
+                  <div className="v4urau-display" style={{ fontSize: 'clamp(30px, 3.5vw, 38px)', fontVariantNumeric: 'tabular-nums' }}>{s.k}</div>
                   <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.15em', color: c.blue, marginTop: 4 }}>{s.v.toUpperCase()}</div>
                 </div>
               ))}
