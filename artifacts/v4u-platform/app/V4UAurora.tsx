@@ -205,6 +205,7 @@ const philosophyItems = [
 
 const PhilosophySection: React.FC = () => {
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -229,6 +230,12 @@ const PhilosophySection: React.FC = () => {
     const onWheel = (e: WheelEvent) => {
       // Ignore horizontal trackpad gestures — they already scroll horizontally.
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      // Only hijack when the section is fully locked at the top of the viewport.
+      const sec = sectionRef.current;
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      const fullyInView = rect.top <= 0.5 && rect.bottom >= window.innerHeight - 0.5;
+      if (!fullyInView) return; // let the page scroll until the section is pinned
       const atStart = el.scrollLeft <= 0;
       const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
       // Going down at the right edge → let page continue down.
@@ -244,10 +251,11 @@ const PhilosophySection: React.FC = () => {
       setActiveIndex(i);
     };
 
-    el.addEventListener('wheel', onWheel, { passive: false });
+    // Listen on window so we can intercept BEFORE the page scrolls past the section.
+    window.addEventListener('wheel', onWheel, { passive: false });
     el.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      el.removeEventListener('wheel', onWheel);
+      window.removeEventListener('wheel', onWheel);
       el.removeEventListener('scroll', onScroll);
     };
   }, []);
@@ -260,6 +268,7 @@ const PhilosophySection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="filosofie-heading"
       id="filosofie"
       style={{
