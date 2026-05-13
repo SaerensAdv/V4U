@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
@@ -190,6 +191,206 @@ const EcoRing: React.FC = () => {
         );
       })}
     </div>
+  );
+};
+
+// ─────────────────────────────────────────────────────
+// Philosophy section (scroll-pinned V · 4 · Unity)
+// ─────────────────────────────────────────────────────
+const philosophyItems = [
+  { k: 'V',     meaning: 'Verweven · Victory · Vigilance · Veritas',  body: 'De vier waarden waar het platform op rust. Eerlijkheid eerst, daarna pas de vorm.', accent: 'Eerlijkheid' },
+  { k: '4',     meaning: 'Stabiliteit · Structuur · Discipline · Aarding', body: 'Het cijfer dat in astrologie en tarot voor solide fundament staat. Geen quick fixes — een huis dat blijft staan.', accent: 'fundament' },
+  { k: 'Unity', meaning: 'Eendracht · Samen sterker · Tegen inflatie',  body: 'Een netwerk dat samen koopt, samen leert, samen de prijs van gezond leven omlaag drukt.', accent: 'Samen' },
+];
+
+const PhilosophySection: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const pinned = !isMobile && !reduceMotion;
+
+  React.useEffect(() => {
+    const mq = window.matchMedia('(max-width: 760px)');
+    const onChange = () => setIsMobile(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    if (!pinned) return;
+    // Hysteresis to avoid flapping at boundaries
+    setActive((prev) => {
+      if (prev === 0 && v > 0.36) return 1;
+      if (prev === 1 && v > 0.69) return 2;
+      if (prev === 2 && v < 0.64) return 1;
+      if (prev === 1 && v < 0.31) return 0;
+      return prev;
+    });
+  });
+
+  const item = philosophyItems[active];
+  const renderBody = (body: string, accent: string) => {
+    const i = body.toLowerCase().indexOf(accent.toLowerCase());
+    if (i < 0) return body;
+    return (
+      <>
+        {body.slice(0, i)}
+        <span className="v4urau-italic" style={{ color: c.blue }}>{body.slice(i, i + accent.length)}</span>
+        {body.slice(i + accent.length)}
+      </>
+    );
+  };
+
+  // Mobile / reduced-motion: render a normal stacked section, no pinning
+  if (!pinned) {
+    return (
+      <section aria-labelledby="filosofie-heading" style={{ position: 'relative', padding: '96px 24px' }}>
+        <div aria-hidden style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0,
+          background: 'radial-gradient(ellipse 80% 50% at 20% 20%, rgba(168,192,255,0.35), transparent 65%), radial-gradient(ellipse 70% 50% at 80% 75%, rgba(46,91,230,0.14), transparent 65%)',
+        }} />
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: 760, margin: '0 auto', display: 'grid', gap: 40 }}>
+          <div>
+            <div className="v4urau-eyebrow" style={{ marginBottom: 12, color: c.blue }}>00 / De Filosofie</div>
+            <h2 id="filosofie-heading" className="v4urau-display" style={{ fontSize: 'clamp(48px, 11vw, 88px)', lineHeight: 0.95, margin: 0 }}>
+              V · 4 · <span className="v4urau-italic" style={{ color: c.blue }}>Unity</span>
+            </h2>
+          </div>
+          {philosophyItems.map((p, i) => (
+            <div key={p.k} style={{ display: 'grid', gap: 14, paddingTop: 28, borderTop: `1px solid ${c.border}` }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+                <span className="v4urau-display" style={{ fontSize: 56, color: c.blue, lineHeight: 1, fontStyle: 'italic' }}>{p.k}</span>
+                <span className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.sec }}>
+                  {String(i + 1).padStart(2, '0')} / 03
+                </span>
+              </div>
+              <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue, textTransform: 'uppercase' }}>
+                {p.meaning}
+              </div>
+              <p style={{ fontSize: 18, lineHeight: 1.55, color: c.ink, margin: 0, fontWeight: 300 }}>
+                {renderBody(p.body, p.accent)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section ref={ref} aria-labelledby="filosofie-heading" style={{ position: 'relative', height: '300vh' }}>
+      {/* Skip link for keyboard / SR users to bypass the pinned section */}
+      <a
+        href="#platform"
+        style={{
+          position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)',
+          padding: '8px 14px', background: c.ink, color: c.bone, borderRadius: 999,
+          fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.16em',
+          textTransform: 'uppercase', textDecoration: 'none', zIndex: 10,
+          clip: 'rect(0 0 0 0)', clipPath: 'inset(50%)', overflow: 'hidden', whiteSpace: 'nowrap',
+        }}
+        onFocus={(e) => { e.currentTarget.style.clip = 'auto'; e.currentTarget.style.clipPath = 'none'; e.currentTarget.style.overflow = 'visible'; }}
+        onBlur={(e) => { e.currentTarget.style.clip = 'rect(0 0 0 0)'; e.currentTarget.style.clipPath = 'inset(50%)'; e.currentTarget.style.overflow = 'hidden'; }}
+      >
+        Sla filosofie over
+      </a>
+      <div style={{ position: 'sticky', top: 0, height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+        {/* aurora wash for the pinned panel */}
+        <div aria-hidden style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0,
+          background: 'radial-gradient(ellipse 70% 50% at 20% 20%, rgba(168,192,255,0.45), transparent 65%), radial-gradient(ellipse 60% 50% at 80% 75%, rgba(46,91,230,0.18), transparent 65%)',
+        }} />
+
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1100, width: '100%', padding: '0 32px', display: 'grid', gap: 64 }}>
+          {/* Eyebrow + heading */}
+          <div style={{ textAlign: 'center' }}>
+            <div className="v4urau-eyebrow" style={{ marginBottom: 14, color: c.blue }}>00 / De Filosofie</div>
+            <h2 className="v4urau-display" style={{ fontSize: 'clamp(56px, 9vw, 128px)', lineHeight: 0.95, margin: 0 }}>
+              V · 4 · <span className="v4urau-italic" style={{ color: c.blue }}>Unity</span>
+            </h2>
+          </div>
+
+          {/* Tabs row with sliding indicator */}
+          <div role="tablist" aria-label="V · 4 · Unity"
+            style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
+            <motion.div
+              aria-hidden
+              animate={{ left: `${(active * 100) / 3}%` }}
+              transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+              style={{
+                position: 'absolute', top: -1, bottom: -1, width: `${100 / 3}%`,
+                background: 'rgba(46,91,230,0.06)',
+                borderTop: `1px solid ${c.blue}`, borderBottom: `1px solid ${c.blue}`,
+              }}
+            />
+            {philosophyItems.map((p, i) => (
+              <button
+                key={p.k}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-controls={`filosofie-panel-${i}`}
+                id={`filosofie-tab-${i}`}
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => {
+                  const el = ref.current;
+                  if (!el) return;
+                  const rect = el.getBoundingClientRect();
+                  const target = window.scrollY + rect.top + (rect.height - window.innerHeight) * (i / (philosophyItems.length - 1));
+                  window.scrollTo({ top: target, behavior: 'smooth' });
+                }}
+                style={{
+                  position: 'relative', zIndex: 1, padding: '28px 8px', background: 'transparent', border: 0, cursor: 'pointer',
+                  fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(36px, 4.5vw, 60px)', lineHeight: 1,
+                  color: i === active ? c.blue : c.warm, fontStyle: i === active ? 'italic' : 'normal',
+                  transition: 'color 0.3s ease',
+                }}
+              >
+                {p.k}
+              </button>
+            ))}
+          </div>
+
+          {/* Detail panel */}
+          <div
+            role="tabpanel"
+            id={`filosofie-panel-${active}`}
+            aria-labelledby={`filosofie-tab-${active}`}
+            style={{ minHeight: 220, display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 56, alignItems: 'start' }}
+          >
+            <div className="v4urau-mono" style={{ fontSize: 12, letterSpacing: '0.18em', color: c.sec }}>
+              {String(active + 1).padStart(2, '0')} / 03 · BEGRIP
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={item.k}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.45, ease }}
+                style={{ display: 'grid', gap: 18 }}
+              >
+                <div className="v4urau-mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase' }}>
+                  {item.meaning}
+                </div>
+                <p style={{ fontSize: 'clamp(20px, 2.2vw, 28px)', lineHeight: 1.45, color: c.ink, fontWeight: 300, margin: 0 }}>
+                  {renderBody(item.body, item.accent)}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Scroll hint */}
+          <div className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.24em', color: c.sec, textAlign: 'center', textTransform: 'uppercase' }}>
+            ↓ Scroll om de filosofie door te lopen
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -397,30 +598,9 @@ const V4UAurora: React.FC = () => {
         </div>
       </section>
 
-      {/* ───────── PHILOSOPHY (V·4·UNITY) ───────── */}
-      <section style={{ padding: '120px 32px' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 80 }}>
-          <div>
-            <div className="v4urau-eyebrow" style={{ marginBottom: 16 }}>00 / De Filosofie</div>
-            <h2 className="v4urau-display" style={{ fontSize: 56 }}>V · 4 · Unity</h2>
-          </div>
-          <div style={{ display: 'grid', gap: 28 }}>
-            {[
-              { k: 'V', meaning: 'Verweven · Victory · Vigilance · Veritas', body: 'De vier waarden waar het platform op rust. Eerlijkheid eerst, daarna pas de vorm.' },
-              { k: '4', meaning: 'Stabiliteit · Structuur · Discipline · Aarding', body: 'Het cijfer dat in astrologie en tarot voor solide fundament staat. Geen quick fixes — een huis dat blijft staan.' },
-              { k: 'Unity', meaning: 'Eendracht · Samen sterker · Tegen inflatie', body: 'Een netwerk dat samen koopt, samen leert, samen de prijs van gezond leven omlaag drukt.' }
-            ].map((row) => (
-              <div key={row.k} style={{ display: 'grid', gridTemplateColumns: '80px 1fr', gap: 32, paddingBottom: 28, borderBottom: `1px solid ${c.border}` }}>
-                <div className="v4urau-display" style={{ fontSize: 56, color: c.blue, lineHeight: 1 }}>{row.k}</div>
-                <div>
-                  <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue, marginBottom: 10 }}>{row.meaning.toUpperCase()}</div>
-                  <p style={{ fontSize: 17, lineHeight: 1.6, color: c.warm }}>{row.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ───────── PHILOSOPHY (V·4·UNITY) — scroll-pinned ───────── */}
+      <PhilosophySection />
+
 
       {/* ───────── HET ECOSYSTEEM (6 cards) ───────── */}
       <section id="platform" style={{ background: c.boneDeep, padding: '120px 32px' }}>
