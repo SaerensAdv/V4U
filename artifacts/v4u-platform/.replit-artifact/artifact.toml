@@ -18,13 +18,19 @@ localPort = 25880
 run = "pnpm --filter @workspace/v4u-platform run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/v4u-platform", "run", "build" ]
-publicDir = "artifacts/v4u-platform/dist/public"
-serve = "static"
 
-[[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+[services.production.build]
+args = ["pnpm", "--filter", "@workspace/v4u-platform", "run", "build"]
+
+[services.production.build.env]
+NODE_ENV = "production"
+
+[services.production.run]
+args = ["pnpm", "--filter", "@workspace/v4u-platform", "run", "start"]
+
+[services.production.run.env]
+PORT = "25880"
+NODE_ENV = "production"
 
 [services.env]
 PORT = "25880"
