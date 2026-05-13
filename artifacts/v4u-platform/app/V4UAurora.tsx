@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, useMotionValue, useTransform, useReducedMotion } from 'framer-motion';
+import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
@@ -204,7 +204,7 @@ const philosophyItems = [
 ];
 
 const PhilosophySection: React.FC = () => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -220,64 +220,95 @@ const PhilosophySection: React.FC = () => {
 
   const pinned = !isMobile && !reduceMotion;
 
-  // Manual scroll-progress tracker (iframe-proof: doesn't rely on framer-motion's
-  // container detection). Reads the wrapper's bounding rect on every scroll/resize
-  // and converts to a 0..1 progress value that drives the horizontal translate.
+  // Iframe-proof scrubber: wheel/touch input drives a virtual progress motion
+  // value (0..1). We do NOT rely on document scroll, sticky positioning, or
+  // scroll events — none of which fire reliably inside the Replit canvas iframe.
+  // Wheel events DO fire in iframes regardless, so we use those directly.
   const progress = useMotionValue(0);
   const x = useTransform(progress, [0, 1], ['0%', `-${(100 * (N - 1)) / N}%`]);
-  // Tab indicator slides synchronously with the panels: at progress 0 it sits
-  // on tab 0 (left: 0%), at progress 1 on tab N-1 (left: ((N-1)/N)*100%).
   const tabLeft = useTransform(progress, [0, 1], ['0%', `${(100 * (N - 1)) / N}%`]);
 
+  useMotionValueEvent(progress, 'change', (v) => {
+    const seg = Math.min(N - 1, Math.max(0, Math.round(v * (N - 1))));
+    setActive((prev) => (prev === seg ? prev : seg));
+  });
+
+  // Track whether the section dominates the viewport via IntersectionObserver
+  // (works in iframes regardless of scroll-container quirks).
+  const inViewRef = useRef(false);
   React.useEffect(() => {
     if (!pinned) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = wrapperRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const range = el.offsetHeight - window.innerHeight;
-      if (range <= 0) return;
-      // rect.top = 0 → start; rect.top = -range → end
-      const p = Math.max(0, Math.min(1, -rect.top / range));
-      progress.set(p);
-      const seg = Math.min(N - 1, Math.max(0, Math.round(p * (N - 1))));
-      setActive((prev) => (prev === seg ? prev : seg));
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        inViewRef.current = entries[0].intersectionRatio >= 0.7;
+      },
+      { threshold: [0, 0.3, 0.5, 0.7, 0.9, 1] }
+    );
+    obs.observe(sec);
+    return () => obs.disconnect();
+  }, [pinned]);
+
+  // Wheel hijack: while the section is centered, vertical wheel input drives
+  // progress instead of scrolling the page. At the edges (progress 0 or 1)
+  // and scrolling away, release to normal page scroll.
+  React.useEffect(() => {
+    if (!pinned) return;
+    const VEL = 1 / 1200; // 1200px of wheel delta = full V→Unity sweep
+    const onWheel = (e: WheelEvent) => {
+      if (!inViewRef.current) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const dy = e.deltaY;
+      if (Math.abs(dy) < 1) return;
+      const cur = progress.get();
+      const atStart = cur <= 0.001;
+      const atEnd = cur >= 0.999;
+      if ((dy < 0 && atStart) || (dy > 0 && atEnd)) return; // release
+      e.preventDefault();
+      const next = Math.max(0, Math.min(1, cur + dy * VEL));
+      progress.set(next);
     };
-    const schedule = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(update);
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [pinned, progress]);
+
+  // Touch hijack for mobile/trackpad
+  const touchRef = useRef<{ y: number; p: number } | null>(null);
+  React.useEffect(() => {
+    if (!pinned) return;
+    const TVEL = 1 / 600;
+    const onStart = (e: TouchEvent) => {
+      if (!inViewRef.current) return;
+      touchRef.current = { y: e.touches[0].clientY, p: progress.get() };
     };
-    update();
-    // capture:true on document catches scroll on ANY element (window, body,
-    // sub-scrollers) — needed because scroll doesn't bubble. This makes us
-    // resilient to body-scroll-hack and any future scroll container changes.
-    document.addEventListener('scroll', schedule, { passive: true, capture: true });
-    window.addEventListener('resize', schedule);
+    const onMove = (e: TouchEvent) => {
+      const t = touchRef.current;
+      if (!t || !inViewRef.current) return;
+      const dy = t.y - e.touches[0].clientY;
+      const cur = progress.get();
+      const atStart = cur <= 0.001;
+      const atEnd = cur >= 0.999;
+      if ((dy < 0 && atStart) || (dy > 0 && atEnd)) return;
+      e.preventDefault();
+      const next = Math.max(0, Math.min(1, t.p + dy * TVEL));
+      progress.set(next);
+    };
+    const onEnd = () => { touchRef.current = null; };
+    window.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onEnd, { passive: true });
     return () => {
-      if (raf) cancelAnimationFrame(raf);
-      document.removeEventListener('scroll', schedule, { capture: true } as EventListenerOptions);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onEnd);
     };
-  }, [pinned, progress, N]);
+  }, [pinned, progress]);
 
-  // Detect which element is actually scrolling (body in iframe-hack mode, html otherwise)
-  const getScroller = (): HTMLElement => {
-    const body = document.body;
-    if (body && (body.scrollHeight > body.clientHeight + 1)) return body;
-    return (document.scrollingElement || document.documentElement) as HTMLElement;
-  };
-
-  // Click on tab/dot → scroll the page so this segment is centered.
+  // Tab/dot click → spring-animate progress to that segment
   const scrollToTab = (i: number) => {
-    const el = wrapperRef.current;
-    if (!el) return;
-    const scrollEl = getScroller();
-    const wrapperTop = scrollEl.scrollTop + el.getBoundingClientRect().top;
-    const range = el.offsetHeight - window.innerHeight;
-    const target = wrapperTop + (range * i) / Math.max(1, N - 1);
-    scrollEl.scrollTo({ top: target, behavior: 'smooth' });
+    const target = N <= 1 ? 0 : i / (N - 1);
+    animate(progress, target, { type: 'spring', stiffness: 200, damping: 28 });
   };
 
   const renderBody = (body: string, accent: string) => {
@@ -324,16 +355,16 @@ const PhilosophySection: React.FC = () => {
 
   return (
     <section
-      ref={wrapperRef}
+      ref={sectionRef}
       aria-labelledby="filosofie-heading"
-      style={{ position: 'relative', height: `${N * 100}vh`, background: c.bone }}
-    >
-      <div style={{
-        position: 'sticky', top: 0, height: '100vh', overflow: 'hidden',
+      style={{
+        position: 'relative', height: '100vh', background: c.bone, overflow: 'hidden',
         display: 'flex', flexDirection: 'column',
-      }}>
+      }}
+    >
+      <div style={{ display: 'contents' }}>
         {/* Header (heading + tabs) — above the track, always clickable */}
-        <div style={{ position: 'relative', zIndex: 2, padding: '64px 24px 24px' }}>
+        <div style={{ position: 'relative', zIndex: 2, padding: '56px 24px 20px' }}>
           <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gap: 32 }}>
             <div style={{ textAlign: 'center' }}>
               <div className="v4urau-eyebrow" style={{ marginBottom: 12, color: c.blue }}>00 / De Filosofie</div>
@@ -469,33 +500,6 @@ const PhilosophySection: React.FC = () => {
 // Main component
 // ─────────────────────────────────────────────────────
 const V4UAurora: React.FC = () => {
-  // When embedded in an iframe (Replit canvas wrapper), the parent iframe
-  // handles scroll and our document never scrolls — so position:sticky and
-  // scroll listeners do nothing. Promote <body> to its own scroll container
-  // so scrolling happens INSIDE the artifact.
-  React.useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.self === window.top) return; // standalone tab — leave default
-    const html = document.documentElement;
-    const body = document.body;
-    const prev = {
-      htmlH: html.style.height, htmlOv: html.style.overflow,
-      bodyH: body.style.height, bodyOv: body.style.overflowY, bodyM: body.style.margin,
-    };
-    html.style.height = '100%';
-    html.style.overflow = 'hidden';
-    body.style.height = '100vh';
-    body.style.overflowY = 'auto';
-    body.style.margin = '0';
-    return () => {
-      html.style.height = prev.htmlH;
-      html.style.overflow = prev.htmlOv;
-      body.style.height = prev.bodyH;
-      body.style.overflowY = prev.bodyOv;
-      body.style.margin = prev.bodyM;
-    };
-  }, []);
-
   const navItems: { label: string; live?: boolean; tip?: string }[] = [
     { label: 'Lifestyle Coaching', live: true },
     { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
