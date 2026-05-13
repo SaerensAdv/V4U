@@ -186,7 +186,7 @@ const EcoRing: React.FC = () => {
 const V4UAurora: React.FC = () => {
   useFonts();
 
-  const navLinks = ['Platform', 'Shop', 'Cashback', 'Netwerk', 'Events', 'Coaching', 'Tools'];
+  const navLinks = ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'];
 
   const ecoCards = [
     { num: '01', icon: Brain, title: 'Reality Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
@@ -850,7 +850,7 @@ const V4UAurora: React.FC = () => {
               <p style={{ fontSize: 13, color: c.bone + '99', lineHeight: 1.6 }}>Een lifestyle-platform voor wie de cyclus wil doorbreken. Coaching, shop, cashback, netwerk en events op één plek.</p>
             </div>
             {[
-              { title: 'Platform', links: ['Coaching', 'Shop', 'Cashback', 'Netwerk', 'Events'] },
+              { title: 'Platform', links: ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'] },
               { title: 'Filosofie', links: ['V · 4 · Unity', 'Founder-verhaal', 'Roadmap', 'Manifest'] },
               { title: 'Word lid', links: ['Vrij account', 'Member', 'Inner Circle', 'Partner worden', 'Consulent worden'] },
               { title: 'Contact', links: ['hello@vforunity.be', 'KBO 0XXX.XXX.XXX', 'België & Nederland'] }
