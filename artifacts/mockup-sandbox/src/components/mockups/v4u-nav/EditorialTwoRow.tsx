@@ -24,8 +24,9 @@ const FONTS = `
 .v4unavB-utility-item span.dot { color: ${c.blueTint}; }
 @keyframes v4unavB-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-.v4unavB-row { background: rgba(238, 243, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid ${c.border}; }
-.v4unavB-grid { max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.v4unavB-row { background: rgba(238, 243, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid ${c.border}; position: relative; }
+.v4unavB-grid { max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.v4unavB-cta-anchor { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); }
 .v4unavB-side { display: flex; gap: 26px; align-items: center; }
 .v4unavB-side-left { justify-content: flex-end; }
 .v4unavB-side-right { justify-content: flex-start; }
@@ -38,11 +39,7 @@ const FONTS = `
 .v4unavB-mast img { height: 38px; width: auto; display: block; }
 .v4unavB-mast-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.32em; color: ${c.blue}; text-transform: uppercase; }
 
-.v4unavB-cta-strip { background: ${c.surface}; border-bottom: 1px solid ${c.border}; }
-.v4unavB-cta-inner { max-width: 1280px; margin: 0 auto; padding: 8px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.v4unavB-cta-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; color: ${c.warm}; text-transform: uppercase; }
-.v4unavB-cta-meta b { color: ${c.blue}; font-weight: 500; }
-.v4unavB-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-weight: 500; font-size: 12px; background: ${c.blue}; color: ${c.surface}; text-decoration: none; transition: background 0.2s, transform 0.2s; border: 0; cursor: pointer; font-family: 'Inter', sans-serif; }
+.v4unavB-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 12.5px; background: ${c.blue}; color: ${c.surface}; text-decoration: none; transition: background 0.2s, transform 0.2s; border: 0; cursor: pointer; font-family: 'Inter', sans-serif; }
 .v4unavB-btn:hover { background: ${c.blueDeep}; transform: translateY(-1px); }
 
 .v4unavB-burger { display: none; background: transparent; border: 1px solid ${c.border}; border-radius: 10px; padding: 8px; color: ${c.ink}; cursor: pointer; }
@@ -51,7 +48,7 @@ const FONTS = `
 
 @media (max-width: 880px) {
   .v4unavB-grid { display: none; }
-  .v4unavB-cta-strip { display: none; }
+  .v4unavB-cta-anchor { display: none; }
   .v4unavB-mobile-row { display: flex; max-width: 1280px; margin: 0 auto; padding: 14px 20px; align-items: center; justify-content: space-between; }
   .v4unavB-burger { display: inline-flex; align-items: center; justify-content: center; }
   .v4unavB-mobile-panel.open { display: block; background: ${c.bone}; border-top: 1px solid ${c.border}; padding: 12px 20px 20px; }
@@ -71,6 +68,9 @@ const utilityItems = [
   'VFORUNITY.BE',
   'ANTWERPEN BE',
   '6 PIJLERS · 1 LIDMAATSCHAP',
+  'NU LIVE — LIFESTYLE COACHING',
+  'SHOP Q3 2026',
+  'EVENTS 2027',
   'V · 4 · UNITY',
 ];
 
@@ -140,6 +140,11 @@ export function EditorialTwoRow() {
             </div>
           </div>
 
+          {/* CTA anchored to the right edge of the main row */}
+          <a href="/v4u-bevestiging/" className="v4unavB-btn v4unavB-cta-anchor">
+            Word lid <ArrowRight size={14} />
+          </a>
+
           {/* Mobile row */}
           <div className="v4unavB-mobile-row">
             <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
@@ -165,17 +170,6 @@ export function EditorialTwoRow() {
           </div>
         </div>
 
-        {/* Third strip: editorial CTA bar */}
-        <div className="v4unavB-cta-strip">
-          <div className="v4unavB-cta-inner">
-            <span className="v4unavB-cta-meta">
-              <b>NU LIVE</b> &nbsp;·&nbsp; Lifestyle Coaching &nbsp;·&nbsp; Shop Q3 2026 &nbsp;·&nbsp; Events 2027
-            </span>
-            <a href="/v4u-bevestiging/" className="v4unavB-btn">
-              Word lid <ArrowRight size={14} />
-            </a>
-          </div>
-        </div>
       </div>
 
       {/* Empty aurora to demonstrate sticky */}
@@ -190,7 +184,7 @@ export function EditorialTwoRow() {
           letterSpacing: '0.18em',
         }}
       >
-        ↑ EDITORIAL MASTHEAD — UTILITY · MAIN · CTA STRIP
+        ↑ EDITORIAL MASTHEAD — UTILITY MARQUEE · MAIN ROW (CTA RECHTS)
       </div>
     </div>
   );
