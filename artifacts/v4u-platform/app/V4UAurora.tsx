@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
@@ -204,7 +204,9 @@ const philosophyItems = [
 ];
 
 const PhilosophySection: React.FC = () => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const panelRefs = useRef<Array<HTMLDivElement | null>>([null, null, null]);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -220,33 +222,99 @@ const PhilosophySection: React.FC = () => {
 
   const pinned = !isMobile && !reduceMotion;
 
-  // Track scroll progress over the wrapper. The wrapper is N*100vh tall, the
-  // sticky child stays put for that duration while the horizontal track slides.
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ['start start', 'end end'],
-  });
+  // Track which panel is centered in the scroller via IntersectionObserver
+  React.useEffect(() => {
+    const root = scrollerRef.current;
+    if (!root || !pinned) return;
+    const panels = panelRefs.current.filter((el): el is HTMLDivElement => !!el);
+    if (panels.length === 0) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        let best: IntersectionObserverEntry | null = null;
+        entries.forEach((e) => {
+          if (!best || e.intersectionRatio > best.intersectionRatio) best = e;
+        });
+        if (best && (best as IntersectionObserverEntry).intersectionRatio > 0.55) {
+          const idx = panels.indexOf((best as IntersectionObserverEntry).target as HTMLDivElement);
+          if (idx >= 0) setActive(idx);
+        }
+      },
+      { root, threshold: [0.55, 0.75, 0.95] }
+    );
+    panels.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [pinned]);
 
-  // 0..1 → 0% .. -((N-1)/N * 100)%. At progress 0 panel 0 is centered;
-  // at progress 1 panel N-1 is centered.
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', `-${(100 * (N - 1)) / N}%`]);
+  // GLOBAL wheel hijack: when the section dominates the viewport, redirect
+  // vertical wheel input to horizontal scroll on the carousel. At the
+  // horizontal edges, release scroll back to the page so the user moves on.
+  React.useEffect(() => {
+    if (!pinned) return;
+    const onWheel = (e: WheelEvent) => {
+      const sec = sectionRef.current;
+      const root = scrollerRef.current;
+      if (!sec || !root) return;
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Section must dominate the viewport (most of the screen is the section)
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(vh, rect.bottom);
+      const visible = Math.max(0, visibleBottom - visibleTop);
+      if (visible < vh * 0.6) return;
+      // Trackpad horizontal swipe: let it through
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const dy = e.deltaY;
+      if (Math.abs(dy) < 4) return;
+      const atStart = root.scrollLeft <= 2;
+      const atEnd = root.scrollLeft >= root.scrollWidth - root.clientWidth - 2;
+      // At an edge + scrolling away → release to page scroll
+      if ((dy < 0 && atStart) || (dy > 0 && atEnd)) return;
+      e.preventDefault();
+      root.scrollLeft += dy;
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [pinned]);
 
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    // Map progress [0,1] → segment 0..N-1
-    const seg = Math.min(N - 1, Math.max(0, Math.round(v * (N - 1))));
-    setActive((prev) => (prev === seg ? prev : seg));
-  });
+  // Touch support (mobile/trackpad without wheel events)
+  const touchStartRef = useRef<{ y: number; sl: number } | null>(null);
+  React.useEffect(() => {
+    if (!pinned) return;
+    const onTouchStart = (e: TouchEvent) => {
+      const root = scrollerRef.current;
+      if (!root) return;
+      touchStartRef.current = { y: e.touches[0].clientY, sl: root.scrollLeft };
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const start = touchStartRef.current;
+      const sec = sectionRef.current;
+      const root = scrollerRef.current;
+      if (!start || !sec || !root) return;
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const visible = Math.max(0, Math.min(vh, rect.bottom) - Math.max(0, rect.top));
+      if (visible < vh * 0.6) return;
+      const dy = start.y - e.touches[0].clientY;
+      if (Math.abs(dy) < 8) return;
+      const atStart = root.scrollLeft <= 2;
+      const atEnd = root.scrollLeft >= root.scrollWidth - root.clientWidth - 2;
+      if ((dy < 0 && atStart) || (dy > 0 && atEnd)) return;
+      e.preventDefault();
+      root.scrollLeft = start.sl + dy * 1.5;
+    };
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, [pinned]);
 
-  // Click on tab/dot → scroll the page so this segment is centered.
   const scrollToTab = (i: number) => {
-    const el = wrapperRef.current;
-    if (!el) return;
-    const scrollEl = (document.scrollingElement || document.documentElement) as HTMLElement;
-    const wrapperTop = scrollEl.scrollTop + el.getBoundingClientRect().top;
-    // Segment i sits at fraction i/(N-1) of the scrollable range
-    const range = el.offsetHeight - window.innerHeight;
-    const target = wrapperTop + (range * i) / Math.max(1, N - 1);
-    scrollEl.scrollTo({ top: target, behavior: 'smooth' });
+    const root = scrollerRef.current;
+    if (!root) return;
+    root.scrollTo({ left: i * root.clientWidth, behavior: 'smooth' });
+    setActive(i);
   };
 
   const renderBody = (body: string, accent: string) => {
@@ -293,141 +361,149 @@ const PhilosophySection: React.FC = () => {
 
   return (
     <section
-      ref={wrapperRef}
+      ref={sectionRef}
       aria-labelledby="filosofie-heading"
-      style={{ position: 'relative', height: `${N * 100}vh`, background: c.bone }}
+      style={{ position: 'relative', padding: '80px 0 60px', background: c.bone }}
     >
       <div style={{
-        position: 'sticky', top: 0, height: '100vh', overflow: 'hidden',
-        display: 'flex', flexDirection: 'column',
+        maxWidth: 1100, margin: '0 auto', padding: '0 24px',
+        display: 'grid', gap: 32,
       }}>
-        {/* Header (heading + tabs) — above the track, always clickable */}
-        <div style={{ position: 'relative', zIndex: 2, padding: '64px 24px 24px' }}>
-          <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gap: 32 }}>
-            <div style={{ textAlign: 'center' }}>
-              <div className="v4urau-eyebrow" style={{ marginBottom: 12, color: c.blue }}>00 / De Filosofie</div>
-              <h2 id="filosofie-heading" className="v4urau-display" style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 0.95, margin: 0, color: c.ink }}>
-                V · 4 · <span className="v4urau-italic" style={{ color: c.blue }}>Unity</span>
-              </h2>
-            </div>
+        <div style={{ textAlign: 'center' }}>
+          <div className="v4urau-eyebrow" style={{ marginBottom: 12, color: c.blue }}>00 / De Filosofie</div>
+          <h2 id="filosofie-heading" className="v4urau-display" style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 0.95, margin: 0, color: c.ink }}>
+            V · 4 · <span className="v4urau-italic" style={{ color: c.blue }}>Unity</span>
+          </h2>
+        </div>
 
-            {/* Tabs row */}
-            <div role="tablist" aria-label="V · 4 · Unity"
-              style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
-              <motion.div
-                aria-hidden
-                animate={{ left: `${(active * 100) / 3}%` }}
-                transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-                style={{
-                  position: 'absolute', top: -1, bottom: -1, width: `${100 / 3}%`,
-                  background: 'rgba(46,91,230,0.08)',
-                  borderTop: `2px solid ${c.blue}`, borderBottom: `2px solid ${c.blue}`,
-                  pointerEvents: 'none',
-                }}
-              />
-              {philosophyItems.map((p, i) => (
-                <button
-                  key={p.k}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  aria-controls={`filosofie-panel-${i}`}
-                  id={`filosofie-tab-${i}`}
-                  onClick={() => scrollToTab(i)}
+        <div role="tablist" aria-label="V · 4 · Unity"
+          style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
+          <motion.div
+            aria-hidden
+            animate={{ left: `${(active * 100) / 3}%` }}
+            transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+            style={{
+              position: 'absolute', top: -1, bottom: -1, width: `${100 / 3}%`,
+              background: 'rgba(46,91,230,0.08)',
+              borderTop: `2px solid ${c.blue}`, borderBottom: `2px solid ${c.blue}`,
+              pointerEvents: 'none',
+            }}
+          />
+          {philosophyItems.map((p, i) => (
+            <button
+              key={p.k}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-controls={`filosofie-panel-${i}`}
+              id={`filosofie-tab-${i}`}
+              onClick={() => scrollToTab(i)}
+              style={{
+                position: 'relative', zIndex: 3, padding: '18px 8px', background: 'transparent', border: 0, cursor: 'pointer',
+                fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(28px, 3.5vw, 44px)', lineHeight: 1,
+                color: i === active ? c.blue : c.warm, fontStyle: i === active ? 'italic' : 'normal',
+                transition: 'color 0.3s ease',
+              }}
+            >
+              {p.k}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Horizontal scroll-snap carousel */}
+      <div
+        ref={scrollerRef}
+        className="v4urau-phil-scroller"
+        style={{
+          marginTop: 48,
+          display: 'flex',
+          overflowX: 'auto',
+          overflowY: 'hidden',
+          scrollSnapType: 'x mandatory',
+          scrollBehavior: 'smooth',
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        {philosophyItems.map((p, i) => (
+          <div
+            key={p.k}
+            ref={(el) => { panelRefs.current[i] = el; }}
+            role="tabpanel"
+            id={`filosofie-panel-${i}`}
+            aria-labelledby={`filosofie-tab-${i}`}
+            style={{
+              flex: '0 0 100%',
+              scrollSnapAlign: 'center',
+              scrollSnapStop: 'always',
+              minHeight: 380,
+              padding: '40px 24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <div style={{
+              maxWidth: 1100, width: '100%', display: 'grid',
+              gridTemplateColumns: 'minmax(180px, 1fr) 2fr', gap: 56, alignItems: 'center',
+            }} className="v4urau-phil-row">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.sec, textTransform: 'uppercase' }}>
+                  {String(i + 1).padStart(2, '0')} / 03 · Begrip
+                </div>
+                <div
+                  className="v4urau-display"
                   style={{
-                    position: 'relative', zIndex: 3, padding: '18px 8px', background: 'transparent', border: 0, cursor: 'pointer',
-                    fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(24px, 3vw, 36px)', lineHeight: 1,
-                    color: i === active ? c.blue : c.warm, fontStyle: i === active ? 'italic' : 'normal',
-                    transition: 'color 0.3s ease',
+                    fontSize: 'clamp(120px, 16vw, 220px)',
+                    lineHeight: 0.85, color: c.blue, fontStyle: 'italic', margin: 0,
                   }}
                 >
                   {p.k}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Horizontal track — translates via x (driven by page scroll) */}
-        <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
-          <motion.div
-            style={{
-              display: 'flex', height: '100%', width: `${N * 100}%`, x,
-            }}
-          >
-            {philosophyItems.map((p, i) => (
-              <div
-                key={p.k}
-                role="tabpanel"
-                id={`filosofie-panel-${i}`}
-                aria-labelledby={`filosofie-tab-${i}`}
-                style={{
-                  flex: `0 0 ${100 / N}%`, height: '100%',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  padding: '0 24px',
-                }}
-              >
-                <div style={{
-                  maxWidth: 1100, width: '100%', display: 'grid',
-                  gridTemplateColumns: 'minmax(180px, 1fr) 2fr', gap: 56, alignItems: 'center',
-                }} className="v4urau-phil-row">
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.22em', color: c.sec, textTransform: 'uppercase' }}>
-                      {String(i + 1).padStart(2, '0')} / 03 · Begrip
-                    </div>
-                    <div
-                      className="v4urau-display"
-                      style={{
-                        fontSize: 'clamp(120px, 16vw, 220px)',
-                        lineHeight: 0.85, color: c.blue, fontStyle: 'italic', margin: 0,
-                      }}
-                    >
-                      {p.k}
-                    </div>
-                  </div>
-                  <div style={{ display: 'grid', gap: 18 }}>
-                    <div className="v4urau-mono" style={{ fontSize: 13, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase', fontWeight: 600 }}>
-                      {p.meaning}
-                    </div>
-                    <p style={{
-                      fontSize: 'clamp(22px, 2.4vw, 32px)', lineHeight: 1.45,
-                      color: c.ink, fontWeight: 400, margin: 0,
-                      fontFamily: "'Instrument Serif', serif",
-                    }}>
-                      {renderBody(p.body, p.accent)}
-                    </p>
-                  </div>
                 </div>
               </div>
-            ))}
-          </motion.div>
-        </div>
+              <div style={{ display: 'grid', gap: 18 }}>
+                <div className="v4urau-mono" style={{ fontSize: 13, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase', fontWeight: 600 }}>
+                  {p.meaning}
+                </div>
+                <p style={{
+                  fontSize: 'clamp(22px, 2.4vw, 32px)', lineHeight: 1.45,
+                  color: c.ink, fontWeight: 400, margin: 0,
+                  fontFamily: "'Instrument Serif', serif",
+                }}>
+                  {renderBody(p.body, p.accent)}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
 
-        {/* Progress dots + scroll hint */}
-        <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, padding: '20px 24px 32px' }}>
-          <div aria-hidden style={{ display: 'flex', gap: 10 }}>
-            {philosophyItems.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Ga naar paneel ${i + 1}`}
-                onClick={() => scrollToTab(i)}
-                style={{
-                  width: i === active ? 32 : 8, height: 8, borderRadius: 999, padding: 0,
-                  background: i === active ? c.blue : 'rgba(46,91,230,0.25)',
-                  border: 0, cursor: 'pointer',
-                  transition: 'all 0.4s ease',
-                }}
-              />
-            ))}
-          </div>
-          <div className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.24em', color: c.sec, textTransform: 'uppercase' }}>
-            ↓ Scroll om verder te gaan
-          </div>
+      {/* Progress dots + hint */}
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, marginTop: 32 }}>
+        <div aria-hidden style={{ display: 'flex', gap: 10 }}>
+          {philosophyItems.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Ga naar paneel ${i + 1}`}
+              onClick={() => scrollToTab(i)}
+              style={{
+                width: i === active ? 32 : 8, height: 8, borderRadius: 999, padding: 0,
+                background: i === active ? c.blue : 'rgba(46,91,230,0.25)',
+                border: 0, cursor: 'pointer',
+                transition: 'all 0.4s ease',
+              }}
+            />
+          ))}
+        </div>
+        <div className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.24em', color: c.sec, textTransform: 'uppercase' }}>
+          ↓ Scroll om door V · 4 · Unity te gaan
         </div>
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
+        .v4urau-phil-scroller { scrollbar-width: none; -ms-overflow-style: none; }
+        .v4urau-phil-scroller::-webkit-scrollbar { display: none; }
         @media (max-width: 760px) {
           .v4urau-phil-row { grid-template-columns: 1fr !important; gap: 24px !important; text-align: left; }
         }
@@ -440,32 +516,6 @@ const PhilosophySection: React.FC = () => {
 // Main component
 // ─────────────────────────────────────────────────────
 const V4UAurora: React.FC = () => {
-  // When embedded in an iframe (Replit canvas wrapper), the parent iframe
-  // handles scroll and our document never scrolls. That breaks position:sticky,
-  // useScroll progress tracking, and any rect-based scroll math. Promote
-  // <body> to its own scroll container so scrolling happens INSIDE the artifact,
-  // where sticky and useScroll work correctly.
-  React.useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.self === window.top) return; // standalone tab — leave default
-    const html = document.documentElement;
-    const body = document.body;
-    const prev = {
-      htmlH: html.style.height, htmlOv: html.style.overflow,
-      bodyH: body.style.height, bodyOv: body.style.overflowY,
-    };
-    html.style.height = '100%';
-    html.style.overflow = 'hidden';
-    body.style.height = '100vh';
-    body.style.overflowY = 'auto';
-    return () => {
-      html.style.height = prev.htmlH;
-      html.style.overflow = prev.htmlOv;
-      body.style.height = prev.bodyH;
-      body.style.overflowY = prev.bodyOv;
-    };
-  }, []);
-
   const navItems: { label: string; live?: boolean; tip?: string }[] = [
     { label: 'Lifestyle Coaching', live: true },
     { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
