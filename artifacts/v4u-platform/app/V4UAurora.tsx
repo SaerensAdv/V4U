@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
   Brain, Activity, Apple, Moon, Dumbbell, Sparkles,
@@ -205,6 +205,7 @@ const philosophyItems = [
 
 const PhilosophySection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const sentinelRefs = useRef<Array<HTMLDivElement | null>>([null, null, null]);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -218,19 +219,25 @@ const PhilosophySection: React.FC = () => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
-
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+  // IntersectionObserver: track which sentinel sits at the viewport's vertical center.
+  React.useEffect(() => {
     if (!pinned) return;
-    setActive((prev) => {
-      // Hysteresis to avoid flapping at boundaries
-      if (prev === 0 && v > 0.36) return 1;
-      if (prev === 1 && v > 0.69) return 2;
-      if (prev === 2 && v < 0.64) return 1;
-      if (prev === 1 && v < 0.31) return 0;
-      return prev;
-    });
-  });
+    const sentinels = sentinelRefs.current.filter((el): el is HTMLDivElement => !!el);
+    if (sentinels.length === 0) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        // Pick the sentinel currently intersecting (within the centered band)
+        const hit = entries.find((e) => e.isIntersecting);
+        if (!hit) return;
+        const idx = sentinels.indexOf(hit.target as HTMLDivElement);
+        if (idx >= 0) setActive(idx);
+      },
+      // 1px tall horizontal band right at the viewport center
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
+    );
+    sentinels.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [pinned]);
 
   const item = philosophyItems[active];
   const renderBody = (body: string, accent: string) => {
@@ -246,13 +253,11 @@ const PhilosophySection: React.FC = () => {
   };
 
   const scrollToTab = (i: number) => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    // Each tab maps to a progress center: 1/6, 3/6, 5/6
-    const ratios = [1 / 6, 3 / 6, 5 / 6];
-    // Slight nudge so we land safely inside the band (away from hysteresis edges)
-    const target = window.scrollY + rect.top + (rect.height - window.innerHeight) * ratios[i];
+    const sentinel = sentinelRefs.current[i];
+    if (!sentinel) return;
+    const rect = sentinel.getBoundingClientRect();
+    // Center the sentinel in the viewport so the observer fires on it.
+    const target = window.scrollY + rect.top - window.innerHeight / 2 + rect.height / 2;
     window.scrollTo({ top: target, behavior: 'smooth' });
   };
 
@@ -310,6 +315,19 @@ const PhilosophySection: React.FC = () => {
 
   return (
     <section ref={sectionRef} aria-labelledby="filosofie-heading" style={{ position: 'relative', height: '300vh', isolation: 'isolate' }}>
+      {/* Sentinels: 3 invisible markers spaced through the section. Observer fires when one crosses viewport center. */}
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          ref={(el) => { sentinelRefs.current[i] = el; }}
+          aria-hidden
+          style={{
+            position: 'absolute', left: 0, right: 0,
+            top: `calc(${(i + 0.5) * 100}vh - 1px)`,
+            height: 2, pointerEvents: 'none',
+          }}
+        />
+      ))}
       <div style={{
         position: 'sticky', top: 0, height: '100vh', overflow: 'hidden',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -378,23 +396,20 @@ const PhilosophySection: React.FC = () => {
             <div className="v4urau-mono" style={{ fontSize: 12, letterSpacing: '0.18em', color: c.sec }}>
               {String(active + 1).padStart(2, '0')} / 03 · BEGRIP
             </div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={item.k}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4, ease }}
-                style={{ display: 'grid', gap: 16 }}
-              >
-                <div className="v4urau-mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase' }}>
-                  {item.meaning}
-                </div>
-                <p style={{ fontSize: 'clamp(18px, 1.9vw, 24px)', lineHeight: 1.5, color: c.ink, fontWeight: 300, margin: 0 }}>
-                  {renderBody(item.body, item.accent)}
-                </p>
-              </motion.div>
-            </AnimatePresence>
+            <motion.div
+              key={item.k}
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease }}
+              style={{ display: 'grid', gap: 16 }}
+            >
+              <div className="v4urau-mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase' }}>
+                {item.meaning}
+              </div>
+              <p style={{ fontSize: 'clamp(18px, 1.9vw, 24px)', lineHeight: 1.5, color: c.ink, fontWeight: 300, margin: 0 }}>
+                {renderBody(item.body, item.accent)}
+              </p>
+            </motion.div>
           </div>
 
           {/* Progress dots + scroll hint */}
