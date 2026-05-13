@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Check, Plus,
@@ -80,17 +80,6 @@ const FONTS = `
   .v4urau-hide-mobile { display: none !important; }
 }
 `;
-
-const useFonts = () => {
-  useEffect(() => {
-    const id = 'v4u-aurora-fonts';
-    if (document.getElementById(id)) return;
-    const style = document.createElement('style');
-    style.id = id;
-    style.innerHTML = FONTS;
-    document.head.appendChild(style);
-  }, []);
-};
 
 // ─────────────────────────────────────────────────────
 // Ecosystem ring SVG (hero) — azure skin
@@ -184,8 +173,6 @@ const EcoRing: React.FC = () => {
 // Main component
 // ─────────────────────────────────────────────────────
 const V4UAurora: React.FC = () => {
-  useFonts();
-
   const navLinks = ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'];
 
   const ecoCards = [
@@ -261,6 +248,7 @@ const V4UAurora: React.FC = () => {
 
   return (
     <div className="v4urau" style={{ minHeight: '100vh' }}>
+      <style dangerouslySetInnerHTML={{ __html: FONTS }} />
       <div className="v4urau-aurora-bg" />
       {/* ───────── NAV ───────── */}
       <nav style={{
