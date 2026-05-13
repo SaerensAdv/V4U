@@ -339,11 +339,15 @@ const PhilosophySection: React.FC = () => {
   };
 
   const scrollToTab = (i: number) => {
-    // scrollIntoView works correctly inside any scroll container (window, iframe, etc.)
-    // 'center' lands the sentinel right on the observer's center band.
+    // 1) Always update active immediately so the panel reflects the click.
+    setActive(i);
+    // 2) Reset the wheel throttle so the next scroll input doesn't fight us.
+    lastWheelRef.current = performance.now();
+    // 3) Best-effort: also scroll the sentinel into view so subsequent natural
+    //    scroll continues from the right place. Safe in any scroll context.
     const sentinel = sentinelRefs.current[i];
     if (sentinel) {
-      sentinel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { sentinel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {}
     }
   };
 
