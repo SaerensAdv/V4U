@@ -205,16 +205,6 @@ const philosophyItems = [
 
 const PhilosophySection: React.FC = () => {
   const reduceMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    if (isHovered || reduceMotion) return;
-    const id = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % philosophyItems.length);
-    }, 5000);
-    return () => clearInterval(id);
-  }, [isHovered, reduceMotion]);
 
   const renderBody = (body: string, accent: string) => {
     const i = body.toLowerCase().indexOf(accent.toLowerCase());
@@ -228,135 +218,116 @@ const PhilosophySection: React.FC = () => {
     );
   };
 
-  const active = philosophyItems[activeIndex];
-
   return (
     <section
       aria-labelledby="filosofie-heading"
       style={{
         position: 'relative',
-        minHeight: 720,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: '96px 32px',
-        overflow: 'hidden',
+        background: '#F6F1E8',
+        padding: 'clamp(80px, 10vw, 140px) clamp(24px, 5vw, 80px)',
         scrollMarginTop: 96,
       }}
     >
-      <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 64 }}>
-
-        {/* Header */}
+      <div style={{
+        maxWidth: 1280, margin: '0 auto',
+        display: 'grid',
+        gridTemplateColumns: 'minmax(220px, 1fr) minmax(0, 2.4fr)',
+        gap: 'clamp(48px, 8vw, 120px)',
+        alignItems: 'start',
+      }}
+        className="v4urau-phil-grid"
+      >
+        {/* LEFT — sticky title block */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          style={{ position: 'sticky', top: 96, display: 'flex', flexDirection: 'column', gap: 20 }}
+          className="v4urau-phil-title-col"
         >
           <span className="v4urau-eyebrow" style={{ color: c.blue }}>00 / De Filosofie</span>
-          <h2 id="filosofie-heading" className="v4urau-display"
-            style={{ fontSize: 'clamp(48px, 6vw, 80px)', lineHeight: 1, margin: 0, color: c.ink }}>
+          <h2
+            id="filosofie-heading"
+            className="v4urau-display"
+            style={{ fontSize: 'clamp(48px, 6.5vw, 88px)', lineHeight: 0.95, margin: 0, color: c.inkDeep, letterSpacing: '-0.02em' }}
+          >
             V · 4 · Unity
           </h2>
         </motion.div>
 
-        {/* Tabs + content area, hover pauses auto-cycle */}
-        <div onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-          <div role="tablist" aria-label="V · 4 · Unity" style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            borderBottom: `1px solid ${c.border}`, position: 'relative', width: '100%',
-          }}>
-            {philosophyItems.map((p, i) => {
-              const isActive = activeIndex === i;
-              return (
-                <button
-                  key={p.k}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`filosofie-panel-${i}`}
-                  onClick={() => setActiveIndex(i)}
-                  className="v4urau-phil-tab"
-                  style={{
-                    flex: 1, textAlign: 'center', padding: '32px 16px', cursor: 'pointer',
-                    background: 'transparent', border: 0,
-                    color: isActive ? c.ink : c.warm,
-                    transition: 'color 0.4s ease',
-                  }}
-                >
-                  <span
-                    className="v4urau-display"
-                    style={{
-                      fontSize: 'clamp(32px, 4vw, 64px)', lineHeight: 1,
-                      display: 'inline-block',
-                      transform: isActive ? 'scale(1.1)' : 'scale(1)',
-                      fontStyle: isActive ? 'italic' : 'normal',
-                      color: isActive ? c.blue : 'inherit',
-                      transition: 'transform 0.4s ease, color 0.4s ease, font-style 0.4s ease',
-                    }}
-                  >
-                    {p.k}
-                  </span>
-                </button>
-              );
-            })}
-            <motion.div
-              aria-hidden
-              initial={false}
-              animate={{ left: `${(activeIndex * 100) / 3}%`, width: `${100 / 3}%` }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              style={{ position: 'absolute', bottom: -1, height: 2, background: c.blue }}
-            />
-          </div>
-
-          <div style={{ position: 'relative', minHeight: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 16 }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeIndex}
-                role="tabpanel"
-                id={`filosofie-panel-${activeIndex}`}
-                initial={reduceMotion ? false : { opacity: 0, y: 20, filter: 'blur(10px)' }}
-                animate={reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -20, filter: 'blur(10px)' }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        {/* RIGHT — 3 stacked editorial rows */}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {philosophyItems.map((p, i) => (
+            <motion.article
+              key={p.k}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(80px, 120px) minmax(0, 1fr)',
+                gap: 'clamp(24px, 5vw, 64px)',
+                alignItems: 'start',
+                padding: 'clamp(36px, 5vw, 56px) 0',
+                borderTop: i === 0 ? 'none' : '1px solid rgba(11, 24, 56, 0.12)',
+              }}
+              className="v4urau-phil-row"
+            >
+              {/* Big italic letter */}
+              <div
+                className="v4urau-display"
                 style={{
-                  position: 'absolute', width: '100%', maxWidth: 800,
-                  textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center',
+                  fontSize: 'clamp(56px, 6vw, 88px)',
+                  lineHeight: 0.9,
+                  color: c.blue,
+                  fontStyle: 'italic',
+                  margin: 0,
+                  letterSpacing: '-0.01em',
                 }}
               >
-                <div aria-hidden style={{ width: 1, height: 60, background: c.border, margin: '0 auto' }} />
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
-                  animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
+                {p.k}
+              </div>
+
+              {/* Meaning + body */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18, paddingTop: 14 }}>
+                <div
                   className="v4urau-mono"
                   style={{
-                    textTransform: 'uppercase', letterSpacing: '0.18em',
-                    fontSize: 14, color: c.blueDeep, fontWeight: 600,
-                    padding: '14px 26px', border: `1px solid ${c.borderStrong}`, borderRadius: 100,
-                    background: 'rgba(255,255,255,0.85)',
-                    backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
-                    boxShadow: '0 4px 16px -8px rgba(46,91,230,0.25)',
+                    fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase',
+                    color: c.blue, fontWeight: 600,
                   }}
                 >
-                  {active.meaning}
-                </motion.div>
-                <motion.p
-                  initial={reduceMotion ? false : { opacity: 0 }}
-                  animate={reduceMotion ? undefined : { opacity: 1 }}
-                  transition={{ delay: 0.3, duration: 0.5 }}
+                  {p.meaning}
+                </div>
+                <p
                   style={{
-                    fontFamily: "'Instrument Serif', serif",
-                    fontSize: 'clamp(24px, 2.4vw, 34px)', lineHeight: 1.4,
-                    color: c.inkDeep, fontWeight: 400, maxWidth: '32ch', margin: 0,
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: 'clamp(17px, 1.4vw, 19px)',
+                    lineHeight: 1.6,
+                    color: c.inkDeep,
+                    fontWeight: 400,
+                    margin: 0,
+                    maxWidth: '52ch',
                   }}
                 >
-                  {renderBody(active.body, active.accent)}
-                </motion.p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                  {renderBody(p.body, p.accent)}
+                </p>
+              </div>
+            </motion.article>
+          ))}
+          <div aria-hidden style={{ height: 1, background: 'rgba(11, 24, 56, 0.12)' }} />
         </div>
       </div>
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media (max-width: 760px) {
+          .v4urau-phil-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
+          .v4urau-phil-title-col { position: static !important; }
+          .v4urau-phil-row { grid-template-columns: minmax(64px, 96px) 1fr !important; }
+        }
+      ` }} />
     </section>
   );
 };
