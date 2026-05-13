@@ -225,6 +225,9 @@ const PhilosophySection: React.FC = () => {
   // and converts to a 0..1 progress value that drives the horizontal translate.
   const progress = useMotionValue(0);
   const x = useTransform(progress, [0, 1], ['0%', `-${(100 * (N - 1)) / N}%`]);
+  // Tab indicator slides synchronously with the panels: at progress 0 it sits
+  // on tab 0 (left: 0%), at progress 1 on tab N-1 (left: ((N-1)/N)*100%).
+  const tabLeft = useTransform(progress, [0, 1], ['0%', `${(100 * (N - 1)) / N}%`]);
 
   React.useEffect(() => {
     if (!pinned) return;
@@ -333,10 +336,9 @@ const PhilosophySection: React.FC = () => {
               style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
               <motion.div
                 aria-hidden
-                animate={{ left: `${(active * 100) / 3}%` }}
-                transition={{ type: 'spring', stiffness: 260, damping: 32 }}
                 style={{
-                  position: 'absolute', top: -1, bottom: -1, width: `${100 / 3}%`,
+                  position: 'absolute', top: -1, bottom: -1, width: `${100 / N}%`,
+                  left: tabLeft,
                   background: 'rgba(46,91,230,0.08)',
                   borderTop: `2px solid ${c.blue}`, borderBottom: `2px solid ${c.blue}`,
                   pointerEvents: 'none',
