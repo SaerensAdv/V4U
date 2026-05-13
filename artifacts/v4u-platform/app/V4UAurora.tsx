@@ -205,6 +205,8 @@ const philosophyItems = [
 
 const PhilosophySection: React.FC = () => {
   const reduceMotion = useReducedMotion();
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const renderBody = (body: string, accent: string) => {
     const i = body.toLowerCase().indexOf(accent.toLowerCase());
@@ -218,16 +220,81 @@ const PhilosophySection: React.FC = () => {
     );
   };
 
+  // Wheel: convert vertical scroll to horizontal inside the scroller, but let
+  // the page through at the horizontal edges so the user is never trapped.
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      // Ignore horizontal trackpad gestures — they already scroll horizontally.
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const atStart = el.scrollLeft <= 0;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+      // Going down at the right edge → let page continue down.
+      if (e.deltaY > 0 && atEnd) return;
+      // Going up at the left edge → let page continue up.
+      if (e.deltaY < 0 && atStart) return;
+      e.preventDefault();
+      el.scrollBy({ left: e.deltaY, behavior: 'auto' });
+    };
+
+    const onScroll = () => {
+      const i = Math.round(el.scrollLeft / el.clientWidth);
+      setActiveIndex(i);
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const scrollToPanel = (i: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+  };
+
   return (
-    <div aria-labelledby="filosofie-heading" id="filosofie">
+    <section
+      aria-labelledby="filosofie-heading"
+      id="filosofie"
+      style={{
+        position: 'relative',
+        height: '100vh',
+        background: 'linear-gradient(180deg, #EEF3FF 0%, #DDE7FF 100%)',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        ref={scrollerRef}
+        className="v4urau-phil-scroller"
+        style={{
+          height: '100%',
+          width: '100%',
+          display: 'flex',
+          overflowX: 'auto',
+          overflowY: 'hidden',
+          scrollSnapType: 'x mandatory',
+          scrollBehavior: 'smooth',
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
       {philosophyItems.map((p, i) => (
-        <section
+        <div
           key={p.k}
           id={`filosofie-${p.k.toLowerCase()}`}
           aria-label={`${p.k} — ${p.meaning}`}
           style={{
             position: 'relative',
-            minHeight: '100vh',
+            flex: '0 0 100%',
+            width: '100%',
+            height: '100%',
+            scrollSnapAlign: 'center',
+            scrollSnapStop: 'always',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             padding: 'clamp(80px, 10vh, 140px) clamp(24px, 6vw, 96px)',
             background: i === 0
@@ -236,7 +303,6 @@ const PhilosophySection: React.FC = () => {
               ? 'linear-gradient(180deg, #DDE7FF 0%, #C9DBFF 100%)'
               : 'linear-gradient(180deg, #C9DBFF 0%, #DDE7FF 100%)',
             overflow: 'hidden',
-            scrollMarginTop: 0,
           }}
         >
           {/* Aurora wash per panel */}
@@ -311,37 +377,75 @@ const PhilosophySection: React.FC = () => {
                 {renderBody(p.body, p.accent)}
               </p>
 
-              {/* Progress dots */}
-              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 16 }}>
-                {philosophyItems.map((_, j) => (
-                  <div
-                    key={j}
-                    aria-hidden
-                    style={{
-                      width: j === i ? 32 : 8, height: 8, borderRadius: 999,
-                      background: j === i ? c.blue : 'rgba(46,91,230,0.25)',
-                      transition: 'all 0.4s ease',
-                    }}
-                  />
-                ))}
-                <span className="v4urau-mono" style={{
-                  marginLeft: 12, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
-                  color: c.warm,
-                }}>
-                  {i < philosophyItems.length - 1 ? '↓ Scroll' : '↓ Verder'}
-                </span>
-              </div>
             </div>
           </motion.div>
-        </section>
+        </div>
       ))}
+      </div>
+
+      {/* Tabs + dots overlay */}
+      <div
+        role="tablist"
+        aria-label="V · 4 · Unity"
+        style={{
+          position: 'absolute', left: 0, right: 0, bottom: 'clamp(28px, 4vh, 56px)',
+          display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'center',
+          zIndex: 5, pointerEvents: 'none',
+        }}
+      >
+        <div style={{
+          display: 'flex', gap: 8, alignItems: 'center',
+          padding: '10px 14px', borderRadius: 999,
+          background: 'rgba(255,255,255,0.7)',
+          backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
+          border: `1px solid ${c.border}`,
+          pointerEvents: 'auto',
+        }}>
+          {philosophyItems.map((p, j) => {
+            const isActive = activeIndex === j;
+            return (
+              <button
+                key={p.k}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => scrollToPanel(j)}
+                className="v4urau-mono"
+                style={{
+                  border: 0, cursor: 'pointer',
+                  padding: '8px 14px', borderRadius: 999,
+                  background: isActive ? c.blue : 'transparent',
+                  color: isActive ? '#fff' : c.warm,
+                  fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase',
+                  fontWeight: 600,
+                  transition: 'all 0.3s ease',
+                }}
+              >
+                {p.k}
+              </button>
+            );
+          })}
+        </div>
+        <span className="v4urau-mono" style={{
+          fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
+          color: c.warm,
+          background: 'rgba(255,255,255,0.55)',
+          padding: '8px 14px', borderRadius: 999,
+          border: `1px solid ${c.border}`,
+          pointerEvents: 'auto',
+        }}>
+          {activeIndex < philosophyItems.length - 1 ? '→ Scroll' : '✓ Compleet'}
+        </span>
+      </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
+        .v4urau-phil-scroller::-webkit-scrollbar { display: none; }
+        .v4urau-phil-scroller { scrollbar-width: none; -ms-overflow-style: none; }
         @media (max-width: 760px) {
           .v4urau-phil-fs-row { grid-template-columns: 1fr !important; gap: 32px !important; text-align: left; }
         }
       ` }} />
-    </div>
+    </section>
   );
 };
 
