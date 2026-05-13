@@ -206,16 +206,23 @@ const philosophyItems = [
 const PhilosophySection: React.FC = () => {
   const [active, setActive] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [cycleKey, setCycleKey] = useState(0); // bump to reset auto-cycle timer
   const reduceMotion = useReducedMotion();
 
-  // Auto-cycle every 5s, pauses on hover. Same pattern as ScrollReveal mockup.
+  // Auto-cycle every 5s, pauses on hover. Bumping cycleKey resets the timer
+  // (so a click on a tab gives the user 5s to read before the next auto-step).
   React.useEffect(() => {
     if (isHovered || reduceMotion) return;
     const id = window.setInterval(() => {
       setActive((prev) => (prev + 1) % philosophyItems.length);
     }, 5000);
     return () => window.clearInterval(id);
-  }, [isHovered, reduceMotion]);
+  }, [isHovered, reduceMotion, cycleKey]);
+
+  const handleTabClick = (i: number) => {
+    setActive(i);
+    setCycleKey((k) => k + 1);
+  };
 
   const item = philosophyItems[active];
   const renderBody = (body: string, accent: string) => {
@@ -276,7 +283,7 @@ const PhilosophySection: React.FC = () => {
               aria-selected={i === active}
               aria-controls={`filosofie-panel-${i}`}
               id={`filosofie-tab-${i}`}
-              onClick={() => setActive(i)}
+              onClick={() => handleTabClick(i)}
               style={{
                 position: 'relative', zIndex: 1, padding: '24px 8px', background: 'transparent', border: 0, cursor: 'pointer',
                 fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(32px, 4vw, 52px)', lineHeight: 1,
@@ -310,10 +317,10 @@ const PhilosophySection: React.FC = () => {
               transition={{ duration: 0.45, ease }}
               style={{ display: 'grid', gap: 16 }}
             >
-              <div className="v4urau-mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase' }}>
+              <div className="v4urau-mono" style={{ fontSize: 13, letterSpacing: '0.2em', color: c.blue, textTransform: 'uppercase', fontWeight: 600 }}>
                 {item.meaning}
               </div>
-              <p style={{ fontSize: 'clamp(18px, 1.9vw, 24px)', lineHeight: 1.5, color: c.ink, fontWeight: 300, margin: 0 }}>
+              <p style={{ fontSize: 'clamp(20px, 2.1vw, 28px)', lineHeight: 1.55, color: c.ink, fontWeight: 400, margin: 0 }}>
                 {renderBody(item.body, item.accent)}
               </p>
             </motion.div>
