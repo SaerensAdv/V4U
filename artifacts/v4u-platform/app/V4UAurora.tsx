@@ -65,6 +65,41 @@ const FONTS = `
 @keyframes v4urau-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .v4urau-orbit { animation: v4urau-spin 80s linear infinite reverse; transform-origin: center; }
 .v4urau details > summary::-webkit-details-marker { display: none; }
+
+/* ── Editorial two-row nav ── */
+.v4urau-ed-utility { background: ${c.ink}; color: ${c.bone}; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.v4urau-ed-utility-inner { display: flex; gap: 3rem; white-space: nowrap; padding: 9px 0; animation: v4urau-ed-scroll 60s linear infinite; }
+.v4urau-ed-utility-item { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: ${c.bone}; opacity: 0.85; display: inline-flex; align-items: center; gap: 3rem; }
+.v4urau-ed-utility-item span.dot { color: ${c.blueTint}; }
+@keyframes v4urau-ed-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.v4urau-ed-row { background: rgba(238, 243, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid ${c.border}; position: relative; }
+.v4urau-ed-grid { max-width: 1280px; margin: 0 auto; padding: 16px 32px 16px 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-right: 160px; padding-left: 160px; }
+.v4urau-ed-cta-anchor { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); }
+.v4urau-ed-side { display: flex; gap: 26px; align-items: center; }
+.v4urau-ed-side-left { justify-content: flex-end; }
+.v4urau-ed-side-right { justify-content: flex-start; }
+.v4urau-ed-link { color: ${c.ink}; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; position: relative; padding: 4px 0; transition: color 0.2s; cursor: pointer; }
+.v4urau-ed-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: ${c.blue}; transition: width 0.3s cubic-bezier(0.22,1,0.36,1); }
+.v4urau-ed-link:hover { color: ${c.blue}; }
+.v4urau-ed-link:hover::after { width: 100%; }
+.v4urau-ed-link[data-soon="true"] { color: ${c.warm}; cursor: help; }
+.v4urau-ed-link[data-soon="true"]:hover { color: ${c.blue}; }
+.v4urau-ed-link[data-soon="true"]::before { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%) translateY(-4px); background: ${c.ink}; color: ${c.bone}; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s; z-index: 60; box-shadow: 0 10px 24px -10px rgba(11,26,46,0.45); }
+.v4urau-ed-link[data-soon="true"]:hover::before,
+.v4urau-ed-link[data-soon="true"]:focus-visible::before { opacity: 1; transform: translateX(-50%) translateY(0); }
+.v4urau-ed-link[data-soon="true"]:focus-visible { outline: 2px solid ${c.blue}; outline-offset: 4px; border-radius: 2px; }
+.v4urau-ed-mast { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: ${c.ink}; }
+.v4urau-ed-mast img { height: 36px; width: auto; display: block; }
+.v4urau-ed-mast-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.32em; color: ${c.blue}; text-transform: uppercase; }
+@media (max-width: 880px) {
+  .v4urau-ed-utility { display: none; }
+  .v4urau-ed-grid { display: flex; justify-content: space-between; padding: 14px 20px !important; gap: 12px; }
+  .v4urau-ed-side { display: none; }
+  .v4urau-ed-cta-anchor { position: static; transform: none; }
+  .v4urau-ed-mast img { height: 28px; }
+  .v4urau-ed-mast-tag { display: none; }
+}
+
 @media (max-width: 760px) {
   .v4urau-hide-mobile { display: none !important; }
 }
@@ -162,7 +197,39 @@ const EcoRing: React.FC = () => {
 // Main component
 // ─────────────────────────────────────────────────────
 const V4UAurora: React.FC = () => {
-  const navLinks = ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'];
+  const navItems: { label: string; live?: boolean; tip?: string }[] = [
+    { label: 'Lifestyle Coaching', live: true },
+    { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
+    { label: 'Members/Affiliates', tip: 'Binnenkort · Q4 2026' },
+    { label: 'Partners', tip: 'Binnenkort · 2027' },
+    { label: 'Events', tip: 'Binnenkort · 2027' },
+    { label: 'Tools & Extra', tip: 'Binnenkort beschikbaar' },
+  ];
+  const navLeft = navItems.slice(0, 3);
+  const navRight = navItems.slice(3);
+
+  const utilityItems = [
+    'EDITIE 01', 'MEI 2026', 'IN OPBOUW', 'VFORUNITY.BE', 'ANTWERPEN BE',
+    '6 PIJLERS · 1 LIDMAATSCHAP', 'NU LIVE — LIFESTYLE COACHING',
+    'SHOP Q3 2026', 'EVENTS 2027', 'V · 4 · UNITY',
+  ];
+  const utilityStrip = (
+    <span className="v4urau-ed-utility-item">
+      {utilityItems.map((it, i) => (
+        <span key={i} style={{ display: 'inline-flex', gap: '3rem', alignItems: 'center' }}>
+          {it}<span className="dot">·</span>
+        </span>
+      ))}
+    </span>
+  );
+  const renderNavLink = (it: { label: string; live?: boolean; tip?: string }) =>
+    it.live ? (
+      <a key={it.label} href={`#${it.label.toLowerCase()}`} className="v4urau-ed-link">{it.label}</a>
+    ) : (
+      <a key={it.label} href="#" className="v4urau-ed-link" data-soon="true" data-tip={it.tip} onClick={(e) => e.preventDefault()}>
+        {it.label}
+      </a>
+    );
 
   const ecoCards = [
     { num: '01', icon: Brain, title: 'Lifestyle Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
@@ -238,24 +305,30 @@ const V4UAurora: React.FC = () => {
     <div className="v4urau" style={{ minHeight: '100vh' }}>
       <style dangerouslySetInnerHTML={{ __html: FONTS }} />
       <div className="v4urau-aurora-bg" />
-      {/* ───────── NAV ───────── */}
-      <nav style={{
-        position: 'sticky', top: 0, zIndex: 50, background: c.bone + 'EE', backdropFilter: 'blur(10px)',
-        borderBottom: `1px solid ${c.border}`
-      }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '18px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', color: c.ink }} aria-label="V4U — V for Unity">
-            <img src="/v4u-logo.png" alt="V4U" style={{ height: 32, width: 'auto', display: 'block' }} />
-            <span className="v4urau-mono v4urau-hide-mobile" style={{ fontSize: 10, letterSpacing: '0.2em', color: c.blue }}>V FOR UNITY · VFORUNITY.BE</span>
-          </a>
-          <div className="v4urau-hide-mobile" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
-            {navLinks.map((l) => (
-              <a key={l} href={`#${l.toLowerCase()}`} className="v4urau-link" style={{ fontSize: 14 }}>{l}</a>
-            ))}
-            <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary" style={{ padding: '10px 18px', fontSize: 13 }}>
-              Word lid <ArrowRight size={14} />
-            </a>
+      {/* ───────── NAV (editorial two-row) ───────── */}
+      <nav style={{ position: 'sticky', top: 0, zIndex: 50 }}>
+        <div className="v4urau-ed-utility" aria-hidden="true">
+          <div className="v4urau-ed-utility-inner">
+            {utilityStrip}
+            {utilityStrip}
           </div>
+        </div>
+        <div className="v4urau-ed-row">
+          <div className="v4urau-ed-grid">
+            <div className="v4urau-ed-side v4urau-ed-side-left">
+              {navLeft.map(renderNavLink)}
+            </div>
+            <a href="/" className="v4urau-ed-mast" aria-label="V4U — V for Unity">
+              <img src="/v4u-logo.png" alt="V4U" />
+              <span className="v4urau-ed-mast-tag">V · 4 · Unity</span>
+            </a>
+            <div className="v4urau-ed-side v4urau-ed-side-right">
+              {navRight.map(renderNavLink)}
+            </div>
+          </div>
+          <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary v4urau-ed-cta-anchor" style={{ padding: '9px 18px', fontSize: 13 }}>
+            Word lid <ArrowRight size={14} />
+          </a>
         </div>
       </nav>
 

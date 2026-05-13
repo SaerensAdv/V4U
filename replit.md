@@ -61,6 +61,8 @@ Building V4U / V for Unity (vforunity.com) Dutch lifestyle coaching platform. Us
 
 Klant heeft **Aurora** gekozen als definitief V4U-thema. Andere thema-varianten (Azure, Cosmos, Nocturne) en de ThemeSwitcher zijn verwijderd uit productie. Productie-bestand: `artifacts/v4u-platform/app/V4UAurora.tsx` (`'use client'`, prefix `v4urau-`, self-contained CSS via `useEffect`). Lichte ijsblauwe gradient (cream → ice blue → sky blue) met aurora-radial-washes (lavender, cobalt, cyan). Cobalt accent (#2E5BE6) + soft sky tint (#A8C0FF). `BEVESTIGING_URL = '/v4u-bevestiging/'` constant + alle CTA's zijn `<a href={BEVESTIGING_URL}>`.
 
+**Navbar (mei 2026)**: editorial two-row → donkere mono-marquee bovenaan (utility + status meta), hoofdrij met gecentreerde V4U-wordmark + 3/3 symmetrische links + "Word lid" CTA absolute-anchored rechts. CSS-prefix `v4urau-ed-`. Alle links behalve "Lifestyle Coaching" hebben `data-soon="true"` met CSS-tooltip via `::before content: attr(data-tip)`; klik doet `preventDefault()`. Mobiel <880px: utility-strip hide, grid → flex (logo links / CTA rechts), links onder de hamburger-drempel verborgen (geen drawer voorlopig). Mockup-referentie: `artifacts/mockup-sandbox/src/components/mockups/v4u-nav/EditorialTwoRow.tsx`.
+
 Op de canvas staan oude thema-varianten nog onder `artifacts/mockup-sandbox/src/components/mockups/v4u-platform/V4U*.tsx` puur voor historische referentie.
 
 ### Next.js 16 migratie (mei 2026)
