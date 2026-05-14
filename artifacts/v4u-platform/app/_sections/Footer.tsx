@@ -26,10 +26,16 @@ export function Footer() {
               </div>
               <ul className="v4urau-footer-list">
                 {col.links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="v4urau-footer-link" style={{ color: c.bone + 'CC' }}>
-                      {l}
-                    </a>
+                  <li key={l.label}>
+                    {l.href ? (
+                      <a href={l.href} className="v4urau-footer-link" style={{ color: c.bone + 'CC' }}>
+                        {l.label}
+                      </a>
+                    ) : (
+                      <span className="v4urau-footer-link" style={{ color: c.bone + '99' }}>
+                        {l.label}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

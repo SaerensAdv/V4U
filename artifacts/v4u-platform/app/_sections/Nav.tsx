@@ -12,7 +12,7 @@ const navRight = navItems.slice(3);
 
 const renderNavLink = (it: NavItem) =>
   it.live ? (
-    <a key={it.label} href={`#${it.label.toLowerCase()}`} className="v4urau-ed-link">
+    <a key={it.label} href={it.href ?? '/'} className="v4urau-ed-link">
       {it.label}
     </a>
   ) : (
@@ -178,7 +178,7 @@ export function Nav() {
               style={{ cursor: 'pointer' }}
             >
               <a
-                href={`#${it.label.toLowerCase()}`}
+                href={it.href ?? '/'}
                 style={{ color: 'inherit', textDecoration: 'none', flex: 1 }}
               >
                 {it.label}

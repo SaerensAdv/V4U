@@ -17,9 +17,9 @@ import type { Icon } from '@phosphor-icons/react';
 
 export type V4UIcon = Icon;
 
-export type NavItem = { label: string; live?: boolean; tip?: string };
+export type NavItem = { label: string; href?: string; live?: boolean; tip?: string };
 export const navItems: NavItem[] = [
-  { label: 'Lifestyle Coaching', live: true },
+  { label: 'Lifestyle Coaching', live: true, href: '/coaching' },
   { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
   { label: 'Members/Affiliates', tip: 'Binnenkort · Q4 2026' },
   { label: 'Partners', tip: 'Binnenkort · 2027' },
@@ -113,10 +113,53 @@ export const faqItems: FaqItem[] = [
   { q: 'Hoe word ik partner of consulent?', a: 'Vanaf Q4 2026 — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' },
 ];
 
-export type FooterCol = { title: string; links: string[] };
+export type FooterLink = { label: string; href?: string };
+export type FooterCol = { title: string; links: FooterLink[] };
 export const footerCols: FooterCol[] = [
-  { title: 'Platform', links: ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'] },
-  { title: 'Filosofie', links: ['V · 4 · Unity', 'Founder-verhaal', 'Roadmap', 'Manifest'] },
-  { title: 'Word lid', links: ['Vrij account', 'Member', 'Inner Circle', 'Partner worden', 'Consulent worden'] },
-  { title: 'Contact', links: ['info@vforunity.be', 'BTW BE0642.360.526', 'België & Nederland'] },
+  {
+    title: 'Platform',
+    links: [
+      { label: 'Lifestyle Coaching', href: '/coaching' },
+      { label: 'Shop' },
+      { label: 'Members/Affiliates' },
+      { label: 'Partners' },
+      { label: 'Events' },
+      { label: 'Tools & Extra' },
+    ],
+  },
+  {
+    title: 'Filosofie',
+    links: [
+      { label: 'V · 4 · Unity' },
+      { label: 'Founder-verhaal' },
+      { label: 'Roadmap' },
+      { label: 'Manifest' },
+    ],
+  },
+  {
+    title: 'Word lid',
+    links: [
+      { label: 'Vrij account' },
+      { label: 'Member' },
+      { label: 'Inner Circle' },
+      { label: 'Partner worden' },
+      { label: 'Consulent worden' },
+    ],
+  },
+  {
+    title: 'Juridisch',
+    links: [
+      { label: 'Privacybeleid', href: '/privacy' },
+      { label: 'Algemene voorwaarden', href: '/algemene-voorwaarden' },
+      { label: 'Cookiebeleid', href: '/cookies' },
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      { label: 'info@vforunity.be', href: 'mailto:info@vforunity.be' },
+      { label: 'BTW BE0642.360.526' },
+      { label: 'België & Nederland' },
+    ],
+  },
 ];

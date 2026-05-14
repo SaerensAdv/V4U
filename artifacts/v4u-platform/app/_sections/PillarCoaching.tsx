@@ -1,5 +1,6 @@
 import React from 'react';
-import { Brain, Barbell, Carrot, Target, MoonStars, Tree } from '@phosphor-icons/react/dist/ssr';
+import Link from 'next/link';
+import { Brain, Barbell, Carrot, Target, MoonStars, Tree, ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { c } from '../_lib/tokens';
 import { SectionHeader, Accent } from './_SectionHeader';
 import { CoachingIntakeButton } from '../_components/CoachingIntakeButton';
@@ -35,8 +36,11 @@ export function PillarCoaching() {
             );
           })}
         </div>
-        <div style={{ marginTop: 40 }}>
+        <div style={{ marginTop: 40, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
           <CoachingIntakeButton />
+          <Link href="/coaching" className="v4urau-ed-cta-text">
+            Lees meer over coaching <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>

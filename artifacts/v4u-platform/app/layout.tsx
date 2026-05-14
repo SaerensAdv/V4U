@@ -51,10 +51,11 @@ export const metadata: Metadata = {
       "Belgisch lifestyle-platform: coaching, cashback-webshop, events en community.",
     images: [
       {
-        url: "/v4u-logo.png",
-        width: 1200,
-        height: 630,
+        url: "/opengraph.jpg",
+        width: 1280,
+        height: 720,
         alt: "V4U — V for Unity",
+        type: "image/jpeg",
       },
     ],
   },
@@ -63,12 +64,14 @@ export const metadata: Metadata = {
     title: "V4U — V for Unity",
     description:
       "Belgisch lifestyle-platform: coaching, cashback-webshop, events en community.",
-    images: ["/v4u-logo.png"],
+    images: ["/opengraph.jpg"],
   },
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "any" },
+    ],
     shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    apple: { url: "/favicon.png", sizes: "180x180", type: "image/png" },
   },
   robots: {
     index: true,
