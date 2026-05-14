@@ -111,6 +111,23 @@ V4U Platform artifact is gemigreerd van React+Vite naar **Next.js 16 (App Router
 - `docs/v4u/00-foundation.md` — fundament-decisions
 - `docs/v4u/_klant-bevestiging/` — confirmation forms (markdown source for the bevestiging artifact)
 
+### Coaching intake (mei 2026 — LIVE)
+
+Modaal coaching-intake-formulier op de homepage, geopend vanaf de "Plan een kennismaking" CTA in pijler 01 (Coaching). Verzending via **Gmail-connector** (Replit integration `connection:conn_google-mail_…`) naar `info@vforunity.be` met `Reply-To` op de afzender.
+
+- `app/_lib/intake.ts` — Zod-schema (`intakeSchema`), `FOCUS_OPTIONS` (mentaal/fysiek/voeding/sport/slaap/longevity), `FORMAT_OPTIONS` (online/in-persoon/mix).
+- `app/api/coaching-intake/route.ts` — POST handler. Bouwt RFC2822 multipart/alternative (HTML + plaintext), base64url-encodet en stuurt via `connectors.proxy('google-mail', '/gmail/v1/users/me/messages/send', …)`. Server-side validatie via `intakeSchema.safeParse`.
+- `app/_components/IntakeProvider.tsx` — client provider met `useIntake()` hook. Modal: focus-trap (auto-focus eerste veld), ESC-sluit, body-scroll-lock, klik-buiten-om-te-sluiten, success-staat met CheckCircle. Velden: naam · e-mail · telefoon (opt) · 6 focus-chips multi-select · huidige situatie · doel · format select · extra bericht (opt) · consent.
+- `app/_components/CoachingIntakeButton.tsx` — knop die `useIntake().open()` aanroept.
+- `globals.css` — `.v4urau-modal-*`, `.v4urau-input/textarea/select`, `.v4urau-chip`, `.v4urau-consent`, `.v4urau-error`, `.v4urau-btn-ghost`.
+
+Deps toegevoegd aan v4u-platform: `@replit/connectors-sdk` + `zod`. `BEVESTIGING_URL = '#'` blijft als placeholder voor de overige CTA's ("Word lid", etc.) tot membership-flow er is.
+
+### SEO files (mei 2026 — LIVE)
+
+- `app/sitemap.ts` — Next.js conventie, één entry naar `https://vforunity.be` (priority 1.0, weekly).
+- `app/robots.ts` — `Allow: /`, verwijst naar `/sitemap.xml`, host op `https://vforunity.be`.
+
 ### Open TBDs (waiting on client confirmation form before building further)
 
 T1 tier-prijzen+namen · T2 cashback-mechaniek · T3 coaching-trajecten · T4 launch-data · T5 KBO-vorm · T6 KBO-traiteur · T7 archetype-namen · T8 Shopify · T9 cashback-handmatig · T10 Stripe/Mollie · T11 ankerplek-locatie
