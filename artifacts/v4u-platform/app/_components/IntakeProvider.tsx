@@ -122,7 +122,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
     if (!validate()) return;
     setSubmitting(true);
     try {
-      const res = await fetch('/api/coaching-intake', {
+      const res = await fetch('/coaching-intake', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ReplitConnectors } from '@replit/connectors-sdk';
-import { intakeSchema, FOCUS_OPTIONS } from '../../_lib/intake';
+import { intakeSchema, FOCUS_OPTIONS } from '../_lib/intake';
 
 export const runtime = 'nodejs';
 
