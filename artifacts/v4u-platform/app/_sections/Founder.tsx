@@ -8,14 +8,18 @@ export function Founder() {
     <>
       <section className="v4urau-section">
         <div className="v4urau-stack-2-tight" style={{ maxWidth: 980, margin: '0 auto' }}>
-          <div style={{ aspectRatio: '4/5', background: `linear-gradient(135deg, ${c.ink}, ${c.blue})`, borderRadius: 18, position: 'relative', overflow: 'hidden', maxWidth: 360, margin: '0 auto', width: '100%' }}>
-            <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 30% 30%, ${c.blueTint}66, transparent 60%)` }} />
-            <div style={{ position: 'absolute', bottom: 20, left: 20, color: c.bone, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', opacity: 0.8, color: c.blueTint }}>OPRICHTER</div>
-              <img src="/v4u-logo.png" alt="V4U" style={{ height: 28, width: 'auto', display: 'block', filter: 'invert(1) brightness(2)' }} />
-            </div>
-            <img src="/v4u-badge-white.png" alt="" aria-hidden="true" style={{ position: 'absolute', top: 20, right: 20, width: 56, height: 56, display: 'block' }} />
-          </div>
+          <figure style={{ aspectRatio: '4/5', borderRadius: 18, position: 'relative', overflow: 'hidden', maxWidth: 360, margin: '0 auto', width: '100%', background: c.ink }}>
+            <img
+              src="/founder-geert.jpg"
+              alt="Geert Verween, oprichter van V4U"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,24,56,0) 50%, rgba(10,24,56,0.75) 100%)' }} />
+            <figcaption style={{ position: 'absolute', bottom: 20, left: 20, right: 20, color: c.bone, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <span className="v4urau-mono" style={{ fontSize: 10, letterSpacing: '0.22em', color: c.blueTint }}>OPRICHTER</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 22, lineHeight: 1.1, letterSpacing: '-0.01em' }}>Geert Verween</span>
+            </figcaption>
+          </figure>
           <div style={{ minWidth: 0 }}>
             <SectionHeader
               eyebrow="02 / Waarom dit bestaat"
