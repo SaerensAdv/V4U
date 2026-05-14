@@ -4,6 +4,46 @@ import "./globals.css";
 import { ScrollProgress } from "./_components/ScrollProgress";
 import { CustomCursor } from "./_components/CustomCursor";
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'V4U — V for Unity',
+  alternateName: 'Vforunity',
+  url: 'https://vforunity.be',
+  logo: 'https://vforunity.be/v4u-logo.png',
+  image: 'https://vforunity.be/opengraph.jpg',
+  description:
+    'Belgisch lifestyle- en longevity-coaching platform: persoonlijke begeleiding, cashback-webshop, events en community.',
+  email: 'info@vforunity.be',
+  areaServed: { '@type': 'AdministrativeArea', name: 'Vlaanderen, België' },
+  founder: { '@type': 'Person', name: 'Geert Saerens' },
+  knowsAbout: [
+    'Lifestyle coaching',
+    'Longevity',
+    'Mentale gezondheid',
+    'Voeding',
+    'Beweging',
+    'Slaap en herstel',
+  ],
+} as const;
+
+const professionalServiceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'V4U Lifestyle & Longevity Coaching',
+  url: 'https://vforunity.be/coaching',
+  image: 'https://vforunity.be/opengraph.jpg',
+  description:
+    'Persoonlijke betaalde intake in Vlaanderen, online opvolging via Google Meet. Eén gedeelde reis: Reset, ontdek je echte mogelijkheden, en bouw verder op het thema dat er voor jou toe doet.',
+  areaServed: { '@type': 'AdministrativeArea', name: 'Vlaanderen, België' },
+  serviceType: 'Lifestyle & Longevity coaching',
+  provider: {
+    '@type': 'Organization',
+    name: 'V4U — V for Unity',
+    url: 'https://vforunity.be',
+  },
+} as const;
+
 const consentDefaultScript = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -128,6 +168,14 @@ export default function RootLayout({
         <script
           async
           src="https://consentease.io/api/consent/uih8r0mniknm/script.js?v=1778766156963"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceJsonLd) }}
         />
         <ScrollProgress />
         <CustomCursor />

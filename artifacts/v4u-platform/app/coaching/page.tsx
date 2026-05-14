@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Brain, Barbell, Carrot, Target, MoonStars, Tree } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight, Brain, Barbell, Carrot, Target, MoonStars, Tree, Coins, Compass, MapPin } from '@phosphor-icons/react/dist/ssr';
 import { Nav } from '../_sections/Nav';
 import { Footer } from '../_sections/Footer';
 import { IntakeProvider } from '../_components/IntakeProvider';
 import { CoachingIntakeButton } from '../_components/CoachingIntakeButton';
 
 export const metadata: Metadata = {
-  title: 'Reality Lifestyle Coaching',
+  title: 'Lifestyle & Longevity Coaching',
   description:
-    'Persoonlijke begeleiding op alle vlakken die elkaar beïnvloeden — mentaal, fysiek, voeding, slaap, sport, longevity. Voor particulieren én ondernemers.',
+    'Eén gedeelde reis: Reset eerst — daarna ontdek je je echte mogelijkheden en bouwen we verder op het thema dat er voor jou toe doet. Persoonlijke betaalde intake in Vlaanderen.',
   alternates: { canonical: 'https://vforunity.be/coaching' },
 };
 
@@ -25,18 +25,36 @@ const pillars = [
 const steps = [
   {
     num: 'I',
-    title: 'Kennismaking',
-    body: 'Een vrijblijvend gesprek in persoon. We luisteren, kijken naar wat speelt en waar je naartoe wil. Geen sales-praat, geen drukverkoop.',
+    title: 'Persoonlijke intake',
+    body: 'Een betaald, persoonlijk gesprek in Vlaanderen. We luisteren, kijken naar wat speelt en waar je naartoe wil. Geen verkooppraat, geen drukverkoop. Tarief en locatie bevestigen we in onze reactie.',
   },
   {
     num: 'II',
-    title: 'Persoonlijk plan',
-    body: 'We tekenen samen een traject uit dat past bij jouw situatie, leven en doelen. Concreet, haalbaar, en op alle pijlers tegelijk — niet één symptoom.',
+    title: 'Reset & mogelijkheden',
+    body: 'Eerst terug naar wie je werkelijk bent — de Reset. Daarna brengen we je echte mogelijkheden en vaardigheden in kaart, zonder valse beloftes en zonder percentages waar niets achter zit.',
   },
   {
     num: 'III',
-    title: 'Begeleiding op lange termijn',
-    body: 'Wekelijkse of tweewekelijkse contactmomenten, aanpassingen onderweg, en de rust om te bouwen zonder steeds opnieuw te beginnen.',
+    title: 'Begeleiding op jouw thema',
+    body: 'Verdere opvolging gebeurt online via Google Meet, op vast uurtarief en gefactureerd per kwartier — alleen voor de tijd die we werkelijk samen werken.',
+  },
+];
+
+const principes = [
+  {
+    icon: Coins,
+    title: 'Cashback op je coaching',
+    body: 'Wat je investeert in jezelf bouwt mee aan je cashback-saldo binnen het V4U-lidmaatschap. Een aanpak die in deze branche nog niet bestaat.',
+  },
+  {
+    icon: Compass,
+    title: 'Eerlijke doorverwijzing',
+    body: 'Als wij niet de juiste persoon zijn voor jouw vraag, verwijzen we door naar wie het wél is — ook als daar voor ons niets aan verdient.',
+  },
+  {
+    icon: MapPin,
+    title: 'Start in Vlaanderen',
+    body: 'De persoonlijke intake start in Vlaanderen. Verdere opvolging is locatie-onafhankelijk via Google Meet. Uitbreiding naar andere regio\'s volgt later.',
   },
 ];
 
@@ -56,13 +74,13 @@ export default function CoachingPage() {
             </header>
 
             <h1 className="v4urau-ed-headline">
-              Reality{' '}
-              <span className="v4urau-italic" style={{ color: '#2E5BE6' }}>Lifestyle</span>{' '}
+              Lifestyle &{' '}
+              <span className="v4urau-italic" style={{ color: '#2E5BE6' }}>Longevity</span>{' '}
               Coaching
             </h1>
 
             <p className="v4urau-ed-thesis">
-              Niet één symptoom aanpakken — het hele weefsel. Persoonlijke begeleiding op alle vlakken die elkaar beïnvloeden, voor wie écht uit de cyclus wil.
+              Eén gedeelde reis. Reset eerst — terug naar wie je werkelijk bent. Daarna ontdek je je echte mogelijkheden, en bouwen we verder op het thema dat er voor jou toe doet.
             </p>
 
             <div className="v4urau-ed-cta-pair">
@@ -81,10 +99,10 @@ export default function CoachingPage() {
               <div className="v4urau-ed-col-8">
                 <div className="v4urau-ed-prose v4urau-ed-dropcap">
                   <p>
-                    Wie vastloopt in een ongezonde cyclus, krijgt meestal losse oplossingen aangereikt. Een dieet hier, een mindfulness-app daar, een nieuwe sportschool, een psycholoog. Stuk voor stuk waardevol — maar zelden in samenhang. En precies dáár zit het probleem: de mentale, fysieke, nutritionele en sociale lagen van een leven werken op elkaar in. Verander één laag zonder de andere mee te bewegen, en het bouwwerk valt terug.
+                    Wie aan zichzelf wil werken, krijgt vandaag meestal losse oplossingen aangereikt. Een dieet hier, een mindfulness-app daar, een nieuwe sportschool, een psycholoog. Stuk voor stuk waardevol — maar zelden in samenhang. En precies dáár zit het probleem: de mentale, fysieke, nutritionele en sociale lagen van een leven werken op elkaar in. Verander één laag zonder de andere mee te bewegen, en het bouwwerk valt terug.
                   </p>
                   <p>
-                    Reality Coaching vertrekt vanuit dat besef. We werken op alle pijlers tegelijk, in een tempo dat past bij jouw leven — geen 12-weken-transformaties, geen valse beloftes. Wel concreet werk, week na week, op het fundament dat blijft staan als de motivatie even weg is.
+                    Lifestyle &amp; Longevity Coaching vertrekt vanuit dat besef. We werken op alle pijlers tegelijk, in een tempo dat past bij jouw leven — geen 12-weken-transformaties, geen valse beloftes. Wel concreet werk, week na week, op een fundament dat blijft staan als de motivatie even weg is.
                   </p>
                 </div>
               </div>
@@ -150,21 +168,51 @@ export default function CoachingPage() {
 
             <hr className="v4urau-ed-rule" />
 
+            <section>
+              <div className="v4urau-ed-grid-12" style={{ marginBottom: 32 }}>
+                <div className="v4urau-ed-col-4">
+                  <div className="v4urau-ed-aside-label">§ 04 — Onze principes</div>
+                </div>
+                <div className="v4urau-ed-col-8">
+                  <h2 className="v4urau-display v4urau-h2-md" style={{ margin: 0 }}>
+                    Waarheid, <span className="v4urau-italic" style={{ color: '#2E5BE6' }}>oorzaak</span>, eerlijkheid
+                  </h2>
+                </div>
+              </div>
+
+              <div className="v4urau-ed-grid-12">
+                {principes.map((p) => {
+                  const Icon = p.icon;
+                  return (
+                    <div key={p.title} className="v4urau-ed-col-4">
+                      <div className="v4urau-ed-step">
+                        <Icon size={22} color="#2E5BE6" weight="duotone" />
+                        <h3 className="v4urau-ed-step-title" style={{ marginTop: 14 }}>{p.title}</h3>
+                        <p className="v4urau-ed-step-body">{p.body}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <hr className="v4urau-ed-rule" />
+
             <section className="v4urau-ed-grid-12">
               <div className="v4urau-ed-col-4">
-                <div className="v4urau-ed-aside-label">§ 04 — Voor wie</div>
+                <div className="v4urau-ed-aside-label">§ 05 — Voor wie</div>
               </div>
               <div className="v4urau-ed-col-8">
                 <div className="v4urau-ed-prose">
                   <h2>Particulieren én ondernemers</h2>
                   <p>
-                    Coaching is er voor wie vastloopt in de hustle-fuik, voor wie heropbouwt na een breuk of burn-out, voor de ondernemer die zaak en gezin draait maar zichzelf vergeet, en voor het familie-mens dat gezond leven betaalbaar wil houden.
+                    Coaching is er voor wie vastloopt in een te druk schema, voor wie heropbouwt na een breuk of burn-out, voor de ondernemer die zaak en gezin draait maar zichzelf vergeet, en voor het familie-mens dat gezond leven betaalbaar wil houden.
                   </p>
                   <p>
                     Wat ze gemeen hebben: ze zijn niet meer geholpen met een losse app of een quick-fix. Ze zoeken samenhang, een vaste begeleider die meedenkt op de lange duur, en een aanpak die rekening houdt met alles wat er rondom hen speelt.
                   </p>
                   <p>
-                    <strong>Wat coaching niet is:</strong> een vervanging voor reguliere zorg. We werken náást therapie, geneeskunde of sportmedische opvolging — niet erin. Wie acute hulp nodig heeft, verwijzen we door.
+                    <strong>Wat coaching niet is:</strong> een vervanging voor reguliere zorg. We werken náást therapie, geneeskunde of sportmedische opvolging — niet erin. Wie acute hulp nodig heeft, verwijzen we eerlijk door — ook als daar voor ons niets aan verdient.
                   </p>
                 </div>
               </div>
@@ -176,11 +224,11 @@ export default function CoachingPage() {
               <div className="v4urau-ed-grid-12">
                 <div className="v4urau-ed-col-12" style={{ textAlign: 'center', maxWidth: 720, margin: '0 auto' }}>
                   <h2 className="v4urau-display v4urau-h2-lg" style={{ margin: 0 }}>
-                    Klaar voor een{' '}
-                    <span className="v4urau-italic" style={{ color: '#2E5BE6' }}>kennismaking</span>?
+                    Klaar voor een persoonlijke{' '}
+                    <span className="v4urau-italic" style={{ color: '#2E5BE6' }}>intake</span>?
                   </h2>
                   <p className="v4urau-ed-thesis" style={{ margin: '24px auto 0', maxWidth: 560 }}>
-                    Vrijblijvend, in persoon, en zonder verkooppraat. We luisteren eerst — pas daarna kijken we of een traject past.
+                    Persoonlijk, in Vlaanderen, en zonder verkooppraat. We luisteren eerst — pas daarna kijken we of een traject past. Tarief en locatie bevestigen we in onze reactie.
                   </p>
                   <div className="v4urau-ed-cta-pair" style={{ justifyContent: 'center' }}>
                     <CoachingIntakeButton />
@@ -194,7 +242,7 @@ export default function CoachingPage() {
 
             <div className="v4urau-ed-footnote-row">
               <span>V4U / V for Unity</span>
-              <span>Lifestyle coaching · België &amp; Nederland</span>
+              <span>Lifestyle &amp; Longevity coaching · Vlaanderen</span>
               <span>info@vforunity.be</span>
             </div>
           </article>
