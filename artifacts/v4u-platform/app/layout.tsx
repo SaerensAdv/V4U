@@ -16,7 +16,7 @@ const organizationJsonLd = {
     'Belgisch lifestyle- en longevity-coaching platform: persoonlijke begeleiding, cashback-webshop, events en community.',
   email: 'info@vforunity.be',
   areaServed: { '@type': 'AdministrativeArea', name: 'Vlaanderen, België' },
-  founder: { '@type': 'Person', name: 'Geert Saerens' },
+  founder: { '@type': 'Person', name: 'Geert Verween' },
   knowsAbout: [
     'Lifestyle coaching',
     'Longevity',
