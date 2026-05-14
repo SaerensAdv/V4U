@@ -62,39 +62,41 @@ function buildEmail(data: ReturnType<typeof intakeSchema.parse>): { subject: str
   const fontBody = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`;
   const fontMono = `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace`;
 
-  // V4U brand tokens
-  const bone = '#F6F1E8';
-  const ink = '#0E1014';
-  const sage = '#3F5E50';
-  const tangerine = '#E8763C';
-  const muted = '#7C7569';
-  const body = '#3A3631';
-  const cream = '#E6DFD2';
-  const creamSoft = '#EFE8DA';
+  // V4U Aurora theme tokens (matches website background + accents)
+  const iceTop = '#EEF3FF';        // top of aurora gradient
+  const iceMid = '#DDE7FF';        // mid aurora
+  const iceWash = '#E6EDFF';       // soft callout background
+  const cobalt = '#2E5BE6';        // primary accent
+  const cobaltDeep = '#0A1838';    // deep navy headings
+  const ink = '#0E1014';           // body ink
+  const muted = '#5A6C8A';         // cool muted blue-gray
+  const body = '#1F2A44';          // cool body text
+  const cardBorder = '#C9DBFF';    // soft cobalt border
+  const ruleColor = '#DDE7FF';     // hairline divider
 
-  const eyebrowStyle = `font-family:${fontMono};font-size:11px;letter-spacing:0.18em;color:${muted};text-transform:uppercase;margin:0;`;
+  const eyebrowStyle = `font-family:${fontMono};font-size:11px;letter-spacing:0.18em;color:${cobalt};text-transform:uppercase;margin:0;`;
   const labelCell = `padding:8px 16px 8px 0;font-family:${fontMono};font-size:11px;letter-spacing:0.14em;color:${muted};text-transform:uppercase;vertical-align:top;width:96px;white-space:nowrap;`;
   const valueCell = `padding:8px 0;font-family:${fontBody};font-size:15px;color:${ink};line-height:1.5;vertical-align:top;`;
-  const sectionEyebrow = `${eyebrowStyle}margin:0 0 8px;color:${sage};`;
+  const sectionEyebrow = `${eyebrowStyle}margin:0 0 8px;`;
   const sectionBody = `font-family:${fontBody};font-size:15px;color:${body};line-height:1.65;margin:0 0 24px;white-space:pre-wrap;`;
-  const ruleStyle = `border:none;border-top:1px solid ${cream};margin:28px 0;`;
+  const ruleStyle = `border:none;border-top:1px solid ${ruleColor};margin:28px 0;`;
 
   const html = `<!doctype html>
 <html lang="nl">
 <head><meta charset="utf-8"><title>${escapeHtml(subject)}</title></head>
-<body style="margin:0;padding:0;background:${bone};font-family:${fontBody};color:${ink};">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${bone};padding:32px 16px;">
+<body style="margin:0;padding:0;background:${iceTop};font-family:${fontBody};color:${ink};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${iceTop};background-image:linear-gradient(180deg, ${iceTop} 0%, ${iceMid} 100%);padding:32px 16px;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid ${cream};border-radius:14px;overflow:hidden;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid ${cardBorder};border-radius:14px;overflow:hidden;">
 
 <!-- Brand header -->
 <tr><td style="padding:24px 36px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td style="font-family:${fontDisplay};font-size:24px;color:${sage};letter-spacing:0.02em;line-height:1;">
-<span style="display:inline-block;width:4px;height:22px;background:${tangerine};vertical-align:middle;margin-right:12px;"></span>V4U
+<td style="font-family:${fontDisplay};font-size:26px;color:${cobaltDeep};letter-spacing:0.02em;line-height:1;">
+<span style="display:inline-block;width:4px;height:22px;background:${cobalt};vertical-align:middle;margin-right:12px;"></span>V<span style="font-style:italic;color:${cobalt};">4</span>U
 </td>
-<td align="right" style="${eyebrowStyle}">${escapeHtml(datum)}</td>
+<td align="right" style="${eyebrowStyle}color:${muted};">${escapeHtml(datum)}</td>
 </tr>
 </table>
 </td></tr>
@@ -103,16 +105,15 @@ function buildEmail(data: ReturnType<typeof intakeSchema.parse>): { subject: str
 
 <!-- Title -->
 <tr><td style="padding:0 36px;">
-<p style="${eyebrowStyle}margin:0 0 10px;">Coaching · Intake</p>
-<h1 style="font-family:${fontDisplay};font-weight:400;font-size:30px;line-height:1.2;color:${ink};margin:0 0 4px;">Nieuwe aanvraag</h1>
-<p style="font-family:${fontDisplay};font-style:italic;font-size:22px;color:${sage};margin:0 0 28px;line-height:1.3;">${escapeHtml(data.naam)}</p>
+<p style="${eyebrowStyle}margin:0 0 14px;">Coaching · Intake</p>
+<h1 style="font-family:${fontDisplay};font-weight:400;font-size:34px;line-height:1.15;color:${cobaltDeep};margin:0 0 28px;">Nieuwe <span style="font-style:italic;color:${cobalt};">aanvraag</span> — ${escapeHtml(data.naam)}</h1>
 </td></tr>
 
 <!-- Contact data -->
 <tr><td style="padding:0 36px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
 <tr><td style="${labelCell}">Naam</td><td style="${valueCell}">${escapeHtml(data.naam)}</td></tr>
-<tr><td style="${labelCell}">E-mail</td><td style="${valueCell}"><a href="mailto:${escapeHtml(data.email)}" style="color:${sage};text-decoration:underline;">${escapeHtml(data.email)}</a></td></tr>
+<tr><td style="${labelCell}">E-mail</td><td style="${valueCell}"><a href="mailto:${escapeHtml(data.email)}" style="color:${cobalt};text-decoration:underline;">${escapeHtml(data.email)}</a></td></tr>
 <tr><td style="${labelCell}">Telefoon</td><td style="${valueCell}">${data.telefoon ? `<a href="tel:${escapeHtml(data.telefoon.replace(/\s+/g, ''))}" style="color:${ink};text-decoration:none;">${escapeHtml(data.telefoon)}</a>` : '—'}</td></tr>
 <tr><td style="${labelCell}">Format</td><td style="${valueCell}">In persoon</td></tr>
 <tr><td style="${labelCell}">Focus</td><td style="${valueCell}">${escapeHtml(focusList)}</td></tr>
@@ -132,20 +133,20 @@ ${data.bericht ? `<p style="${sectionEyebrow}">Extra bericht</p><p style="${sect
 
 <!-- Reply callout -->
 <tr><td style="padding:0 36px 28px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${creamSoft};border-radius:10px;">
-<tr><td style="padding:16px 20px;">
-<p style="${eyebrowStyle}margin:0 0 6px;color:${sage};">Antwoord</p>
-<p style="font-family:${fontBody};font-size:14px;color:${body};line-height:1.55;margin:0;">Beantwoord deze mail rechtstreeks om <strong style="color:${ink};">${escapeHtml(data.naam)}</strong> te bereiken via <a href="mailto:${escapeHtml(data.email)}" style="color:${sage};">${escapeHtml(data.email)}</a>.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${iceWash};border:1px solid ${cardBorder};border-radius:10px;">
+<tr><td style="padding:16px 20px;border-left:3px solid ${cobalt};">
+<p style="${eyebrowStyle}margin:0 0 6px;">Antwoord</p>
+<p style="font-family:${fontBody};font-size:14px;color:${body};line-height:1.55;margin:0;">Beantwoord deze mail rechtstreeks om <strong style="color:${cobaltDeep};">${escapeHtml(data.naam)}</strong> te bereiken via <a href="mailto:${escapeHtml(data.email)}" style="color:${cobalt};">${escapeHtml(data.email)}</a>.</p>
 </td></tr>
 </table>
 </td></tr>
 
 <!-- Footer -->
-<tr><td style="background:${bone};padding:18px 36px;border-top:1px solid ${cream};">
+<tr><td style="background:${iceTop};padding:18px 36px;border-top:1px solid ${ruleColor};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td style="font-family:${fontDisplay};font-size:13px;color:${sage};letter-spacing:0.04em;">V4U <span style="color:${cream};margin:0 6px;">·</span> <span style="font-family:${fontBody};font-size:11px;color:${muted};letter-spacing:0.06em;">V for Unity — vforunity.be</span></td>
-<td align="right" style="font-family:${fontMono};font-size:10px;letter-spacing:0.14em;color:${muted};text-transform:uppercase;">Coaching · Intake</td>
+<td style="font-family:${fontDisplay};font-size:13px;color:${cobaltDeep};letter-spacing:0.04em;">V<span style="font-style:italic;color:${cobalt};">4</span>U <span style="color:${cardBorder};margin:0 6px;">·</span> <span style="font-family:${fontBody};font-size:11px;color:${muted};letter-spacing:0.06em;">V for Unity — vforunity.be</span></td>
+<td align="right" style="font-family:${fontMono};font-size:10px;letter-spacing:0.14em;color:${cobalt};text-transform:uppercase;">Coaching · Intake</td>
 </tr>
 </table>
 </td></tr>
