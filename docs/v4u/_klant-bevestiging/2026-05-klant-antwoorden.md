@@ -4,8 +4,8 @@
 
 Status:
 - ✅ Sectie A — ontvangen
-- ✅ Sectie B — ontvangen (deze update)
-- ⏳ Sectie C — open vragen (in afwachting)
+- ✅ Sectie B — ontvangen
+- ✅ Sectie C — gedeeltelijk ontvangen (deze update — C-6 en C-7 nog open)
 - ⏳ Sectie D — algemene bevestiging (in afwachting)
 
 ---
@@ -150,6 +150,66 @@ Vervangt eerdere voorstel "gratis kennismakings-gesprek 15-20 min online". Sluit
 
 ---
 
+## SECTIE C · OPEN VRAGEN
+
+### C-1 Lidmaatschap: bedragen en namen *(was T1)*
+**Antwoord:** *"Zoals in de vorige punten, de rest bespreken we nog."*
+
+→ Bedragen + namen voor de 3 tiers (Vrij / Member / Inner Circle) en jaarkorting/cap blijven **open**. Wachten op vervolggesprek. Voorlopige voorstellen (€0 / €19 / €89) blijven enkel als interne placeholder.
+
+### C-2 Coaching-trajecten: namen, duur, prijzen *(was T3)*
+**⚠ Inhoudelijke koers vastgelegd:**
+
+**Overkoepelend thema:** *Lifestyle & Longevity*
+
+**Stappenplan binnen het traject:**
+1. **Reset** — terug naar je ware zelf (= startpunt voor iedereen)
+2. **Echte mogelijkheden & vaardigheden** — ontdekken wat er werkelijk in zit
+
+**Daaronder vallende thema's:**
+- Loopbaan
+- Burn-out
+- Energie & performance
+- Balans ondernemer (relaties + business-relaties)
+
+→ Dit vervangt de eerdere voorstel-lijst (Burn-out Herstel / Energie & Performance / Voeding & Gewicht / Midlife-reset / Ondernemer-balans). Overlapt deels, maar de **structuur is fundamenteel anders**: niet 4-5 parallelle trajecten, maar **één gedeeld vertrekpunt (Reset → Mogelijkheden) → vertakking naar thema-specifieke begeleiding**.
+
+→ **Open**: trajectduur, prijzen per traject, of dit als ladder/menu/menu-met-vaste-modules wordt gepresenteerd op de site.
+
+→ **Implicatie homepage**: het overkoepelende thema *"Lifestyle & Longevity"* sluit perfect aan bij A-1 ("longevity lifestyle" als sub-slogan bij het logo). **Consistentie**: zelfde term op beide plaatsen gebruiken.
+
+### C-3 Ankerplek-locatie *(was T11)*
+**Antwoord:** Coaching start in **Vlaanderen**, later uitbreiden.
+
+→ Fase A = Vlaanderen-only voor in-persoon. Online-opvolging (B-5) is sowieso geografie-onafhankelijk.
+
+→ **Open**: concrete locatie/stad in Vlaanderen voor de in-persoon intake (regio? één vaste plek? wisselend?). Verbinding met B-5 + T11 blijft open.
+
+→ **Live site update**: footer/contact mag "België & Nederland" terug eerlijk gemaakt worden — Vlaanderen-only voor coaching in fase A. We hadden België & Nederland eerder al uit de footer gehaald, dus geen actie nodig daar.
+
+### C-4 Streefdata pijler-launches *(was T4)*
+**Antwoord:** *"Iets om nog over na te denken."*
+
+→ Blijft volledig **open**. Alle "Q3 2026 / Q4 2026 / 2027"-streefdata in onze interne docs zijn placeholders en mogen NIET op de site verschijnen tot de klant ze bevestigt.
+
+→ **Live site check**: huidige roadmap-sectie gebruikt geen harde data — goed zo. Hou dat zo.
+
+### C-5 KBO-juridische vorm voor V4U *(was T5)*
+**Antwoord:** Waarschijnlijk **eenmanszaak** als startvorm. Moet nog besproken worden met de boekhouder van klant.
+
+→ **Implicaties**:
+- Footer-/legal-tekst (KBO-nummer, BTW, maatschappelijke zetel) wacht tot definitieve keuze + registratie
+- Eenmanszaak betekent: founder = V4U juridisch, geen aparte BV (voorlopig)
+- Hou ruimte voor latere overgang naar BV als V4U groeit
+
+### C-6 KBO-traiteur — relatie tot V4U *(was T6)*
+*Niet beantwoord* → blijft open. Pas urgent als de Events & Catering-pijler in beeld komt (= later in de fasering).
+
+### C-7 Definitieve betalingsverwerker *(was T10)*
+*Niet beantwoord* → blijft open. Stripe vs Mollie te beslissen vóór membership-flow gebouwd wordt.
+
+---
+
 ## Samenvatting impact op huidige live site
 
 Wijzigingen die de **publieke site nu al raken** (na ontvangst sectie A + B):
@@ -160,8 +220,10 @@ Wijzigingen die de **publieke site nu al raken** (na ontvangst sectie A + B):
 4. **Cashback voor coaching** *(NIEUW differentiator)* — coaching-uitgaven leveren cashback-punten op. Communiceren als uniek branche-voordeel.
 5. **Eerlijke doorverwijzing** — V4U verwijst door naar externe deskundigen, eventueel zonder verdienmodel. Past bij waarheid/eerlijkheid-stem.
 6. **Coaching-tarief-mechaniek** — vast uurtarief, opvolging gefactureerd per kwartier/minuut. Vermelden zodra exacte uurprijs bekend is.
+7. **Coaching-trajectstructuur** *(C-2)* — herzien naar Reset → Mogelijkheden → thema-vertakking (loopbaan, burn-out, energie/performance, ondernemer-balans). "Lifestyle & Longevity" als overkoepelend thema (consistent met A-1 sub-slogan).
+8. **Geografie** *(C-3)* — coaching = Vlaanderen-only in fase A, expliciet vermelden waar relevant.
 
-Deze wijzigingen wachten op bevestiging van sectie C en D voor we ze in één gecoördineerde update doorvoeren.
+Deze wijzigingen wachten op bevestiging van sectie D voor we ze in één gecoördineerde update doorvoeren.
 
 ## Open punten geopend door sectie B
 
@@ -169,3 +231,13 @@ Deze wijzigingen wachten op bevestiging van sectie C en D voor we ze in één ge
 - **B5-tijd-tracking**: tooling voor per-kwartier/per-minuut billing
 - **B5-locatie**: in-persoon intake → waar? (verbindt met T11 ankerplek-locatie, nu urgent)
 - **B2/B7-vervolg**: na de eerste betaalde intake — wat is het standaard vervolg-format? (open)
+
+## Open punten geopend door sectie C
+
+- **C-1**: tier-bedragen + namen + jaarkorting + cap (vervolggesprek)
+- **C-2**: traject-duur + prijzen + presentatie-vorm op site (ladder/menu)
+- **C-3**: concrete Vlaamse stad/locatie voor in-persoon intake
+- **C-4**: streefdata pijler-launches — totaal open, blijft uit publieke copy
+- **C-5**: definitieve juridische vorm (eenmanszaak voorlopig, na boekhouder-gesprek)
+- **C-6**: KBO-traiteur structuur (later)
+- **C-7**: Stripe vs Mollie (vóór membership-flow)
