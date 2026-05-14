@@ -5,12 +5,12 @@ import { ecoCards } from '../_lib/data';
 
 export function Ecosystem() {
   return (
-    <section id="platform" style={{ background: c.boneDeep, padding: '120px 32px' }}>
+    <section id="platform" className="v4urau-section" style={{ background: c.boneDeep }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 64, flexWrap: 'wrap', gap: 24 }}>
           <div>
             <div className="v4urau-eyebrow" style={{ marginBottom: 16 }}>01 / Het Ecosysteem</div>
-            <h2 className="v4urau-display" style={{ fontSize: 64, maxWidth: 800 }}>
+            <h2 className="v4urau-display v4urau-h2-xl" style={{ maxWidth: 800 }}>
               Eén lidmaatschap, <span className="v4urau-italic" style={{ color: c.blue }}>zes pijlers</span> die elkaar dragen.
             </h2>
           </div>

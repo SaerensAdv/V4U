@@ -5,16 +5,16 @@ import { partnerRoles } from '../_lib/data';
 
 export function PillarPartners() {
   return (
-    <section id="partners" style={{ background: c.ink, color: c.bone, padding: '120px 32px' }}>
+    <section id="partners" className="v4urau-section" style={{ background: c.ink, color: c.bone }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ marginBottom: 64, maxWidth: 800 }}>
           <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blueTint, marginBottom: 16 }}>
             PIJLER 04 · Q4 2026
           </div>
-          <h2 className="v4urau-display" style={{ fontSize: 64, marginBottom: 24 }}>
+          <h2 className="v4urau-display v4urau-h2-xl" style={{ marginBottom: 24 }}>
             De <span className="v4urau-italic" style={{ color: c.blueTint }}>Partners</span>.
           </h2>
-          <p style={{ fontSize: 18, lineHeight: 1.6, color: c.bone + 'CC' }}>
+          <p style={{ fontSize: 'clamp(16px, 1.5vw, 18px)', lineHeight: 1.6, color: c.bone + 'CC' }}>
             Winkels, webshops, voedingsconsulenten en studio&apos;s die mee-bouwen aan het weefsel. Eén netwerk dat de community bereikt — en mee-deelt in de groei.
           </p>
         </div>

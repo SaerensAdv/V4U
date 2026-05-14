@@ -10,15 +10,15 @@ const tools = [
 
 export function PillarTools() {
   return (
-    <section id="tools-extra" style={{ padding: '120px 32px' }}>
+    <section id="tools-extra" className="v4urau-section">
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 24, marginBottom: 24, flexWrap: 'wrap' }}>
           <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue }}>
             PIJLER 06 · LATER
           </div>
-          <h2 className="v4urau-display" style={{ fontSize: 56 }}>Tools & Extra</h2>
+          <h2 className="v4urau-display v4urau-h2-lg">Tools &amp; Extra</h2>
         </div>
-        <p style={{ fontSize: 18, lineHeight: 1.55, color: c.warm, maxWidth: 680, marginBottom: 56 }}>
+        <p style={{ fontSize: 'clamp(16px, 1.5vw, 18px)', lineHeight: 1.55, color: c.warm, maxWidth: 680, marginBottom: 56 }}>
           Een eigen app, podcast en community-platform om de beweging te dragen. Voor wanneer de fundering volledig staat — niet als afleiding, maar als verlenging.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>

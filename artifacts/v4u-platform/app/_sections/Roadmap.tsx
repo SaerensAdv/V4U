@@ -4,14 +4,14 @@ import { roadmap } from '../_lib/data';
 
 export function Roadmap() {
   return (
-    <section id="roadmap" style={{ background: c.boneDeep, padding: '120px 32px' }}>
+    <section id="roadmap" className="v4urau-section" style={{ background: c.boneDeep }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 80, flexWrap: 'wrap', gap: 24 }}>
           <div>
             <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue, marginBottom: 16 }}>
               HET OVERZICHT · DE TIJDLIJN
             </div>
-            <h2 className="v4urau-display" style={{ fontSize: 64 }}>De Reis Vooruit.</h2>
+            <h2 className="v4urau-display v4urau-h2-xl">De Reis Vooruit.</h2>
           </div>
           <p style={{ maxWidth: 360, color: c.warm, fontSize: 16, lineHeight: 1.55 }}>
             Hoe het platform groeit. Geen vapor-roadmap — elke fase wordt publiek opgebouwd, met de community.

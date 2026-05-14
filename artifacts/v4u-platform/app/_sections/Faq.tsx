@@ -5,12 +5,12 @@ import { faqItems } from '../_lib/data';
 
 export function Faq() {
   return (
-    <section style={{ background: c.boneDeep, padding: '120px 32px' }}>
+    <section className="v4urau-section" style={{ background: c.boneDeep }}>
       <div style={{ maxWidth: 880, margin: '0 auto' }}>
         <div className="v4urau-eyebrow" style={{ marginBottom: 16, textAlign: 'center' }}>
           04 / Vragen die we vaak krijgen
         </div>
-        <h2 className="v4urau-display" style={{ fontSize: 48, textAlign: 'center', marginBottom: 56 }}>
+        <h2 className="v4urau-display v4urau-h2-md" style={{ textAlign: 'center', marginBottom: 56 }}>
           Eerlijk over wat dit is — en wat niet.
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>

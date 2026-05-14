@@ -4,7 +4,7 @@ import { footerCols } from '../_lib/data';
 
 export function Footer() {
   return (
-    <footer style={{ background: c.inkDeep, color: c.bone, padding: '80px 32px 40px' }}>
+    <footer style={{ background: c.inkDeep, color: c.bone, padding: 'clamp(56px, 8vw, 80px) clamp(20px, 4vw, 32px) 40px' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 40, marginBottom: 56 }}>
           <div>

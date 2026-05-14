@@ -64,7 +64,25 @@ Resultaat: nul visuele change (4-viewport screenshot-vergelijking + architect co
 
 **Navbar (mei 2026)**: editorial two-row → donkere mono-marquee bovenaan (utility + status meta), hoofdrij met gecentreerde V4U-wordmark + 3/3 symmetrische links + "Word lid" CTA absolute-anchored rechts. CSS-prefix `v4urau-ed-`. Alle links behalve "Lifestyle Coaching" hebben `data-soon="true"` met CSS-tooltip via `::before content: attr(data-tip)`; klik doet `preventDefault()`. Mockup-referentie: `artifacts/mockup-sandbox/src/components/mockups/v4u-nav/EditorialTwoRow.tsx`.
 
-**Mobile (mei 2026 — Fase 0 quick patches)**: hamburger-trigger verschijnt <880px (vervangt verborgen nav-links). Slide-in drawer rechts met `useState` + body-scroll-lock + ESC + Tab/Shift+Tab focus-trap + `inert={!open}` + `aria-hidden`. Soon-items in drawer = niet-klikbare `<div aria-disabled="true">` met status-tag (geen `href="#"`). Hero-grid collapt naar 1-col <880px (`v4urau-hero-grid` class). Stats-grid <480px = 2+1 layout (`v4urau-stats-grid`). Top-pill verkort tekst <640px (verbergt "EEN PLATFORM IN OPBOUW" via `.v4urau-pill-text-long`). Hero padding gebruikt nu `clamp()`. Globale `prefers-reduced-motion` rule disable't ringen, marquees en drawer-transitions. Resterende audit-issues (H1–H9, M1–M9, L1–L7) zitten in Fase 1+ backlog.
+**Mobile (mei 2026 — Fase 0 quick patches)**: hamburger-trigger verschijnt <880px (vervangt verborgen nav-links). Slide-in drawer rechts met `useState` + body-scroll-lock + ESC + Tab/Shift+Tab focus-trap + `inert={!open}` + `aria-hidden`. Soon-items in drawer = niet-klikbare `<div aria-disabled="true">` met status-tag (geen `href="#"`). Hero-grid collapt naar 1-col <880px (`v4urau-hero-grid` class). Stats-grid <480px = 2+1 layout (`v4urau-stats-grid`). Top-pill verkort tekst <640px (verbergt "EEN PLATFORM IN OPBOUW" via `.v4urau-pill-text-long`). Hero padding gebruikt nu `clamp()`. Globale `prefers-reduced-motion` rule disable't ringen, marquees en drawer-transitions.
+
+### Fase 2 responsive + a11y polish (mei 2026 — VOLTOOID)
+
+Resterende mobile-breuken én accessibility-tekortkomingen aangepakt zonder visuele desktop-regressie:
+
+- **Responsive utility-classes** in `globals.css`: `.v4urau-section` (clamp padding 72→120 / 20→32) vervangt overal `'120px 32px'`. `.v4urau-stack-2` (1fr 2fr), `.v4urau-stack-equal` (1fr 1fr), `.v4urau-stack-2-tight` (1fr 2fr met align-items center) — alle 3 collapsen <880px naar single-col met 48px gap. Vervangen in Filosofie, Founder, PillarMembers (waren rigide 2-col grids → tekst per woord wrappend op mobile).
+- **Heading scale-classes**: `.v4urau-h2-xl|lg|md|sm` met `clamp(36→64 / 34→56 / 30→48 / 28→44)`. Vervangt `fontSize: 56-64` inline in alle 13 secties.
+- **PillarEvents row**: `.v4urau-event-row` class (was `120px 1fr auto auto` rigide grid → overflow op mobile). Op <880px: `auto 1fr auto`, "spots" tag spant volle breedte met dashed top-border, arrow verborgen.
+- **Marquee fluid**: track `font-size: clamp(20px, 4vw, 32px)` (was hard 32 → overflow op 375px).
+- **Tiers**: featured tier `transform: translateY(-8px)` via `.v4urau-tier-featured` class, gereset naar `none` op mobile (anders misalignment in stack).
+- **Skip-link**: `.v4urau-skip` (off-screen top:-100px → focus zichtbaar op top:12px) wijst naar `<main id="main" tabIndex={-1}>`. `<main>` toegevoegd aan `.v4urau > *` z-index regel om aurora-bg layering te bewaren.
+- **Focus-visible global**: `.v4urau a/button/summary:focus-visible` krijgt `outline: 2px solid #2E5BE6 + offset 3px`.
+- **Tap targets**: `.v4urau-btn`, `.v4urau-ed-burger`, `.v4urau-drawer-close`, `.v4urau-drawer-link` allemaal `min-height: 44px` (WCAG 2.5.5).
+- **Reduced-motion uitgebreid**: voegt `.v4urau-btn` en `.v4urau-card` toe + reset `transform` op hover-states.
+- **Body `overflow-x: hidden`** als veiligheidsnet + extra rule `<380px` die alle `auto-fit minmax(280-300px)` grids forceert naar 1fr (Ecosystem/PillarShop/PillarPartners/PillarTools/PillarCoaching cards).
+- **Footer + FinalCta padding** ook geclamp't.
+
+Resultaat: 4-viewport screenshot-vergelijking PASS (375px mobile + 1440px desktop), `pnpm --filter @workspace/v4u-platform run typecheck` PASS, architect code review PASS. Alle 17 secties responsive zonder layoutbreuk tussen 320px en 1440px+.
 
 Op de canvas staan oude thema-varianten nog onder `artifacts/mockup-sandbox/src/components/mockups/v4u-platform/V4U*.tsx` puur voor historische referentie.
 

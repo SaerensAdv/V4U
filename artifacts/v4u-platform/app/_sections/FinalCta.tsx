@@ -8,7 +8,7 @@ export function FinalCta() {
       style={{
         background: c.ink,
         color: c.bone,
-        padding: '140px 32px',
+        padding: 'clamp(96px, 12vw, 140px) clamp(20px, 4vw, 32px)',
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden',
@@ -33,7 +33,7 @@ export function FinalCta() {
         </h2>
         <p
           style={{
-            fontSize: 19,
+            fontSize: 'clamp(16px, 1.6vw, 19px)',
             lineHeight: 1.55,
             color: c.bone + 'CC',
             marginBottom: 40,

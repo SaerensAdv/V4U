@@ -20,7 +20,9 @@ export default function Page() {
   return (
     <div className="v4urau" style={{ minHeight: '100vh' }}>
       <div className="v4urau-aurora-bg" />
+      <a href="#main" className="v4urau-skip">Direct naar inhoud</a>
       <Nav />
+      <main id="main" tabIndex={-1}>
       <Hero />
       <Marquee />
       <Filosofie />
@@ -36,6 +38,7 @@ export default function Page() {
       <Tiers />
       <Faq />
       <FinalCta />
+      </main>
       <Footer />
     </div>
   );

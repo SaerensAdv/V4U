@@ -12,11 +12,16 @@ body {
   min-height: 100%;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 img,
@@ -28,6 +33,34 @@ video {
 
 button {
   font: inherit;
+}
+
+/* ───────── Skip link (a11y) ───────── */
+.v4urau-skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  background: #0A1838;
+  color: #EEF3FF;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  z-index: 999;
+  transition: top 0.2s ease;
+}
+.v4urau-skip:focus { top: 12px; outline: 2px solid #A8C0FF; outline-offset: 2px; }
+
+/* ───────── Global focus-visible ───────── */
+.v4urau a:focus-visible,
+.v4urau button:focus-visible,
+.v4urau summary:focus-visible {
+  outline: 2px solid #2E5BE6;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ───────── V4U Aurora theme ───────── */
@@ -55,10 +88,13 @@ button {
 
 .v4urau > section,
 .v4urau > nav,
-.v4urau > footer {
+.v4urau > footer,
+.v4urau > main {
   position: relative;
   z-index: 1;
 }
+.v4urau > main { display: block; }
+.v4urau > main:focus { outline: none; }
 
 /* Typography */
 .v4urau-display { font-family: var(--font-display), serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
@@ -66,9 +102,23 @@ button {
 .v4urau-mono { font-family: var(--font-mono), monospace; }
 .v4urau-eyebrow { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #2E5BE6; }
 
+/* Section heading scales (fluid) */
+.v4urau-h2-xl { font-size: clamp(36px, 6vw, 64px); }
+.v4urau-h2-lg { font-size: clamp(34px, 5.2vw, 56px); }
+.v4urau-h2-md { font-size: clamp(30px, 4.2vw, 48px); }
+.v4urau-h2-sm { font-size: clamp(28px, 3.6vw, 44px); }
+
+/* Section padding (fluid) */
+.v4urau-section { padding: clamp(72px, 10vw, 120px) clamp(20px, 4vw, 32px); }
+
+/* 2-col stack utility (auto-collapses below 880) */
+.v4urau-stack-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
+.v4urau-stack-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.v4urau-stack-2-tight { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: center; }
+
 /* Pills, buttons, cards */
-.v4urau-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(46, 91, 230, 0.12); border-radius: 999px; font-size: 12px; background: #FFFFFF; color: #0A1838; }
-.v4urau-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 14px; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, color 0.2s, border-color 0.2s; cursor: pointer; border: 0; font-family: var(--font-body), sans-serif; text-decoration: none; }
+.v4urau-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(46, 91, 230, 0.12); border-radius: 999px; font-size: 12px; background: #FFFFFF; color: #0A1838; max-width: 100%; }
+.v4urau-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 14px; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, color 0.2s, border-color 0.2s; cursor: pointer; border: 0; font-family: var(--font-body), sans-serif; text-decoration: none; min-height: 44px; }
 .v4urau-btn-primary { background: #2E5BE6; color: #FFFFFF; }
 .v4urau-btn-primary:hover { background: #1E47C7; transform: translateY(-1px); }
 .v4urau-btn-ghost { background: transparent; color: #0A1838; border: 1px solid rgba(11, 26, 46, 0.25); }
@@ -79,7 +129,7 @@ button {
 
 /* Marquee */
 .v4urau-marquee { overflow: hidden; }
-.v4urau-marquee-track { display: inline-flex; gap: 3rem; animation: v4urau-scroll 40s linear infinite; }
+.v4urau-marquee-track { display: inline-flex; gap: 3rem; animation: v4urau-scroll 40s linear infinite; font-size: clamp(20px, 4vw, 32px); }
 @keyframes v4urau-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Inline link with animated underline */
@@ -94,6 +144,15 @@ button {
 
 /* FAQ details marker reset */
 .v4urau details > summary::-webkit-details-marker { display: none; }
+.v4urau details[open] > summary svg { transform: rotate(45deg); transition: transform 0.25s ease; }
+.v4urau details > summary svg { transition: transform 0.25s ease; }
+
+/* Events row (responsive) */
+.v4urau-event-row { display: grid; grid-template-columns: 120px 1fr auto auto; align-items: center; gap: 24px; padding: 28px 32px; background: #FFFFFF; }
+.v4urau-event-row + .v4urau-event-row { border-top: 1px solid rgba(46, 91, 230, 0.12); }
+
+/* Tiers featured lift */
+.v4urau-tier-featured { transform: translateY(-8px); box-shadow: 0 24px 60px -20px rgba(11,26,46,0.45); }
 
 /* ───────── Editorial two-row nav ───────── */
 .v4urau-ed-utility { background: #0A1838; color: #EEF3FF; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -122,7 +181,7 @@ button {
 .v4urau-ed-mast-tag { font-family: var(--font-mono), monospace; font-size: 9px; letter-spacing: 0.32em; color: #2E5BE6; text-transform: uppercase; }
 
 /* ───────── Mobile menu trigger + drawer ───────── */
-.v4urau-ed-burger { display: none; background: transparent; border: 1px solid rgba(46, 91, 230, 0.25); border-radius: 999px; width: 40px; height: 40px; align-items: center; justify-content: center; color: #0A1838; cursor: pointer; padding: 0; }
+.v4urau-ed-burger { display: none; background: transparent; border: 1px solid rgba(46, 91, 230, 0.25); border-radius: 999px; width: 44px; height: 44px; align-items: center; justify-content: center; color: #0A1838; cursor: pointer; padding: 0; }
 .v4urau-ed-burger:hover { background: #0A1838; color: #EEF3FF; border-color: #0A1838; }
 .v4urau-ed-burger:focus-visible { outline: 2px solid #2E5BE6; outline-offset: 3px; }
 .v4urau-drawer-backdrop { position: fixed; inset: 0; background: rgba(6, 18, 42, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1); }
@@ -130,9 +189,9 @@ button {
 .v4urau-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(88vw, 360px); background: #EEF3FF; z-index: 100; padding: 24px 28px 32px; transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.22,1,0.36,1); display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overscroll-behavior: contain; box-shadow: -20px 0 60px -30px rgba(6,18,42,0.45); }
 .v4urau-drawer[data-open="true"] { transform: translateX(0); }
 .v4urau-drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-.v4urau-drawer-close { background: transparent; border: 1px solid rgba(46, 91, 230, 0.25); border-radius: 999px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #0A1838; cursor: pointer; padding: 0; }
+.v4urau-drawer-close { background: transparent; border: 1px solid rgba(46, 91, 230, 0.25); border-radius: 999px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0A1838; cursor: pointer; padding: 0; }
 .v4urau-drawer-close:hover { background: #0A1838; color: #EEF3FF; border-color: #0A1838; }
-.v4urau-drawer-link { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid rgba(46, 91, 230, 0.12); color: #0A1838; text-decoration: none; font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+.v4urau-drawer-link { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid rgba(46, 91, 230, 0.12); color: #0A1838; text-decoration: none; font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; min-height: 44px; }
 .v4urau-drawer-link[data-soon="true"] { color: #3A4768; }
 .v4urau-drawer-link[data-soon="true"]:active { color: #2E5BE6; }
 .v4urau-drawer-tag { font-size: 9.5px; letter-spacing: 0.18em; color: #2E5BE6; opacity: 0.85; }
@@ -145,13 +204,20 @@ button {
 .v4urau-pill-text { font-size: 11px; }
 
 /* ───────── Shop card hover (CSS-only, server component compatible) ───────── */
-.v4urau-shop-card { background: #0A1838; padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s; }
+.v4urau-shop-card { background: #0A1838; padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: background 0.3s; min-height: 100%; }
 .v4urau-shop-card:hover { background: #06122A; }
 
 /* ───────── Responsive ───────── */
 @media (max-width: 880px) {
   .v4urau-hero-grid { grid-template-columns: 1fr; gap: 56px; }
   .v4urau-hero-grid > div:last-child { max-width: 380px; margin: 0 auto; width: 100%; }
+  .v4urau-stack-2,
+  .v4urau-stack-equal,
+  .v4urau-stack-2-tight { grid-template-columns: 1fr; gap: 48px; }
+  .v4urau-event-row { grid-template-columns: auto 1fr auto; gap: 16px 20px; padding: 20px 22px; }
+  .v4urau-event-row > div:nth-child(3) { grid-column: 1 / -1; padding-top: 4px; border-top: 1px dashed rgba(46, 91, 230, 0.15); }
+  .v4urau-event-row > svg { display: none; }
+  .v4urau-tier-featured { transform: none; }
 }
 
 @media (max-width: 880px) {
@@ -178,14 +244,27 @@ button {
   .v4urau-hide-mobile { display: none !important; }
 }
 
+/* Narrow-mobile grid safety: keep auto-fit cards from overflowing on ~320px viewports */
+@media (max-width: 380px) {
+  .v4urau [style*="minmax(290px"],
+  .v4urau [style*="minmax(300px"],
+  .v4urau [style*="minmax(280px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v4urau-ring,
   .v4urau-orbit,
   .v4urau-marquee-track,
   .v4urau-ed-utility-inner,
   .v4urau-drawer,
-  .v4urau-drawer-backdrop {
+  .v4urau-drawer-backdrop,
+  .v4urau-btn,
+  .v4urau-card {
     animation: none !important;
     transition: none !important;
   }
+  .v4urau-btn-primary:hover,
+  .v4urau-card:hover { transform: none !important; }
 }

@@ -4,21 +4,21 @@ import { cashbackSteps } from '../_lib/data';
 
 export function PillarMembers() {
   return (
-    <section id="members-affiliates" style={{ padding: '120px 32px' }}>
+    <section id="members-affiliates" className="v4urau-section">
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center', marginBottom: 80 }}>
-          <div>
+        <div className="v4urau-stack-equal" style={{ marginBottom: 80 }}>
+          <div style={{ minWidth: 0 }}>
             <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue, marginBottom: 16 }}>
               PIJLER 03 · Q3 2026
             </div>
-            <h2 className="v4urau-display" style={{ fontSize: 64, marginBottom: 24 }}>
+            <h2 className="v4urau-display v4urau-h2-xl" style={{ marginBottom: 24 }}>
               Members & <span className="v4urau-italic" style={{ color: c.blue }}>Affiliates</span>.
             </h2>
-            <p style={{ fontSize: 18, lineHeight: 1.6, color: c.warm, marginBottom: 16 }}>
+            <p style={{ fontSize: 'clamp(16px, 1.5vw, 18px)', lineHeight: 1.6, color: c.warm, marginBottom: 16 }}>
               Eén lidmaatschap met ledenkortingen, Unity-cashback en het ambassador-programma. Wat je in coaching en producten stopt, krijgt iets terug.{' '}
               <em>Eendracht tegen inflatie.</em>
             </p>
-            <p style={{ fontSize: 16, lineHeight: 1.6, color: c.warm }}>
+            <p style={{ fontSize: 'clamp(15px, 1.4vw, 16px)', lineHeight: 1.6, color: c.warm }}>
               Spaar punten via shop-aankopen, coaching en partner-winkels. Breng als affiliate nieuwe leden aan en deel mee in de groei. Verzilver als korting of vanaf 5.000 punten cash uit.
             </p>
           </div>
