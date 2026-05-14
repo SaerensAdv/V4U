@@ -2,20 +2,19 @@ import React from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { tiers } from '../_lib/data';
+import { SectionHeader, Accent } from './_SectionHeader';
 
 export function Tiers() {
   return (
     <section id="word-lid" className="v4urau-section">
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 'clamp(48px, 6vw, 72px)' }}>
-          <div className="v4urau-eyebrow" style={{ marginBottom: 16 }}>03 / Word lid</div>
-          <h2 className="v4urau-display v4urau-h2-xl" style={{ marginBottom: 20 }}>
-            Drie manieren om <span className="v4urau-italic" style={{ color: c.blue }}>in te stappen</span>.
-          </h2>
-          <p style={{ fontSize: 'clamp(15px, 1.4vw, 17px)', color: c.warm, maxWidth: 600, margin: '0 auto', lineHeight: 1.6 }}>
-            Of je nu enkel wil meekijken of mee-bouwen — er is een tier die past. Cashback-multiplier loopt mee.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="03 / Word lid"
+          title={<>Drie manieren om <Accent>in te stappen</Accent>.</>}
+          intro="Of je nu enkel wil meekijken of mee-bouwen — er is een tier die past. Cashback-multiplier loopt mee."
+          layout="center"
+          size="xl"
+        />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
           {tiers.map((t) => (

@@ -100,7 +100,15 @@ button {
 .v4urau-display { font-family: var(--font-display), serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
 .v4urau-italic { font-family: var(--font-display), serif; font-style: italic; font-weight: 400; }
 .v4urau-mono { font-family: var(--font-mono), monospace; }
-.v4urau-eyebrow { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #2E5BE6; }
+.v4urau-eyebrow { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #2E5BE6; display: block; margin-bottom: 16px; }
+.v4urau-eyebrow-light { color: #A8C0FF; }
+.v4urau-section-head { margin-bottom: clamp(48px, 6vw, 72px); }
+.v4urau-section-head-tight { margin-bottom: clamp(32px, 4vw, 48px); }
+.v4urau-section-head-split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+@media (max-width: 880px) { .v4urau-section-head-split { grid-template-columns: 1fr; align-items: start; gap: 24px; } }
+.v4urau-section-intro { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: #5B5347; max-width: 640px; margin-top: clamp(20px, 2.4vw, 28px); }
+.v4urau-section-intro-aside { margin-top: 0; max-width: 360px; }
+.v4urau-section-intro-dark { color: rgba(246, 241, 232, 0.78); }
 
 /* Section heading scales (fluid) */
 .v4urau-h2-xl { font-size: clamp(36px, 6vw, 64px); }

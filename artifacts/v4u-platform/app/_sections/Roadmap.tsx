@@ -1,22 +1,19 @@
 import React from 'react';
 import { c } from '../_lib/tokens';
 import { roadmap } from '../_lib/data';
+import { SectionHeader, Accent } from './_SectionHeader';
 
 export function Roadmap() {
   return (
     <section id="roadmap" className="v4urau-section" style={{ background: c.boneDeep }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 80, flexWrap: 'wrap', gap: 24 }}>
-          <div>
-            <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue, marginBottom: 16 }}>
-              HET OVERZICHT · DE TIJDLIJN
-            </div>
-            <h2 className="v4urau-display v4urau-h2-xl">De Reis Vooruit.</h2>
-          </div>
-          <p style={{ maxWidth: 360, color: c.warm, fontSize: 16, lineHeight: 1.55 }}>
-            Hoe het platform groeit. Geen vapor-roadmap — elke fase wordt publiek opgebouwd, met de community.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="De Tijdlijn · Overzicht"
+          title={<>De Reis <Accent>Vooruit</Accent>.</>}
+          intro="Hoe het platform groeit. Geen vapor-roadmap — elke fase wordt publiek opgebouwd, met de community."
+          layout="split"
+          size="xl"
+        />
 
         <div style={{ position: 'relative' }}>
           <div

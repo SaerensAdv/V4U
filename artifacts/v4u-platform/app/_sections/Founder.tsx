@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { c } from '../_lib/tokens';
+import { SectionHeader, Accent } from './_SectionHeader';
 
 export function Founder() {
   return (
@@ -16,10 +17,12 @@ export function Founder() {
             <img src="/v4u-badge-white.png" alt="" aria-hidden="true" style={{ position: 'absolute', top: 20, right: 20, width: 56, height: 56, display: 'block' }} />
           </div>
           <div style={{ minWidth: 0 }}>
-            <div className="v4urau-eyebrow" style={{ marginBottom: 16 }}>02 / Waarom dit bestaat</div>
-            <h2 className="v4urau-display v4urau-h2-sm" style={{ marginBottom: 24 }}>
-              &ldquo;Ik bouw <span className="v4urau-italic" style={{ color: c.blue }}>het platform</span> dat ik zelf miste in mijn donkerste periode.&rdquo;
-            </h2>
+            <SectionHeader
+              eyebrow="02 / Waarom dit bestaat"
+              title={<>&ldquo;Ik bouw <Accent>het platform</Accent> dat ik zelf miste in mijn donkerste periode.&rdquo;</>}
+              size="md"
+              tight
+            />
             <p style={{ fontSize: 'clamp(15px, 1.4vw, 17px)', lineHeight: 1.65, color: c.warm, marginBottom: 16 }}>
               Eén uurtje praten per maand werkte niet voor mij. Niet bij de huisarts, niet bij een psycholoog, niet bij een online cursus. Wat ik nodig had was iets <em>verweven</em> — mentaal, fysiek, voeding, gemeenschap, betaalbaarheid. Allemaal in één plek, allemaal in hetzelfde ritme.
             </p>

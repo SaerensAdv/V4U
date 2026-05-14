@@ -1,23 +1,20 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { c } from '../_lib/tokens';
+import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { partnerRoles } from '../_lib/data';
+import { SectionHeader, AccentLight } from './_SectionHeader';
 
 export function PillarPartners() {
   return (
     <section id="partners" className="v4urau-section" style={{ background: c.ink, color: c.bone }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ marginBottom: 64, maxWidth: 800 }}>
-          <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blueTint, marginBottom: 16 }}>
-            PIJLER 04 · Q4 2026
-          </div>
-          <h2 className="v4urau-display v4urau-h2-xl" style={{ marginBottom: 24 }}>
-            De <span className="v4urau-italic" style={{ color: c.blueTint }}>Partners</span>.
-          </h2>
-          <p style={{ fontSize: 'clamp(16px, 1.5vw, 18px)', lineHeight: 1.6, color: c.bone + 'CC' }}>
-            Winkels, webshops, voedingsconsulenten en studio&apos;s die mee-bouwen aan het weefsel. Eén netwerk dat de community bereikt — en mee-deelt in de groei.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Pijler 04 · Q4 2026"
+          title={<>De <AccentLight>Partners</AccentLight>.</>}
+          intro="Winkels, webshops, voedingsconsulenten en studio's die mee-bouwen aan het weefsel. Eén netwerk dat de community bereikt — en mee-deelt in de groei."
+          size="xl"
+          dark
+        />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
           {partnerRoles.map((r) => {
@@ -60,6 +57,15 @@ export function PillarPartners() {
               </div>
             );
           })}
+        </div>
+
+        <div style={{ marginTop: 48 }}>
+          <a
+            href={BEVESTIGING_URL}
+            className="v4urau-btn v4urau-btn-primary"
+          >
+            Word partner van V4U <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     </section>

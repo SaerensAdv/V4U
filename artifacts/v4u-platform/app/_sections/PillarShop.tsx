@@ -2,19 +2,19 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { shopCats } from '../_lib/data';
+import { SectionHeader, AccentLight } from './_SectionHeader';
 
 export function PillarShop() {
   return (
     <section id="shop" className="v4urau-section" style={{ background: c.ink, color: c.bone }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 24, marginBottom: 24, flexWrap: 'wrap' }}>
-          <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blueTint }}>PIJLER 02 · Q3 2026</div>
-          <h2 className="v4urau-display v4urau-h2-lg">De Webshop</h2>
-        </div>
-        <p style={{ fontSize: 'clamp(16px, 1.5vw, 18px)', lineHeight: 1.55, color: c.bone + 'CC', maxWidth: 680, marginBottom: 64 }}>
-          Producten die we zelf gebruiken en aanraden. Streng gecureerd. Voor leden tot{' '}
-          <span style={{ color: c.blueTint }}>−25%</span> + cashback-punten op elke aankoop.
-        </p>
+        <SectionHeader
+          eyebrow="Pijler 02 · Q3 2026"
+          title={<>De <AccentLight>Webshop</AccentLight>.</>}
+          intro={<>Producten die we zelf gebruiken en aanraden. Streng gecureerd. Voor leden tot <span style={{ color: c.blueTint }}>−25%</span> + cashback-punten op elke aankoop.</>}
+          size="lg"
+          dark
+        />
 
         <div
           style={{
@@ -54,7 +54,7 @@ export function PillarShop() {
           })}
         </div>
 
-        <div style={{ marginTop: 56, textAlign: 'center' }}>
+        <div style={{ marginTop: 56 }}>
           <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary">
             Schrijf je in voor de shop-launch <ArrowRight size={16} />
           </a>

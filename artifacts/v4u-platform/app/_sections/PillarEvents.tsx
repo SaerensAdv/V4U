@@ -1,21 +1,19 @@
 import React from 'react';
-import { ArrowUpRight, MapPin, Utensils } from 'lucide-react';
-import { c } from '../_lib/tokens';
+import { ArrowRight, ArrowUpRight, MapPin, Utensils } from 'lucide-react';
+import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { events } from '../_lib/data';
+import { SectionHeader, Accent } from './_SectionHeader';
 
 export function PillarEvents() {
   return (
     <section id="events" className="v4urau-section">
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 24, marginBottom: 24, flexWrap: 'wrap' }}>
-          <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.18em', color: c.blue }}>
-            PIJLER 05 · 2027
-          </div>
-          <h2 className="v4urau-display v4urau-h2-lg">Events &amp; Catering</h2>
-        </div>
-        <p style={{ fontSize: 'clamp(16px, 1.5vw, 18px)', lineHeight: 1.55, color: c.warm, maxWidth: 680, marginBottom: 56 }}>
-          Seminars, retreats en community-bijeenkomsten. Met onze eigen KBO-traiteur kunnen we ook feesten en externe events catereren.
-        </p>
+        <SectionHeader
+          eyebrow="Pijler 05 · 2027"
+          title={<><Accent>Events</Accent> & Catering</>}
+          intro="Seminars, retreats en community-bijeenkomsten. Met onze eigen KBO-traiteur kunnen we ook feesten en externe events catereren."
+          size="lg"
+        />
 
         <div style={{ border: `1px solid ${c.borderStrong}`, borderRadius: 16, overflow: 'hidden' }}>
           {events.map((e, i) => (
@@ -61,6 +59,12 @@ export function PillarEvents() {
           </div>
           <a href="#" className="v4urau-link" style={{ fontSize: 14 }}>
             Aanvraag indienen →
+          </a>
+        </div>
+
+        <div style={{ marginTop: 40 }}>
+          <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary">
+            Schrijf je in voor de eerste events <ArrowRight size={16} />
           </a>
         </div>
       </div>
