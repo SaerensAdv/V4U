@@ -3,8 +3,8 @@
 > Bron: directe input van klant (founder) op het bevestigingsformulier dat in mei 2026 is opgesteld. Antwoorden worden hier per sectie vastgelegd zodra ze binnenkomen. Wijzigingen t.o.v. ons oorspronkelijke voorstel staan expliciet onder **⚠ Wijziging** per vraag.
 
 Status:
-- ✅ Sectie A — ontvangen (deze update)
-- ⏳ Sectie B — coaching-pijler (in afwachting)
+- ✅ Sectie A — ontvangen
+- ✅ Sectie B — ontvangen (deze update)
 - ⏳ Sectie C — open vragen (in afwachting)
 - ⏳ Sectie D — algemene bevestiging (in afwachting)
 
@@ -84,12 +84,88 @@ Vervangt het eerdere voorstel *"Doorbreek de cyclus."*
 
 ---
 
+## SECTIE B · COACHING-PIJLER
+
+### B-1 Wie geeft de coaching?
+*Niet aangevuld door klant* → voorlopig akkoord met **founder + 2-4 vaste coaches**. **Bevestigen.**
+
+### B-2 Verhouding lid ↔ niet-lid voor coaching
+**⚠ NIEUW MECHANISME — coaching-uitgaven leveren cashback op:**
+
+Klant betaalt voor coaching → ontvangt **cashback-punten** voor die uitgaven. Klant kiest zelf of hij die punten gebruikt of niet.
+
+> *"Dit is een aanpak die volgens mij in deze branche niet bestaat."* — direct citaat klant. Dit is een **uniek differentiator** om prominent te communiceren.
+
+Daarnaast: **coaching-klanten kunnen via dezelfde route in het affiliatie-programma stappen** (kunnen zelf andere klanten/leden aanbrengen en daar opbrengst van hebben).
+
+→ **Live site update**: cashback-mechaniek vermelden bij coaching-pijler, niet alleen bij webshop. Affiliate-instap-flow voor coaching-klanten meedenken.
+
+### B-3 Format van de trajecten
+*Niet aangevuld door klant* → voorlopig akkoord met **hybride 1-op-1 + groep**. **Bevestigen.**
+
+### B-4 Inhoudelijke structuur
+*Niet aangevuld door klant* → voorlopig akkoord met **4-5 thematische trajecten**. **Bevestigen** (gekoppeld aan C-2).
+
+### B-5 Online, in-persoon of hybride?
+**⚠ Verfijning — concrete fasering binnen het traject:**
+
+- **Intake + start van de coaching**: in persoon
+- **Verdere opvolging**: online via beschikbare kanalen (**Google Meet** als concreet voorbeeld)
+
+**Tarief-mechaniek:** opvolging wordt **per minuut of per kwartier aangerekend** aan een **vast uurtarief**. Klant gaat dit traject/aanpak nog uitwerken.
+
+→ Implicaties:
+- Boekings-/factureersysteem moet tijd-tracking ondersteunen (per kwartier of per minuut → micro-billing)
+- Uurtarief moet vastgesteld worden (open punt — uitwerking door klant)
+- Eerste in-persoon sessies vragen om **fysieke locatie** (= bestaande T11 ankerplek-vraag wordt urgent)
+
+### B-6 Specialismen — alles zelf of met partners?
+**Bevestigd:** combinatie van eigen kern + doorverwijzing naar deskundigen/partners.
+
+**⚠ Belangrijk principe (citaat klant):**
+> *"Bij problemen die niet kunnen aangepakt worden zal er doorverwezen worden, eventueel zelfs zonder verdere verdienste voor ons (V4U)."*
+
+→ Dit is een **expliciete waarheid/oorzaak-keuze**: V4U geeft eerlijke doorverwijzing zelfs als er niets aan verdiend wordt. Dit hoort prominent op `/coaching` of `/over` te staan — past perfect bij de A-7 basiswaarden (waarheid, eerlijkheid, respect).
+
+### B-7 Hoe ziet de intake eruit?
+**⚠ WIJZIGING — intake is persoonlijk én betaald:**
+- **Eerst persoonlijk + betaalde intake**
+- **Daarna verder te bepalen** (vervolg-format nog open)
+
+Vervangt eerdere voorstel "gratis kennismakings-gesprek 15-20 min online". Sluit aan bij A-9 (intake ~€30-35/uur).
+
+→ **Live site update**: huidige "Plan een kennismaking" CTA + intake-modal moeten herzien:
+- Locatie-veld toevoegen (in persoon → waar?)
+- Tarief vermelden
+- Niet meer "gratis"-suggestie
+
+### B-8 Resultaat-claims op de coaching-pagina
+**Bevestigd + verscherpt:**
+> *"Geen valse beloftes, alles gebaseerd op oorzaak en waarheid. De bedoeling is om echt hulp en oplossingen aan te bieden."*
+
+→ Sluit naadloos aan bij A-7 (waarheid + oorzaak). **Geen percentage-claims, geen "binnen X dagen!"-formuleringen, geen testimonial-cherry-picking.** Procesbeschrijving + eerlijke onderbouwing als vaste lijn.
+
+### B-9 Boekings-tool voor de intake
+*Niet aangevuld door klant* → voorlopig akkoord met **eigen formulier + Gmail + Google Calendar**. **Bevestigen** — Google Meet wordt nu wel expliciet genoemd in B-5, dus Google-stack-integratie is logisch.
+
+---
+
 ## Samenvatting impact op huidige live site
 
-Drie wijzigingen die de **publieke site nu al raken** (zodra alle secties binnen zijn):
+Wijzigingen die de **publieke site nu al raken** (na ontvangst sectie A + B):
 
 1. **Slogan/tagline** — "Doorbreek de cyclus" → "Create your future together / Wij bouwen uw toekomst samen". Plus "longevity lifestyle" als sub-slogan bij het logo.
 2. **Toon** — verwijder activistische ondertoon, vervang door waarheid/oorzaak/eerlijkheid/respect-stem.
-3. **Coaching-intake** — niet meer "gratis kennismaking", maar betaalde intake (~€30-35/u). CTA-tekst en intake-modal aanpassen.
+3. **Coaching-intake** — niet meer gratis online kennismaking, maar **persoonlijke betaalde intake** (~€30-35/u, locatie-afhankelijk). CTA-tekst, intake-modal én pijler-copy aanpassen.
+4. **Cashback voor coaching** *(NIEUW differentiator)* — coaching-uitgaven leveren cashback-punten op. Communiceren als uniek branche-voordeel.
+5. **Eerlijke doorverwijzing** — V4U verwijst door naar externe deskundigen, eventueel zonder verdienmodel. Past bij waarheid/eerlijkheid-stem.
+6. **Coaching-tarief-mechaniek** — vast uurtarief, opvolging gefactureerd per kwartier/minuut. Vermelden zodra exacte uurprijs bekend is.
 
-Deze wijzigingen wachten op bevestiging van sectie B, C en D voor we ze in één gecoördineerde update doorvoeren.
+Deze wijzigingen wachten op bevestiging van sectie C en D voor we ze in één gecoördineerde update doorvoeren.
+
+## Open punten geopend door sectie B
+
+- **B5-tarief**: exacte uurprijs voor coaching-opvolging (klant werkt dit nog uit)
+- **B5-tijd-tracking**: tooling voor per-kwartier/per-minuut billing
+- **B5-locatie**: in-persoon intake → waar? (verbindt met T11 ankerplek-locatie, nu urgent)
+- **B2/B7-vervolg**: na de eerste betaalde intake — wat is het standaard vervolg-format? (open)
