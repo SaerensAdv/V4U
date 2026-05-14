@@ -24,7 +24,8 @@ export function PillarCoaching() {
           intro="Persoonlijke begeleiding op alle vlakken die elkaar beïnvloeden — voor particulieren én ondernemers."
           size="lg"
         />
-        <div className="v4urau-grid-3">
+        <div className="v4urau-hscroll-hint">← veeg →</div>
+        <div className="v4urau-grid-3 v4urau-hscroll">
           {pillars.map((p) => {
             const Icon = p.icon;
             return (

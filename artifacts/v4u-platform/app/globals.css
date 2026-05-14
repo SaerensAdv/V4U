@@ -284,7 +284,7 @@ button {
   .v4urau-stats-grid > div:nth-child(3) { grid-column: 1 / -1; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 720px) {
   .v4urau-hide-mobile { display: none !important; }
 }
 
@@ -479,3 +479,67 @@ button {
 .v4urau-ed-cta-text:hover { gap: 10px; }
 
 .v4urau-ed-footnote-row { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(48px, 6vw, 64px); padding-top: 20px; border-top: 1px solid rgba(46, 91, 230, 0.10); font-family: var(--font-mono), monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E83B8; }
+
+/* ───────── Mobile horizontal scroll for card grids (<=720px only) ───────── */
+@media (max-width: 720px) {
+  .v4urau-hscroll {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px !important;
+    padding: 4px 0 16px;
+    /* bleed past both edges so the cards align with the section gutter when snapped,
+       and the next/prev card visibly peeks beyond it */
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    scroll-padding-left: 20px;
+  }
+  .v4urau-hscroll::-webkit-scrollbar { display: none; }
+  .v4urau-hscroll > * {
+    flex: 0 0 82% !important;
+    min-width: 0;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  /* Neutralizes inline bg/border on grids that use a "tight gap" cream-stroke effect (Shop) */
+  .v4urau-hscroll-bare {
+    background: transparent !important;
+    border: 0 !important;
+  }
+  /* Shop cards: on the dark section bg, give them a visible boundary now that the wrapper-stroke is gone */
+  .v4urau-hscroll-bare .v4urau-shop-card {
+    border: 1px solid rgba(244, 241, 234, 0.18);
+    border-radius: 14px;
+    min-height: 0;
+  }
+  /* Featured tier has translateY hover on desktop; reset already handled, but ensure no clipping in scroll */
+  .v4urau-hscroll .v4urau-tier-featured { transform: none !important; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .v4urau-hscroll { scroll-behavior: auto; }
+}
+@media (min-width: 721px) {
+  .v4urau-hscroll-hint { display: none !important; }
+}
+.v4urau-hscroll-hint {
+  display: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin: -12px 0 16px;
+  text-align: right;
+}
+@media (max-width: 720px) {
+  .v4urau-hscroll-hint { display: block; }
+}

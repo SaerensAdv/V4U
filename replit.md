@@ -140,6 +140,16 @@ T1 tier-prijzen+namen · T2 cashback-mechaniek · T3 coaching-trajecten · T4 la
 
 Voor toekomstige sub-pagina's (pijler-detail, manifest, founder, etc.) is **EditorialMagazine** als designtaal gekozen. Referentie: `artifacts/mockup-sandbox/src/components/mockups/v4u-hero/EditorialMagazine.tsx`. Kenmerken: massive Instrument Serif headlines (clamp 72→184px), asymmetrische 12-col grid, dropcap, magazine-masthead eyebrow ("Editie 01 — …"), italic pull-quote-thesis i.p.v. generieke subtitle, dunne horizontale rule + footnote-rij, ingehouden CTA-paar (1 outlined + 1 italic text-link met arrow), generous whitespace (140px+ vertical padding), cobalt italic accent op één sleutelwoord per kop. Aurora-gradient blijft consistent met de homepage. De huidige homepage-hero (V4UAurora.tsx) blijft ongewijzigd.
 
+### Mobile horizontal-scroll (mei 2026 — VOLTOOID)
+
+7 card-grid secties zijn op mobile (≤720px) omgezet naar snap-scrollende horizontale carousels via één unified utility-class `.v4urau-hscroll` in `globals.css`. Toegepast op: Ecosystem, PillarCoaching, PillarShop, PillarPartners, PillarTools, Tiers, Roadmap.
+
+- CSS pattern: `display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;` + `> * { flex: 0 0 82%; max-width: 320px; scroll-snap-align: start; }`. Bleed `margin-right: -20px; padding-right: 20px;` zodat de volgende kaart rechts buiten de section-padding piept.
+- Helper-class `.v4urau-hscroll-bare { background: transparent !important; border: 0 !important; }` neutraliseert de inline cream-stroke wrapper-bg op PillarShop's `v4urau-grid-3-tight` (die bg is een gap-divider effect dat alleen op desktop werkt).
+- "← veeg →" hint via `.v4urau-hscroll-hint` boven elke carousel — alleen zichtbaar <720px.
+- Tekst-zware secties (Hero, Filosofie, Founder, PillarMembers, PillarEvents, Faq, FinalCta) blijven verticaal — niet alle content past in een carousel-paradigma.
+- Desktop ≥721px: nul visuele change (verified via 1440px screenshot).
+
 ### Werkvolgorde pijlers (na coaching)
 
 Cashback → Webshop → Netwerk → Events → Tools

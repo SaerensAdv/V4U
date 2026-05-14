@@ -16,7 +16,8 @@ export function Tiers() {
           size="xl"
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+        <div className="v4urau-hscroll-hint">← veeg →</div>
+        <div className="v4urau-hscroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
           {tiers.map((t) => (
             <div
               key={t.name}

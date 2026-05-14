@@ -16,8 +16,9 @@ export function PillarShop() {
           dark
         />
 
+        <div className="v4urau-hscroll-hint" style={{ color: c.blueTint }}>← veeg →</div>
         <div
-          className="v4urau-grid-3 v4urau-grid-3-tight"
+          className="v4urau-grid-3 v4urau-grid-3-tight v4urau-hscroll v4urau-hscroll-bare"
           style={{
             background: 'rgba(244, 241, 234, 0.18)',
             border: `1px solid rgba(244, 241, 234, 0.18)`,

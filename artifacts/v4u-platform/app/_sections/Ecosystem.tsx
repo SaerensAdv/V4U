@@ -16,7 +16,8 @@ export function Ecosystem() {
           size="xl"
         />
 
-        <div className="v4urau-grid-3">
+        <div className="v4urau-hscroll-hint">← veeg →</div>
+        <div className="v4urau-grid-3 v4urau-hscroll">
           {ecoCards.map((card) => {
             const Icon = card.icon;
             return (

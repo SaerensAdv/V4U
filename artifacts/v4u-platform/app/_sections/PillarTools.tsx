@@ -19,7 +19,8 @@ export function PillarTools() {
           intro="Een eigen app, podcast en community-platform om de beweging te dragen. Voor wanneer de fundering volledig staat — niet als afleiding, maar als verlenging."
           size="lg"
         />
-        <div className="v4urau-grid-3">
+        <div className="v4urau-hscroll-hint">← veeg →</div>
+        <div className="v4urau-grid-3 v4urau-hscroll">
           {tools.map((t) => {
             const Icon = t.icon;
             return (
