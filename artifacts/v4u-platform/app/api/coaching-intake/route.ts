@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ReplitConnectors } from '@replit/connectors-sdk';
-import { intakeSchema, FOCUS_OPTIONS, FORMAT_OPTIONS } from '../../_lib/intake';
+import { intakeSchema, FOCUS_OPTIONS } from '../../_lib/intake';
 
 export const runtime = 'nodejs';
 
@@ -19,9 +19,6 @@ function escapeHtml(s: string): string {
 function focusLabel(v: string): string {
   return FOCUS_OPTIONS.find((o) => o.value === v)?.label ?? v;
 }
-function formatLabel(v: string): string {
-  return FORMAT_OPTIONS.find((o) => o.value === v)?.label ?? v;
-}
 
 function buildEmail(data: ReturnType<typeof intakeSchema.parse>): { subject: string; html: string; text: string } {
   const subject = `Coaching-intake — ${data.naam}`;
@@ -33,7 +30,7 @@ function buildEmail(data: ReturnType<typeof intakeSchema.parse>): { subject: str
     `Naam: ${data.naam}`,
     `E-mail: ${data.email}`,
     `Telefoon: ${data.telefoon || '—'}`,
-    `Format: ${formatLabel(data.format)}`,
+    `Format: in persoon`,
     `Focus: ${focusList}`,
     ``,
     `Huidige situatie:`,
@@ -57,7 +54,7 @@ function buildEmail(data: ReturnType<typeof intakeSchema.parse>): { subject: str
 <tr><td style="padding:6px 0;color:#7C7569;width:120px;">Naam</td><td style="padding:6px 0;">${escapeHtml(data.naam)}</td></tr>
 <tr><td style="padding:6px 0;color:#7C7569;">E-mail</td><td style="padding:6px 0;"><a href="mailto:${escapeHtml(data.email)}" style="color:#2E5BE6;">${escapeHtml(data.email)}</a></td></tr>
 <tr><td style="padding:6px 0;color:#7C7569;">Telefoon</td><td style="padding:6px 0;">${escapeHtml(data.telefoon || '—')}</td></tr>
-<tr><td style="padding:6px 0;color:#7C7569;">Format</td><td style="padding:6px 0;">${escapeHtml(formatLabel(data.format))}</td></tr>
+<tr><td style="padding:6px 0;color:#7C7569;">Format</td><td style="padding:6px 0;">In persoon</td></tr>
 <tr><td style="padding:6px 0;color:#7C7569;vertical-align:top;">Focus</td><td style="padding:6px 0;">${escapeHtml(focusList)}</td></tr>
 </table>
 <hr style="border:none;border-top:1px solid #E6DFD2;margin:24px 0;" />

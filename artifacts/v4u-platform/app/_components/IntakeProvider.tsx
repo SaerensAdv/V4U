@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
 import { X, CheckCircle, ArrowRight } from '@phosphor-icons/react/dist/ssr';
-import { FOCUS_OPTIONS, FORMAT_OPTIONS } from '../_lib/intake';
+import { FOCUS_OPTIONS } from '../_lib/intake';
 
 type IntakeContextValue = {
   open: () => void;
@@ -36,7 +36,7 @@ const initialState: FormState = {
   focus: [],
   situatie: '',
   doel: '',
-  format: 'online',
+  format: 'in-persoon',
   bericht: '',
   consent: false,
 };
@@ -226,7 +226,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                 </Field>
 
                 <Field
-                  label="Waar wil je werken? (meerdere mogelijk) *"
+                  label="Waar wil je aan werken? (meerdere mogelijk) *"
                   error={errors.focus}
                   htmlFor="intake-focus"
                 >
@@ -275,20 +275,9 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                   />
                 </Field>
 
-                <Field label="Voorkeur" htmlFor="intake-format">
-                  <select
-                    id="intake-format"
-                    value={form.format}
-                    onChange={(e) => setField('format', e.target.value)}
-                    className="v4urau-select"
-                  >
-                    {FORMAT_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
+                <p className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.12em', color: '#7C7569', margin: '0 0 20px', textTransform: 'uppercase' }}>
+                  Kennismaking gebeurt in persoon — persoonlijker en helder voor beide kanten.
+                </p>
 
                 <Field label="Extra bericht (optioneel)" htmlFor="intake-msg">
                   <textarea

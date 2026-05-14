@@ -10,9 +10,7 @@ export const FOCUS_OPTIONS = [
 ] as const;
 
 export const FORMAT_OPTIONS = [
-  { value: 'online', label: 'Online (videogesprek)' },
   { value: 'in-persoon', label: 'In persoon' },
-  { value: 'mix', label: 'Combinatie / nog te bekijken' },
 ] as const;
 
 export const intakeSchema = z.object({
