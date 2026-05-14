@@ -159,7 +159,6 @@ export const footerCols: FooterCol[] = [
     links: [
       { label: 'info@vforunity.be', href: 'mailto:info@vforunity.be' },
       { label: 'BTW BE0642.360.526' },
-      { label: 'België & Nederland' },
     ],
   },
 ];

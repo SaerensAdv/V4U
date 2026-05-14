@@ -45,6 +45,22 @@ export function Footer() {
         <div className="v4urau-footer-base" style={{ borderTop: `1px solid rgba(244,241,234,0.1)`, color: c.bone + '88' }}>
           <span>© 2026 V for Unity · vforunity.be · Alle rechten voorbehouden</span>
           <span className="v4urau-mono v4urau-footer-motto" style={{ letterSpacing: '0.15em' }}>VERWEVEN · STABIEL · SAMEN</span>
+          <a
+            href="https://saerensadvertising.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="v4urau-footer-credit"
+            aria-label="Website door Saerens Advertising"
+            title="Website by Saerens Advertising"
+          >
+            <span className="v4urau-mono v4urau-footer-credit-label">Website by</span>
+            <img
+              src="/saerens-advertising-logo.webp"
+              alt="Saerens Advertising"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </div>
       </div>
     </footer>

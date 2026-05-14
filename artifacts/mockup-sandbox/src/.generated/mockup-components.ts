@@ -9,10 +9,10 @@ export const modules: ModuleMap = {
   "./components/mockups/v4u-journal/V4UJournal.tsx": () => import("../components/mockups/v4u-journal/V4UJournal.tsx"),
   "./components/mockups/v4u-method/V4UMethod.tsx": () => import("../components/mockups/v4u-method/V4UMethod.tsx"),
   "./components/mockups/v4u-move/V4UMove.tsx": () => import("../components/mockups/v4u-move/V4UMove.tsx"),
-  "./components/mockups/v4u-sanctuary/V4USanctuary.tsx": () => import("../components/mockups/v4u-sanctuary/V4USanctuary.tsx"),
-  "./components/mockups/v4u-together/V4UTogether.tsx": () => import("../components/mockups/v4u-together/V4UTogether.tsx"),
   "./components/mockups/v4u-platform/V4UAzure.tsx": () => import("../components/mockups/v4u-platform/V4UAzure.tsx"),
   "./components/mockups/v4u-platform/V4UPlatform.tsx": () => import("../components/mockups/v4u-platform/V4UPlatform.tsx"),
   "./components/mockups/v4u-platform/V4UStudio.tsx": () => import("../components/mockups/v4u-platform/V4UStudio.tsx"),
-  "./components/mockups/v4u-platform/V4UTwilight.tsx": () => import("../components/mockups/v4u-platform/V4UTwilight.tsx")
+  "./components/mockups/v4u-platform/V4UTwilight.tsx": () => import("../components/mockups/v4u-platform/V4UTwilight.tsx"),
+  "./components/mockups/v4u-sanctuary/V4USanctuary.tsx": () => import("../components/mockups/v4u-sanctuary/V4USanctuary.tsx"),
+  "./components/mockups/v4u-together/V4UTogether.tsx": () => import("../components/mockups/v4u-together/V4UTogether.tsx")
 };

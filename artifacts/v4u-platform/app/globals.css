@@ -148,7 +148,11 @@ button {
 .v4urau-footer-coltitle { font-size: 11px; letter-spacing: 0.18em; margin-bottom: 16px; }
 .v4urau-footer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .v4urau-footer-link { font-size: 14px; text-decoration: none; }
-.v4urau-footer-base { padding-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; }
+.v4urau-footer-base { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; }
+.v4urau-footer-credit { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; opacity: 0.7; transition: opacity 0.2s ease; }
+.v4urau-footer-credit:hover { opacity: 1; }
+.v4urau-footer-credit-label { font-size: 10px; letter-spacing: 0.18em; color: rgba(244, 241, 234, 0.55); text-transform: uppercase; }
+.v4urau-footer-credit img { height: 22px; width: auto; display: block; filter: brightness(0) invert(1); }
 
 @media (max-width: 720px) {
   .v4urau-footer-grid {
@@ -161,8 +165,9 @@ button {
   .v4urau-footer-coltitle { font-size: 10px; margin-bottom: 10px; }
   .v4urau-footer-list { gap: 6px; }
   .v4urau-footer-link { font-size: 13px; }
-  .v4urau-footer-base { padding-top: 20px; gap: 8px; font-size: 11px; flex-direction: column; }
+  .v4urau-footer-base { padding-top: 20px; gap: 14px; font-size: 11px; flex-direction: column; align-items: flex-start; }
   .v4urau-footer-motto { font-size: 10px; }
+  .v4urau-footer-credit img { height: 18px; }
 }
 @media (max-width: 380px) {
   .v4urau-footer-grid { grid-template-columns: 1fr; gap: 20px; }
