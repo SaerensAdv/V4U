@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
+
+const consentDefaultScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'functionality_storage': 'denied',
+  'personalization_storage': 'denied',
+  'security_storage': 'granted',
+  'wait_for_update': 500
+});
+gtag('set', 'ads_data_redaction', true);
+gtag('set', 'url_passthrough', true);
+`;
 
 const display = Instrument_Serif({
   subsets: ["latin"],
@@ -87,33 +103,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="nl" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <head>
-        {/* ConsentEase: set default consent BEFORE any tag manager loads */}
-        <Script id="consent-default" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'analytics_storage': 'denied',
-              'functionality_storage': 'denied',
-              'personalization_storage': 'denied',
-              'security_storage': 'granted',
-              'wait_for_update': 500
-            });
-            gtag('set', 'ads_data_redaction', true);
-            gtag('set', 'url_passthrough', true);
-          `}
-        </Script>
-        {/* ConsentEase: load consent banner */}
-        <Script
+      <body>
+        {/* ConsentEase: default consent (Google Consent Mode v2) — runs synchronously
+            during HTML parse, before the async banner script and before any future tag manager. */}
+        <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
+        <script
+          async
           src="https://consentease.io/api/consent/uih8r0mniknm/script.js?v=1778766156963"
-          strategy="afterInteractive"
         />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }
