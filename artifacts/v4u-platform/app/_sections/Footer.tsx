@@ -55,7 +55,7 @@ export function Footer() {
           >
             <span className="v4urau-mono v4urau-footer-credit-label">Website by</span>
             <img
-              src="/saerens-advertising-logo.webp"
+              src="/saerens-advertising-logo.png"
               alt="Saerens Advertising"
               loading="lazy"
               decoding="async"
