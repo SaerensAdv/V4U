@@ -16,7 +16,7 @@ export function Ecosystem() {
           size="xl"
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 20 }}>
+        <div className="v4urau-grid-3">
           {ecoCards.map((card) => {
             const Icon = card.icon;
             return (
