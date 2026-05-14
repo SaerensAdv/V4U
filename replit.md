@@ -47,7 +47,20 @@ Geen actieve V4U-tabellen. Het oude `bevestigingen` tabel kan nog in de Postgres
 
 ### Definitief thema: Aurora
 
-Klant heeft **Aurora** gekozen als definitief V4U-thema. Andere thema-varianten (Azure, Cosmos, Nocturne) en de ThemeSwitcher zijn verwijderd uit productie. Productie-bestand: `artifacts/v4u-platform/app/V4UAurora.tsx` (`'use client'`, prefix `v4urau-`, self-contained CSS via `useEffect`). Lichte ijsblauwe gradient (cream → ice blue → sky blue) met aurora-radial-washes (lavender, cobalt, cyan). Cobalt accent (#2E5BE6) + soft sky tint (#A8C0FF). `BEVESTIGING_URL = '/v4u-bevestiging/'` constant + alle CTA's zijn `<a href={BEVESTIGING_URL}>`.
+Klant heeft **Aurora** gekozen als definitief V4U-thema. Andere thema-varianten (Azure, Cosmos, Nocturne) en de ThemeSwitcher zijn verwijderd uit productie. Lichte ijsblauwe gradient (cream → ice blue → sky blue) met aurora-radial-washes (lavender, cobalt, cyan). Cobalt accent (#2E5BE6) + soft sky tint (#A8C0FF). `BEVESTIGING_URL = '#'` placeholder constant in `app/_lib/tokens.ts` + alle CTA's zijn `<a href={BEVESTIGING_URL}>` (bevestigingsformulier-artifact bestaat momenteel niet).
+
+### Fase 1 design-system refactor (mei 2026 — VOLTOOID)
+
+Monolithische `app/V4UAurora.tsx` (1057 regels, `'use client'`, alle CSS in een geinjecteerde style-string) is opgesplitst:
+
+- **`app/_lib/tokens.ts`** — `c` (kleurpalet), `ease` (cubic-bezier tuple), `BEVESTIGING_URL`.
+- **`app/_lib/data.ts`** — alle data-arrays met TypeScript types: `navItems`, `ecoCards`, `shopCats`, `cashbackSteps`, `partnerRoles`, `events`, `roadmap`, `tiers`, `faqItems`, `footerCols`. Lucide-icoon-componenten worden meegegeven via `LucideIcon` type.
+- **`app/globals.css`** — volledige Aurora-CSS (was injected `<style>` string), met hex-literals + `var(--font-display|body|mono)` voor typografie. Inclusief `.v4urau-shop-card:hover` class die de oude inline `onMouseEnter`/`onMouseLeave` vervangt → maakt PillarShop server-component-compatible.
+- **`app/layout.tsx`** — `next/font/google` voor `Instrument_Serif`, `Inter`, `JetBrains_Mono` met `variable: '--font-display|body|mono'` op `<html>`. SEO `metadata` export blijft.
+- **`app/_sections/`** — 17 sectiecomponenten: `Nav` (CLIENT — drawer-state, focus-trap, ESC, body-scroll-lock, `inert`), `Hero` (incl. inline `EcoRing` SVG), `Marquee`, `Filosofie`, `Ecosystem`, `Founder` (returnt `<>...divider...</>` fragment), `PillarCoaching`, `PillarShop`, `PillarMembers`, `PillarPartners`, `PillarEvents`, `PillarTools`, `Roadmap`, `Tiers`, `Faq`, `FinalCta`, `Footer`. Alle behalve Nav zijn server components.
+- **`app/page.tsx`** — server-component composer die `<div className="v4urau">` + `<div className="v4urau-aurora-bg" />` + alle secties in volgorde rendert.
+
+Resultaat: nul visuele change (4-viewport screenshot-vergelijking + architect code review PASS), `pnpm --filter @workspace/v4u-platform run typecheck` slaagt, snellere first-paint door server-rendered HTML voor 16/17 secties + `next/font` self-host (geen Google Fonts CDN-roundtrip).
 
 **Navbar (mei 2026)**: editorial two-row → donkere mono-marquee bovenaan (utility + status meta), hoofdrij met gecentreerde V4U-wordmark + 3/3 symmetrische links + "Word lid" CTA absolute-anchored rechts. CSS-prefix `v4urau-ed-`. Alle links behalve "Lifestyle Coaching" hebben `data-soon="true"` met CSS-tooltip via `::before content: attr(data-tip)`; klik doet `preventDefault()`. Mockup-referentie: `artifacts/mockup-sandbox/src/components/mockups/v4u-nav/EditorialTwoRow.tsx`.
 
