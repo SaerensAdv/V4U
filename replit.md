@@ -111,9 +111,11 @@ V4U Platform artifact is gemigreerd van React+Vite naar **Next.js 16 (App Router
 - `docs/v4u/00-foundation.md` — fundament-decisions
 - `docs/v4u/_klant-bevestiging/` — confirmation forms (markdown source for the bevestiging artifact)
 
-### Coaching intake (mei 2026 — LIVE)
+### Coaching intake (mei 2026 — LIVE, 3-staps wizard)
 
-Modaal coaching-intake-formulier op de homepage, geopend vanaf de "Plan een kennismaking" CTA in pijler 01 (Coaching). Verzending via **Gmail-connector** (Replit integration `connection:conn_google-mail_…`) naar `info@vforunity.be` met `Reply-To` op de afzender.
+Modaal coaching-intake-formulier op de homepage, geopend vanaf de "Plan een kennismaking" CTA in pijler 01 (Coaching). **3-staps wizard** die altijd binnen viewport blijft (geen page-scroll): Stap 1 contact (naam/email/tel), Stap 2 focus-chips + situatie, Stap 3 doel + extra bericht + consent + verzenden. Step-pills bovenaan met active/done state, validatie per stap, ESC + click-outside + body scroll-lock + auto-focus eerste veld bij stap-overgang. `@media (max-height: 640px)` comprimeert padding/textareas voor korte laptop-schermen. `.v4urau-modal-body { overflow-y: auto }` is veiligheidsnet voor extreme content. Verzending via **Gmail-connector** (Replit integration `connection:conn_google-mail_…`) naar `info@vforunity.be` met `Reply-To` op de afzender.
+
+**Connector debug-noot (mei 2026)**: als Gmail-OAuth tokens revoked raken EN het platform geeft "could not be assigned due to a temporary error" bij re-binden, kan een lingering oude connection-assignment de bind blokkeren. Direct de oude `conn_google-mail_…` deleten via `DELETE https://connectors.replit.com/api/v2/connection/<id>` (auth via `Replit-Authentication` header uit `@replit/connectors-sdk`'s `buildHeaders()`) ruimt het op, daarna werkt fresh OAuth + addIntegration normaal.
 
 - `app/_lib/intake.ts` — Zod-schema (`intakeSchema`), `FOCUS_OPTIONS` (mentaal/fysiek/voeding/sport/slaap/longevity), `FORMAT_OPTIONS` (online/in-persoon/mix).
 - `app/coaching-intake/route.ts` — POST handler op `/coaching-intake` (NIET `/api/...` — dat pad is geclaimd door de api-server artifact via shared proxy → 404). Bouwt RFC2822 multipart/alternative (HTML + plaintext), base64url-encodet en stuurt via `connectors.proxy('google-mail', '/gmail/v1/users/me/messages/send', …)`. Server-side validatie via `intakeSchema.safeParse`. Format hardcoded op "in persoon".
