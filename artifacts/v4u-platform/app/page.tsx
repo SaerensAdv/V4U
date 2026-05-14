@@ -15,9 +15,11 @@ import { Tiers } from './_sections/Tiers';
 import { Faq } from './_sections/Faq';
 import { FinalCta } from './_sections/FinalCta';
 import { Footer } from './_sections/Footer';
+import { IntakeProvider } from './_components/IntakeProvider';
 
 export default function Page() {
   return (
+    <IntakeProvider>
     <div className="v4urau" style={{ minHeight: '100vh' }}>
       <div className="v4urau-aurora-bg" />
       <a href="#main" className="v4urau-skip">Direct naar inhoud</a>
@@ -41,5 +43,6 @@ export default function Page() {
       </main>
       <Footer />
     </div>
+    </IntakeProvider>
   );
 }

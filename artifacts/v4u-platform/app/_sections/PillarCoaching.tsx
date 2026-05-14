@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowRight, Brain, Barbell, Carrot, Target, MoonStars, Tree } from '@phosphor-icons/react/dist/ssr';
-import { c, BEVESTIGING_URL } from '../_lib/tokens';
+import { Brain, Barbell, Carrot, Target, MoonStars, Tree } from '@phosphor-icons/react/dist/ssr';
+import { c } from '../_lib/tokens';
 import { SectionHeader, Accent } from './_SectionHeader';
+import { CoachingIntakeButton } from '../_components/CoachingIntakeButton';
 
 const pillars = [
   { icon: Brain, label: 'Mentaal', desc: 'Stress, focus, mindset, identiteit' },
@@ -35,9 +36,7 @@ export function PillarCoaching() {
           })}
         </div>
         <div style={{ marginTop: 40 }}>
-          <a href={BEVESTIGING_URL} className="v4urau-btn v4urau-btn-primary">
-            Plan een kennismaking <ArrowRight size={16} />
-          </a>
+          <CoachingIntakeButton />
         </div>
       </div>
     </section>
