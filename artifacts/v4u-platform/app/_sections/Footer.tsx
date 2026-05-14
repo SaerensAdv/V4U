@@ -9,7 +9,6 @@ export function Footer() {
         <div className="v4urau-footer-grid">
           <div className="v4urau-footer-brand">
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-              <img src="/v4u-badge-white.png" alt="" aria-hidden="true" style={{ width: 36, height: 36, display: 'block' }} />
               <img
                 src="/v4u-logo.png"
                 alt="V4U"
