@@ -42,7 +42,7 @@ externalPort = 8008
 
 [[ports]]
 localPort = 8085
-externalPort = 8081
+externalPort = 6000
 
 [[ports]]
 localPort = 19011

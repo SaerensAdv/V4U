@@ -11,7 +11,7 @@ export function Tiers() {
         <SectionHeader
           eyebrow="03 / Word lid"
           title={<>Drie manieren om <Accent>in te stappen</Accent>.</>}
-          intro="Of je nu enkel wil meekijken of mee-bouwen — er is een tier die past. Cashback-multiplier loopt mee."
+          intro="Of je nu enkel wil meekijken of mee-bouwen, er is een tier die past. Cashback-multiplier loopt mee."
           layout="center"
           size="xl"
         />

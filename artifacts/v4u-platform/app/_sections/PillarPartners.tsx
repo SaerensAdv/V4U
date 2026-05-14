@@ -11,7 +11,7 @@ export function PillarPartners() {
         <SectionHeader
           eyebrow="Pijler 04 · Q4 2026"
           title={<>De <AccentLight>Partners</AccentLight>.</>}
-          intro="Winkels, webshops, voedingsconsulenten en studio's die mee-bouwen aan het weefsel. Eén netwerk dat de community bereikt — en mee-deelt in de groei."
+          intro="Winkels, webshops, voedingsconsulenten en studio's die mee-bouwen aan het netwerk. Samen bereiken ze meer leden, en delen mee in de groei."
           size="xl"
           dark
         />

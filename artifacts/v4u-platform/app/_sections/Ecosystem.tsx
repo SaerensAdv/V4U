@@ -11,7 +11,7 @@ export function Ecosystem() {
         <SectionHeader
           eyebrow="01 / Het Ecosysteem"
           title={<>Eén lidmaatschap, <Accent>zes pijlers</Accent> die elkaar dragen.</>}
-          intro="Zes pijlers, gelijkwaardig. Eén staat al, vijf bouwen we publiek mee op — allemaal in dezelfde cyclus, allemaal in één lidmaatschap."
+          intro="Zes pijlers, gelijkwaardig. Eén staat al, vijf bouwen we publiek mee op. Allemaal binnen hetzelfde lidmaatschap."
           layout="split"
           size="xl"
         />

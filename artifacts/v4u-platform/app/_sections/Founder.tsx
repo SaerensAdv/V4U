@@ -31,7 +31,7 @@ export function Founder() {
               Eén uurtje praten per maand werkte niet voor mij. Niet bij de huisarts, niet bij een psycholoog, niet bij een online cursus. Wat ik nodig had was iets <em>verweven</em> — mentaal, fysiek, voeding, gemeenschap, betaalbaarheid. Allemaal in één plek, allemaal in hetzelfde ritme.
             </p>
             <p style={{ fontSize: 'clamp(15px, 1.4vw, 17px)', lineHeight: 1.65, color: c.warm, marginBottom: 28 }}>
-              Vforunity.be is dat antwoord. Geen elitaire wellness, geen quick-fix coaching. Een beweging die met je mee-bouwt — en met de jaren voller wordt.
+              Vforunity.be is dat antwoord. Geen elitaire wellness, geen quick-fix coaching. Een beweging die met je meegroeit en met de jaren voller wordt.
             </p>
             <a href="#" className="v4urau-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14 }}>
               Lees het volledige founder-verhaal <ArrowRight size={14} />

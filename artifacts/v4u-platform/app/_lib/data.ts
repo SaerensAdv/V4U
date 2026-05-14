@@ -30,21 +30,21 @@ export const navItems: NavItem[] = [
 export type EcoCard = { num: string; icon: V4UIcon; title: string; body: string; tag: string };
 export const ecoCards: EcoCard[] = [
   { num: '01', icon: Brain, title: 'Lifestyle & Longevity Coaching', body: 'Reset eerst — terug naar wie je werkelijk bent. Daarna ontdek je je echte mogelijkheden en bouwen we verder op jouw thema: loopbaan, burn-out, energie, ondernemer-balans.', tag: 'Live' },
-  { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s — geselecteerd, niet vergaard.', tag: 'Q3 2026' },
-  { num: '03', icon: UsersThree, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf, samen voordeliger.', tag: 'Q3 2026' },
-  { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Eén weefsel, meer bereik.', tag: 'Q4 2026' },
+  { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s die we zelf gebruiken en goed vinden.', tag: 'Q3 2026' },
+  { num: '03', icon: UsersThree, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf wordt zo voordeliger.', tag: 'Q3 2026' },
+  { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Samen bereik je meer mensen, zonder concurrentie onderling.', tag: 'Q4 2026' },
   { num: '05', icon: CalendarHeart, title: 'Events & Catering', body: 'Seminars, retreats en eigen traiteur (KBO) voor wie samen wil komen.', tag: '2027' },
   { num: '06', icon: Toolbox, title: 'Tools & Extra', body: 'Een eigen app, podcast en community-platform om de beweging te dragen.', tag: 'Later' },
 ];
 
 export type ShopCat = { icon: V4UIcon; label: string; from: string; desc: string };
 export const shopCats: ShopCat[] = [
-  { icon: Flask, label: 'Supplementen', from: '€19', desc: 'Klinisch onderbouwd, geen modegrillen' },
-  { icon: Barbell, label: 'Sport- & Dieetvoeding', from: '€14', desc: 'Voor wie écht traint en eet voor doelen' },
-  { icon: Leaf, label: 'Wellness & Verzorging', from: '€22', desc: 'Voor lichaam en huid — natuurlijk eerst' },
-  { icon: BowlFood, label: 'Voeding-bundels', from: '€29', desc: 'Wekelijkse pakketten met voedingsadvies' },
-  { icon: BookOpen, label: 'Coaching-programma\'s', from: '€89', desc: 'Zelfstudie naast je 1-op-1 begeleiding' },
-  { icon: Sparkle, label: 'Mind-essentials', from: '€16', desc: 'Slaap, focus, herstel — bewezen basics' },
+  { icon: Flask, label: 'Supplementen', from: '€19', desc: 'Met klinische onderbouwing.' },
+  { icon: Barbell, label: 'Sport- & Dieetvoeding', from: '€14', desc: 'Voor wie écht traint en eet voor doelen.' },
+  { icon: Leaf, label: 'Wellness & Verzorging', from: '€22', desc: 'Natuurlijke verzorging voor lichaam en huid.' },
+  { icon: BowlFood, label: 'Voeding-bundels', from: '€29', desc: 'Wekelijkse pakketten met voedingsadvies.' },
+  { icon: BookOpen, label: 'Coaching-programma\'s', from: '€89', desc: 'Zelfstudie naast je 1-op-1 begeleiding.' },
+  { icon: Sparkle, label: 'Mind-essentials', from: '€16', desc: 'Basics voor slaap, focus en herstel.' },
 ];
 
 export type CashbackStep = { num: string; title: string; body: string };

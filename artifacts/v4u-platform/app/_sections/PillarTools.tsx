@@ -6,7 +6,7 @@ import { SectionHeader, Accent } from './_SectionHeader';
 const tools = [
   { icon: DeviceMobile, title: 'V4U App', desc: 'Coaching, voortgang, voeding en cashback in één plek. Eigen iOS + Android.' },
   { icon: Microphone, title: 'V4U Podcast', desc: 'Wekelijkse gesprekken met experten — mentaal, fysiek, ondernemen, longevity.' },
-  { icon: UsersThree, title: 'Community-platform', desc: 'Forum, groepen, accountability buddies. Geen socialmedia-modder.' },
+  { icon: UsersThree, title: 'Community-platform', desc: 'Forum, groepen en accountability buddies. Een rustige plek voor échte gesprekken.' },
 ];
 
 export function PillarTools() {
@@ -16,7 +16,7 @@ export function PillarTools() {
         <SectionHeader
           eyebrow="Pijler 06 · Later"
           title={<>Tools & <Accent>Extra</Accent></>}
-          intro="Een eigen app, podcast en community-platform om de beweging te dragen. Voor wanneer de fundering volledig staat — niet als afleiding, maar als verlenging."
+          intro="Een eigen app, podcast en community-platform om de beweging te dragen. We bouwen ze pas zodra de eerste pijlers stevig staan."
           size="lg"
         />
         <div className="v4urau-hscroll-hint">← veeg →</div>

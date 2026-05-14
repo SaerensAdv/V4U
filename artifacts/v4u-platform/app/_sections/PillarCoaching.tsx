@@ -8,7 +8,7 @@ import { CoachingIntakeButton } from '../_components/CoachingIntakeButton';
 const pillars = [
   { icon: Brain, label: 'Mentaal', desc: 'Stress, focus, mindset, identiteit' },
   { icon: Barbell, label: 'Fysiek', desc: 'Beweging, kracht, herstel, energie' },
-  { icon: Carrot, label: 'Voeding', desc: "Persoonlijke schema's, niet diëten" },
+  { icon: Carrot, label: 'Voeding', desc: "Persoonlijke schema's afgestemd op jouw leven" },
   { icon: Target, label: 'Sport & doelen', desc: 'Voor wie traint met richting' },
   { icon: MoonStars, label: 'Slaap & herstel', desc: 'De basis van alles' },
   { icon: Tree, label: 'Longevity', desc: 'Bouwen voor de lange duur' },
@@ -18,7 +18,7 @@ const principes = [
   {
     icon: Coins,
     title: 'Cashback op je coaching',
-    body: 'Wat je investeert in jezelf bouwt mee aan je cashback-saldo — een aanpak die in deze branche nog niet bestaat.',
+    body: 'Wat je investeert in jezelf bouwt mee aan je cashback-saldo binnen het V4U-lidmaatschap. Iets wat we vandaag nog niet zien in deze sector.',
   },
   {
     icon: Compass,

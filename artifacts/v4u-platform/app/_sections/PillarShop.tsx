@@ -11,7 +11,7 @@ export function PillarShop() {
         <SectionHeader
           eyebrow="Pijler 02 · Q3 2026"
           title={<>De <AccentLight>Webshop</AccentLight>.</>}
-          intro={<>Producten die we zelf gebruiken en aanraden. Streng gecureerd. Voor leden tot <span style={{ color: c.blueTint }}>−25%</span> + cashback-punten op elke aankoop.</>}
+          intro={<>Producten die we zelf gebruiken en aanraden. Voor leden tot <span style={{ color: c.blueTint }}>−25%</span> + cashback-punten op elke aankoop.</>}
           size="lg"
           dark
         />

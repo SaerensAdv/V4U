@@ -10,7 +10,7 @@ export function Roadmap() {
         <SectionHeader
           eyebrow="De Tijdlijn · Overzicht"
           title={<>De Reis <Accent>Vooruit</Accent>.</>}
-          intro="Hoe het platform groeit. Geen vapor-roadmap — elke fase wordt publiek opgebouwd, met de community."
+          intro="Hoe het platform groeit. Elke fase bouwen we publiek op, samen met de community."
           layout="split"
           size="xl"
         />

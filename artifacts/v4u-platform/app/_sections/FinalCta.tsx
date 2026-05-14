@@ -27,7 +27,7 @@ export function FinalCta() {
         <SectionHeader
           eyebrow="Vforunity.be · De beweging"
           title={<>Word vandaag <AccentLight>lid</AccentLight> van het platform.</>}
-          intro="Coaching is live. Shop, members/affiliates, partners en events bouwen we publiek mee op — leden bouwen mee, krijgen vroege toegang en delen mee in de groei."
+          intro="Coaching is live. Shop, members/affiliates, partners en events bouwen we publiek mee op. Leden krijgen vroege toegang en delen mee in de groei."
           layout="center"
           size="xl"
           dark
