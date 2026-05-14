@@ -203,15 +203,25 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
 
             {submitted ? (
               <div className="v4urau-modal-success">
-                <CheckCircle size={48} color="#3F5E50" weight="duotone" />
-                <h2 id={titleId} className="v4urau-h2-md" style={{ marginTop: 16 }}>
-                  Bedankt — we nemen contact op.
+                <div className="v4urau-success-mark" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 33 L28 45 L48 22" />
+                  </svg>
+                </div>
+                <p className="v4urau-mono v4urau-success-eyebrow">VERZONDEN · WE NEMEN CONTACT OP</p>
+                <h2 id={titleId} className="v4urau-success-title">
+                  Bedankt voor je <em>vertrouwen</em>.
                 </h2>
-                <p style={{ marginTop: 12, color: '#4A4640', lineHeight: 1.6 }}>
-                  Je aanvraag is verstuurd naar <strong>info@vforunity.be</strong>. Je hoort binnen enkele werkdagen
-                  van ons.
+                <div className="v4urau-success-rule" aria-hidden="true" />
+                <p className="v4urau-success-body">
+                  Je aanvraag is goed aangekomen bij Geert. Je hoort binnen enkele werkdagen van ons —
+                  persoonlijk, geen automatische opvolging.
                 </p>
-                <button type="button" className="v4urau-btn v4urau-btn-primary" onClick={close} style={{ marginTop: 24 }}>
+                <div className="v4urau-success-meta">
+                  <span className="v4urau-mono v4urau-success-meta-label">VRAGEN?</span>
+                  <a href="mailto:info@vforunity.be" className="v4urau-success-meta-link">info@vforunity.be</a>
+                </div>
+                <button type="button" className="v4urau-btn v4urau-btn-primary v4urau-success-cta" onClick={close}>
                   Sluiten
                 </button>
               </div>
