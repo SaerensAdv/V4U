@@ -23,49 +23,137 @@ function focusLabel(v: string): string {
 function buildEmail(data: ReturnType<typeof intakeSchema.parse>): { subject: string; html: string; text: string } {
   const subject = `Coaching-intake — ${data.naam}`;
   const focusList = data.focus.map(focusLabel).join(', ');
+  const datum = new Date().toLocaleDateString('nl-BE', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   const text = [
-    `Nieuwe coaching-intake via vforunity.be`,
+    `V4U · COACHING INTAKE`,
+    `${datum}`,
     ``,
-    `Naam: ${data.naam}`,
-    `E-mail: ${data.email}`,
+    `Nieuwe aanvraag — ${data.naam}`,
+    ``,
+    `Naam:     ${data.naam}`,
+    `E-mail:   ${data.email}`,
     `Telefoon: ${data.telefoon || '—'}`,
-    `Format: in persoon`,
-    `Focus: ${focusList}`,
+    `Format:   In persoon`,
+    `Focus:    ${focusList}`,
     ``,
-    `Huidige situatie:`,
+    `— HUIDIGE SITUATIE —`,
     data.situatie,
     ``,
-    `Doel:`,
+    `— DOEL —`,
     data.doel,
     ``,
-    data.bericht ? `Extra bericht:\n${data.bericht}\n` : '',
-    `—`,
-    `Verzonden via vforunity.be coaching-intake.`,
+    data.bericht ? `— EXTRA BERICHT —\n${data.bericht}\n` : '',
+    `———`,
+    `Beantwoord deze mail rechtstreeks om ${data.naam} te bereiken (${data.email}).`,
+    ``,
+    `V4U · V for Unity — vforunity.be`,
   ]
     .filter(Boolean)
     .join('\n');
 
-  const html = `<!doctype html><html><body style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#0E1014;background:#F6F1E8;padding:24px;">
-<div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #E6DFD2;border-radius:12px;padding:32px;">
-<p style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:0.15em;color:#7C7569;margin:0 0 16px;">V4U · COACHING INTAKE</p>
-<h2 style="font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 24px;">Nieuwe aanvraag — ${escapeHtml(data.naam)}</h2>
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
-<tr><td style="padding:6px 0;color:#7C7569;width:120px;">Naam</td><td style="padding:6px 0;">${escapeHtml(data.naam)}</td></tr>
-<tr><td style="padding:6px 0;color:#7C7569;">E-mail</td><td style="padding:6px 0;"><a href="mailto:${escapeHtml(data.email)}" style="color:#2E5BE6;">${escapeHtml(data.email)}</a></td></tr>
-<tr><td style="padding:6px 0;color:#7C7569;">Telefoon</td><td style="padding:6px 0;">${escapeHtml(data.telefoon || '—')}</td></tr>
-<tr><td style="padding:6px 0;color:#7C7569;">Format</td><td style="padding:6px 0;">In persoon</td></tr>
-<tr><td style="padding:6px 0;color:#7C7569;vertical-align:top;">Focus</td><td style="padding:6px 0;">${escapeHtml(focusList)}</td></tr>
+  // Email-safe brand fonts (Instrument Serif / Geist / JetBrains Mono have no web-safe fallback in mail clients)
+  const fontDisplay = `Georgia, 'Times New Roman', Times, serif`;
+  const fontBody = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`;
+  const fontMono = `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace`;
+
+  // V4U brand tokens
+  const bone = '#F6F1E8';
+  const ink = '#0E1014';
+  const sage = '#3F5E50';
+  const tangerine = '#E8763C';
+  const muted = '#7C7569';
+  const body = '#3A3631';
+  const cream = '#E6DFD2';
+  const creamSoft = '#EFE8DA';
+
+  const eyebrowStyle = `font-family:${fontMono};font-size:11px;letter-spacing:0.18em;color:${muted};text-transform:uppercase;margin:0;`;
+  const labelCell = `padding:8px 16px 8px 0;font-family:${fontMono};font-size:11px;letter-spacing:0.14em;color:${muted};text-transform:uppercase;vertical-align:top;width:96px;white-space:nowrap;`;
+  const valueCell = `padding:8px 0;font-family:${fontBody};font-size:15px;color:${ink};line-height:1.5;vertical-align:top;`;
+  const sectionEyebrow = `${eyebrowStyle}margin:0 0 8px;color:${sage};`;
+  const sectionBody = `font-family:${fontBody};font-size:15px;color:${body};line-height:1.65;margin:0 0 24px;white-space:pre-wrap;`;
+  const ruleStyle = `border:none;border-top:1px solid ${cream};margin:28px 0;`;
+
+  const html = `<!doctype html>
+<html lang="nl">
+<head><meta charset="utf-8"><title>${escapeHtml(subject)}</title></head>
+<body style="margin:0;padding:0;background:${bone};font-family:${fontBody};color:${ink};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${bone};padding:32px 16px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid ${cream};border-radius:14px;overflow:hidden;">
+
+<!-- Brand header -->
+<tr><td style="padding:24px 36px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="font-family:${fontDisplay};font-size:24px;color:${sage};letter-spacing:0.02em;line-height:1;">
+<span style="display:inline-block;width:4px;height:22px;background:${tangerine};vertical-align:middle;margin-right:12px;"></span>V4U
+</td>
+<td align="right" style="${eyebrowStyle}">${escapeHtml(datum)}</td>
+</tr>
 </table>
-<hr style="border:none;border-top:1px solid #E6DFD2;margin:24px 0;" />
-<p style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:0.15em;color:#7C7569;margin:0 0 6px;">HUIDIGE SITUATIE</p>
-<p style="margin:0 0 20px;white-space:pre-wrap;">${escapeHtml(data.situatie)}</p>
-<p style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:0.15em;color:#7C7569;margin:0 0 6px;">DOEL</p>
-<p style="margin:0 0 20px;white-space:pre-wrap;">${escapeHtml(data.doel)}</p>
-${data.bericht ? `<p style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:0.15em;color:#7C7569;margin:0 0 6px;">EXTRA BERICHT</p><p style="margin:0 0 20px;white-space:pre-wrap;">${escapeHtml(data.bericht)}</p>` : ''}
-<hr style="border:none;border-top:1px solid #E6DFD2;margin:24px 0;" />
-<p style="font-size:12px;color:#7C7569;margin:0;">Verzonden via vforunity.be coaching-intake.</p>
-</div></body></html>`;
+</td></tr>
+
+<tr><td style="padding:0 36px;"><hr style="${ruleStyle}margin:18px 0 24px;"/></td></tr>
+
+<!-- Title -->
+<tr><td style="padding:0 36px;">
+<p style="${eyebrowStyle}margin:0 0 10px;">Coaching · Intake</p>
+<h1 style="font-family:${fontDisplay};font-weight:400;font-size:30px;line-height:1.2;color:${ink};margin:0 0 4px;">Nieuwe aanvraag</h1>
+<p style="font-family:${fontDisplay};font-style:italic;font-size:22px;color:${sage};margin:0 0 28px;line-height:1.3;">${escapeHtml(data.naam)}</p>
+</td></tr>
+
+<!-- Contact data -->
+<tr><td style="padding:0 36px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+<tr><td style="${labelCell}">Naam</td><td style="${valueCell}">${escapeHtml(data.naam)}</td></tr>
+<tr><td style="${labelCell}">E-mail</td><td style="${valueCell}"><a href="mailto:${escapeHtml(data.email)}" style="color:${sage};text-decoration:underline;">${escapeHtml(data.email)}</a></td></tr>
+<tr><td style="${labelCell}">Telefoon</td><td style="${valueCell}">${data.telefoon ? `<a href="tel:${escapeHtml(data.telefoon.replace(/\s+/g, ''))}" style="color:${ink};text-decoration:none;">${escapeHtml(data.telefoon)}</a>` : '—'}</td></tr>
+<tr><td style="${labelCell}">Format</td><td style="${valueCell}">In persoon</td></tr>
+<tr><td style="${labelCell}">Focus</td><td style="${valueCell}">${escapeHtml(focusList)}</td></tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:0 36px;"><hr style="${ruleStyle}"/></td></tr>
+
+<!-- Long-form fields -->
+<tr><td style="padding:0 36px;">
+<p style="${sectionEyebrow}">Huidige situatie</p>
+<p style="${sectionBody}">${escapeHtml(data.situatie)}</p>
+<p style="${sectionEyebrow}">Doel</p>
+<p style="${sectionBody}">${escapeHtml(data.doel)}</p>
+${data.bericht ? `<p style="${sectionEyebrow}">Extra bericht</p><p style="${sectionBody}">${escapeHtml(data.bericht)}</p>` : ''}
+</td></tr>
+
+<!-- Reply callout -->
+<tr><td style="padding:0 36px 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${creamSoft};border-radius:10px;">
+<tr><td style="padding:16px 20px;">
+<p style="${eyebrowStyle}margin:0 0 6px;color:${sage};">Antwoord</p>
+<p style="font-family:${fontBody};font-size:14px;color:${body};line-height:1.55;margin:0;">Beantwoord deze mail rechtstreeks om <strong style="color:${ink};">${escapeHtml(data.naam)}</strong> te bereiken via <a href="mailto:${escapeHtml(data.email)}" style="color:${sage};">${escapeHtml(data.email)}</a>.</p>
+</td></tr>
+</table>
+</td></tr>
+
+<!-- Footer -->
+<tr><td style="background:${bone};padding:18px 36px;border-top:1px solid ${cream};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="font-family:${fontDisplay};font-size:13px;color:${sage};letter-spacing:0.04em;">V4U <span style="color:${cream};margin:0 6px;">·</span> <span style="font-family:${fontBody};font-size:11px;color:${muted};letter-spacing:0.06em;">V for Unity — vforunity.be</span></td>
+<td align="right" style="font-family:${fontMono};font-size:10px;letter-spacing:0.14em;color:${muted};text-transform:uppercase;">Coaching · Intake</td>
+</tr>
+</table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body></html>`;
 
   return { subject, html, text };
 }
