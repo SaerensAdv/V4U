@@ -1,19 +1,21 @@
 import {
   Brain,
   ShoppingBag,
-  Users,
+  UsersThree,
   Handshake,
-  Calendar,
-  Compass,
-  FlaskConical,
-  Wheat,
+  CalendarHeart,
+  Toolbox,
+  Flask,
+  Barbell,
   Leaf,
-  Apple,
+  BowlFood,
   BookOpen,
-  Heart,
-  Award,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+  Sparkle,
+  MedalMilitary,
+} from '@phosphor-icons/react/dist/ssr';
+import type { Icon } from '@phosphor-icons/react';
+
+export type V4UIcon = Icon;
 
 export type NavItem = { label: string; live?: boolean; tip?: string };
 export const navItems: NavItem[] = [
@@ -25,24 +27,24 @@ export const navItems: NavItem[] = [
   { label: 'Tools & Extra', tip: 'Binnenkort beschikbaar' },
 ];
 
-export type EcoCard = { num: string; icon: LucideIcon; title: string; body: string; tag: string };
+export type EcoCard = { num: string; icon: V4UIcon; title: string; body: string; tag: string };
 export const ecoCards: EcoCard[] = [
   { num: '01', icon: Brain, title: 'Lifestyle Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
   { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s — geselecteerd, niet vergaard.', tag: 'Q3 2026' },
-  { num: '03', icon: Users, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf, samen voordeliger.', tag: 'Q3 2026' },
+  { num: '03', icon: UsersThree, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf, samen voordeliger.', tag: 'Q3 2026' },
   { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Eén weefsel, meer bereik.', tag: 'Q4 2026' },
-  { num: '05', icon: Calendar, title: 'Events & Catering', body: 'Seminars, retreats en eigen traiteur (KBO) voor wie samen wil komen.', tag: '2027' },
-  { num: '06', icon: Compass, title: 'Tools & Extra', body: 'Een eigen app, podcast en community-platform om de beweging te dragen.', tag: 'Later' },
+  { num: '05', icon: CalendarHeart, title: 'Events & Catering', body: 'Seminars, retreats en eigen traiteur (KBO) voor wie samen wil komen.', tag: '2027' },
+  { num: '06', icon: Toolbox, title: 'Tools & Extra', body: 'Een eigen app, podcast en community-platform om de beweging te dragen.', tag: 'Later' },
 ];
 
-export type ShopCat = { icon: LucideIcon; label: string; from: string; desc: string };
+export type ShopCat = { icon: V4UIcon; label: string; from: string; desc: string };
 export const shopCats: ShopCat[] = [
-  { icon: FlaskConical, label: 'Supplementen', from: '€19', desc: 'Klinisch onderbouwd, geen modegrillen' },
-  { icon: Wheat, label: 'Sport- & Dieetvoeding', from: '€14', desc: 'Voor wie écht traint en eet voor doelen' },
+  { icon: Flask, label: 'Supplementen', from: '€19', desc: 'Klinisch onderbouwd, geen modegrillen' },
+  { icon: Barbell, label: 'Sport- & Dieetvoeding', from: '€14', desc: 'Voor wie écht traint en eet voor doelen' },
   { icon: Leaf, label: 'Wellness & Verzorging', from: '€22', desc: 'Voor lichaam en huid — natuurlijk eerst' },
-  { icon: Apple, label: 'Voeding-bundels', from: '€29', desc: 'Wekelijkse pakketten met voedingsadvies' },
+  { icon: BowlFood, label: 'Voeding-bundels', from: '€29', desc: 'Wekelijkse pakketten met voedingsadvies' },
   { icon: BookOpen, label: 'Coaching-programma\'s', from: '€89', desc: 'Zelfstudie naast je 1-op-1 begeleiding' },
-  { icon: Heart, label: 'Mind-essentials', from: '€16', desc: 'Slaap, focus, herstel — bewezen basics' },
+  { icon: Sparkle, label: 'Mind-essentials', from: '€16', desc: 'Slaap, focus, herstel — bewezen basics' },
 ];
 
 export type CashbackStep = { num: string; title: string; body: string };
@@ -52,10 +54,10 @@ export const cashbackSteps: CashbackStep[] = [
   { num: '03', title: 'Verzilver of cash uit', body: 'Als korting bij volgende aankoop, of vanaf 5.000 punten cashback uitbetaling.' },
 ];
 
-export type PartnerRole = { icon: LucideIcon; role: string; desc: string; cta: string };
+export type PartnerRole = { icon: V4UIcon; role: string; desc: string; cta: string };
 export const partnerRoles: PartnerRole[] = [
   { icon: Handshake, role: 'Partner', desc: 'Winkels, webshops, voedingsconsulenten, yoga-studio\'s en sportcentra die de community willen bereiken.', cta: 'Word partner' },
-  { icon: Award, role: 'Consulent', desc: 'Zelfstandige coaches en specialisten die onder de V4U-vlag werken — toegang tot leden, tools en cashback-streams.', cta: 'Word consulent' },
+  { icon: MedalMilitary, role: 'Consulent', desc: 'Zelfstandige coaches en specialisten die onder de V4U-vlag werken — toegang tot leden, tools en cashback-streams.', cta: 'Word consulent' },
 ];
 
 export type EventEntry = { date: string; month: string; city: string; type: string; spots: string };

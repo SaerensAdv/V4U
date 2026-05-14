@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { cashbackSteps } from '../_lib/data';
 import { SectionHeader, Accent } from './_SectionHeader';

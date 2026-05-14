@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, MapPin, Utensils } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, ForkKnife } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { events } from '../_lib/data';
 import { SectionHeader, Accent } from './_SectionHeader';
@@ -27,7 +27,7 @@ export function PillarEvents() {
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 'clamp(16px, 1.5vw, 19px)', fontWeight: 500, marginBottom: 4 }}>{e.type}</div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: c.warm }}>
-                  <MapPin size={13} color={c.sec} /> {e.city}
+                  <MapPin size={14} color={c.sec} weight="duotone" /> {e.city}
                 </div>
               </div>
               <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.15em', color: c.sec }}>
@@ -50,7 +50,7 @@ export function PillarEvents() {
             flexWrap: 'wrap',
           }}
         >
-          <Utensils size={20} color={c.blue} />
+          <ForkKnife size={22} color={c.blue} weight="duotone" />
           <div style={{ flex: '1 1 240px', minWidth: 0 }}>
             <strong style={{ fontSize: 15 }}>Catering V4U — KBO geregistreerd.</strong>
             <span style={{ color: c.warm, fontSize: 14, marginLeft: 6 }}>

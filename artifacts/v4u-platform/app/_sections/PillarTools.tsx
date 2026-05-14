@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowRight, Compass, Mic, Users } from 'lucide-react';
+import { ArrowRight, DeviceMobile, Microphone, UsersThree } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { SectionHeader, Accent } from './_SectionHeader';
 
 const tools = [
-  { icon: Compass, title: 'V4U App', desc: 'Coaching, voortgang, voeding en cashback in één plek. Eigen iOS + Android.' },
-  { icon: Mic, title: 'V4U Podcast', desc: 'Wekelijkse gesprekken met experten — mentaal, fysiek, ondernemen, longevity.' },
-  { icon: Users, title: 'Community-platform', desc: 'Forum, groepen, accountability buddies. Geen socialmedia-modder.' },
+  { icon: DeviceMobile, title: 'V4U App', desc: 'Coaching, voortgang, voeding en cashback in één plek. Eigen iOS + Android.' },
+  { icon: Microphone, title: 'V4U Podcast', desc: 'Wekelijkse gesprekken met experten — mentaal, fysiek, ondernemen, longevity.' },
+  { icon: UsersThree, title: 'Community-platform', desc: 'Forum, groepen, accountability buddies. Geen socialmedia-modder.' },
 ];
 
 export function PillarTools() {
@@ -19,7 +19,7 @@ export function PillarTools() {
           intro="Een eigen app, podcast en community-platform om de beweging te dragen. Voor wanneer de fundering volledig staat — niet als afleiding, maar als verlenging."
           size="lg"
         />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+        <div className="v4urau-grid-3">
           {tools.map((t) => {
             const Icon = t.icon;
             return (
@@ -35,7 +35,7 @@ export function PillarTools() {
                     justifyContent: 'center',
                   }}
                 >
-                  <Icon size={20} color={c.surface} strokeWidth={1.6} />
+                  <Icon size={22} color={c.surface} weight="duotone" />
                 </div>
                 <div style={{ fontSize: 19, fontWeight: 500 }}>{t.title}</div>
                 <p style={{ fontSize: 14, color: c.warm, lineHeight: 1.55 }}>{t.desc}</p>

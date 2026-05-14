@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { partnerRoles } from '../_lib/data';
 import { SectionHeader, AccentLight } from './_SectionHeader';
@@ -43,7 +43,7 @@ export function PillarPartners() {
                     justifyContent: 'center',
                   }}
                 >
-                  <Icon size={22} color={c.surface} strokeWidth={1.7} />
+                  <Icon size={24} color={c.surface} weight="duotone" />
                 </div>
                 <div className="v4urau-display" style={{ fontSize: 32 }}>{r.role}</div>
                 <p style={{ fontSize: 15, lineHeight: 1.6, color: c.bone + 'BB', flex: 1 }}>{r.desc}</p>

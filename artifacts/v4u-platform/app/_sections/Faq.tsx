@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
+import { Plus } from '@phosphor-icons/react/dist/ssr';
 import { c } from '../_lib/tokens';
 import { faqItems } from '../_lib/data';
 import { SectionHeader, Accent } from './_SectionHeader';

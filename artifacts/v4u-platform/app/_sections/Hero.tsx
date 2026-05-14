@@ -2,24 +2,24 @@ import React from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  CircleDot,
+  Circle,
   Brain,
   ShoppingBag,
-  Users,
+  UsersThree,
   Handshake,
-  Calendar,
-  Compass,
-} from 'lucide-react';
+  CalendarHeart,
+  Toolbox,
+} from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 
 const EcoRing = () => {
   const pillars = [
     { label: 'COACHING', icon: Brain },
     { label: 'SHOP', icon: ShoppingBag },
-    { label: 'MEMBERS', icon: Users },
+    { label: 'MEMBERS', icon: UsersThree },
     { label: 'PARTNERS', icon: Handshake },
-    { label: 'EVENTS', icon: Calendar },
-    { label: 'TOOLS', icon: Compass },
+    { label: 'EVENTS', icon: CalendarHeart },
+    { label: 'TOOLS', icon: Toolbox },
   ];
   const R = 158;
   const cx = 220;
@@ -106,7 +106,7 @@ const EcoRing = () => {
               boxShadow: '0 2px 10px rgba(11, 26, 46, 0.08)',
             }}
           >
-            <Icon size={12} color={c.blue} strokeWidth={1.8} />
+            <Icon size={14} color={c.blue} weight="duotone" />
             {p.label}
           </div>
         );
@@ -127,7 +127,7 @@ export function Hero() {
       <div className="v4urau-hero-grid">
         <div>
           <div className="v4urau-pill" style={{ marginBottom: 28, maxWidth: '100%' }}>
-            <CircleDot size={12} color={c.blue} />{' '}
+            <Circle size={10} color={c.blue} weight="fill" />{' '}
             <span className="v4urau-mono v4urau-pill-text" style={{ letterSpacing: '0.18em', color: c.warm }}>
               VFORUNITY.BE<span className="v4urau-pill-text-long"> · EEN PLATFORM IN OPBOUW</span> · 6 PIJLERS
             </span>

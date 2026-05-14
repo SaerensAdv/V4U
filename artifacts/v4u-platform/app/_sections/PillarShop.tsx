@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { shopCats } from '../_lib/data';
 import { SectionHeader, AccentLight } from './_SectionHeader';
@@ -28,7 +28,7 @@ export function PillarShop() {
             return (
               <div key={p.label} className="v4urau-shop-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <Icon size={22} color={c.blueTint} strokeWidth={1.6} />
+                  <Icon size={24} color={c.blueTint} weight="duotone" />
                   <div className="v4urau-mono" style={{ fontSize: 11, color: c.secMuted }}>vanaf {p.from}</div>
                 </div>
                 <div className="v4urau-display" style={{ fontSize: 26 }}>{p.label}</div>

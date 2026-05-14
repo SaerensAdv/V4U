@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
 import { c } from '../_lib/tokens';
 import { ecoCards } from '../_lib/data';
 import { SectionHeader, Accent } from './_SectionHeader';
@@ -23,7 +23,7 @@ export function Ecosystem() {
               <div key={card.num} className="v4urau-card" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div style={{ width: 44, height: 44, borderRadius: 12, background: c.ink, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon size={20} color={c.bone} strokeWidth={1.6} />
+                    <Icon size={22} color={c.bone} weight="duotone" />
                   </div>
                   <div className="v4urau-mono" style={{ fontSize: 11, color: c.sec, letterSpacing: '0.15em' }}>{card.num}</div>
                 </div>

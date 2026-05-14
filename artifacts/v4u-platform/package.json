@@ -9,8 +9,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "framer-motion": "catalog:",
-    "lucide-react": "catalog:",
     "next": "^16.0.0",
     "react": "catalog:",
     "react-dom": "catalog:"

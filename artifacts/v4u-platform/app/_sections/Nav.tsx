@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, List, X } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { navItems, type NavItem } from '../_lib/data';
 
@@ -129,7 +129,7 @@ export function Nav() {
               }
             }}
           >
-            {open ? <X size={18} strokeWidth={1.8} /> : <Menu size={18} strokeWidth={1.8} />}
+            {open ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
           </label>
         </div>
         <a
@@ -166,7 +166,7 @@ export function Nav() {
             tabIndex={0}
             aria-label="Sluit menu"
           >
-            <X size={18} strokeWidth={1.8} />
+            <X size={20} weight="bold" />
           </label>
         </div>
         {navItems.map((it) =>

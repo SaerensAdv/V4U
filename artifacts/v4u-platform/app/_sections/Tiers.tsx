@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from '@phosphor-icons/react/dist/ssr';
 import { c, BEVESTIGING_URL } from '../_lib/tokens';
 import { tiers } from '../_lib/data';
 import { SectionHeader, Accent } from './_SectionHeader';
@@ -68,7 +68,7 @@ export function Tiers() {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
                 {t.features.map((f) => (
                   <li key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14 }}>
-                    <Check size={16} color={t.featured ? c.blueTint : c.blue} style={{ flexShrink: 0, marginTop: 2 }} />
+                    <Check size={16} color={t.featured ? c.blueTint : c.blue} weight="bold" style={{ flexShrink: 0, marginTop: 2 }} />
                     <span>{f}</span>
                   </li>
                 ))}
