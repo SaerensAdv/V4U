@@ -123,6 +123,10 @@ Modaal coaching-intake-formulier op de homepage, geopend vanaf de "Plan een kenn
 
 Deps toegevoegd aan v4u-platform: `@replit/connectors-sdk` + `zod`. `BEVESTIGING_URL = '#'` blijft als placeholder voor de overige CTA's ("Word lid", etc.) tot membership-flow er is.
 
+### Next.js cross-origin dev fix (mei 2026)
+
+`next.config.mjs` `allowedDevOrigins` accepteerde alleen `*.replit.dev` (matcht single-segment). Replit dev-domeinen zijn multi-segment (`<id>-00-<id>.<region>.replit.dev`) → Next blokkeerde alle `/_next/*` resources cross-origin → **geen client hydration** → modals/clicks deden niets. Fix: `process.env.REPLIT_DOMAINS` (csv) injecteren in `allowedDevOrigins` plus `*.<region>.replit.dev` patronen voor alle Replit-clusters (riker/picard/kirk/janeway/sisko/archer). Dit raakt alleen dev — productie loopt via `next start`.
+
 ### SEO files (mei 2026 — LIVE)
 
 - `app/sitemap.ts` — Next.js conventie, één entry naar `https://vforunity.be` (priority 1.0, weekly).
