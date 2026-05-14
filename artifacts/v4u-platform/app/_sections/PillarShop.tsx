@@ -17,10 +17,8 @@ export function PillarShop() {
         />
 
         <div
+          className="v4urau-grid-3 v4urau-grid-3-tight"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: 1,
             background: 'rgba(244, 241, 234, 0.18)',
             border: `1px solid rgba(244, 241, 234, 0.18)`,
           }}

@@ -22,7 +22,7 @@ export function PillarCoaching() {
           intro="Persoonlijke begeleiding op alle vlakken die elkaar beïnvloeden — voor particulieren én ondernemers."
           size="lg"
         />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+        <div className="v4urau-grid-3">
           {pillars.map((p) => {
             const Icon = p.icon;
             return (

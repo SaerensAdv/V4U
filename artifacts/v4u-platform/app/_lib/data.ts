@@ -116,5 +116,5 @@ export const footerCols: FooterCol[] = [
   { title: 'Platform', links: ['Lifestyle Coaching', 'Shop', 'Members/Affiliates', 'Partners', 'Events', 'Tools & Extra'] },
   { title: 'Filosofie', links: ['V · 4 · Unity', 'Founder-verhaal', 'Roadmap', 'Manifest'] },
   { title: 'Word lid', links: ['Vrij account', 'Member', 'Inner Circle', 'Partner worden', 'Consulent worden'] },
-  { title: 'Contact', links: ['hello@vforunity.be', 'KBO 0XXX.XXX.XXX', 'België & Nederland'] },
+  { title: 'Contact', links: ['info@vforunity.be', 'BTW BE0642.360.526', 'België & Nederland'] },
 ];
