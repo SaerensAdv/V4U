@@ -20,7 +20,7 @@ export function CoachingIntakeButton({
     >
       {children ?? (
         <>
-          Plan een kennismaking <ArrowRight size={16} />
+          Vraag een persoonlijke intake aan <ArrowRight size={16} />
         </>
       )}
     </button>

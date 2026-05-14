@@ -118,7 +118,7 @@ export function Nav() {
           <div className="v4urau-ed-side v4urau-ed-side-left">{navLeft.map(renderNavLink)}</div>
           <a href="/" className="v4urau-ed-mast" aria-label="V4U — V for Unity">
             <img src="/v4u-logo.png" alt="V4U" width={140} height={36} />
-            <span className="v4urau-ed-mast-tag">V · 4 · Unity</span>
+            <span className="v4urau-ed-mast-tag">longevity lifestyle</span>
           </a>
           <div className="v4urau-ed-side v4urau-ed-side-right">{navRight.map(renderNavLink)}</div>
           <label

@@ -2,9 +2,9 @@ import React from 'react';
 import { c } from '../_lib/tokens';
 
 const rows = [
-  { k: 'V', meaning: 'Verweven · Victory · Vigilance · Veritas', body: 'De vier waarden waar het platform op rust. Eerlijkheid eerst, daarna pas de vorm.' },
-  { k: '4', meaning: 'Stabiliteit · Structuur · Discipline · Aarding', body: 'Het cijfer dat in astrologie en tarot voor solide fundament staat. Geen quick fixes — een huis dat blijft staan.' },
-  { k: 'Unity', meaning: 'Eendracht · Samen sterker · Tegen inflatie', body: 'Een netwerk dat samen koopt, samen leert, samen de prijs van gezond leven omlaag drukt.' },
+  { k: 'V', meaning: 'Veritas · Verbondenheid · Vertrouwen · Verantwoordelijkheid', body: 'De vier waarden waar het platform op rust: waarheid en oorzaak, eerlijkheid en respect — voor wie we zijn, wat we doen en met wie we werken.' },
+  { k: '4', meaning: 'Stabiliteit · Structuur · Discipline · Aarding', body: 'Het cijfer dat in astrologie en tarot voor een solide fundament staat. Geen quick fixes — een huis dat blijft staan, ook als het stormt.' },
+  { k: 'Unity', meaning: 'Eendracht · Samen sterker · Voor de lange duur', body: 'Een netwerk dat samen leert, samen kiest en samen bouwt aan een gezonde lifestyle — over meerdere generaties heen.' },
 ];
 
 export function Filosofie() {

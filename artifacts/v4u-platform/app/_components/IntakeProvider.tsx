@@ -232,7 +232,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                     COACHING · INTAKE — STAP {step} / {TOTAL_STEPS}
                   </p>
                   <h2 id={titleId} className="v4urau-modal-title">
-                    Plan een kennismaking
+                    Vraag een persoonlijke intake aan
                   </h2>
                   <div className="v4urau-modal-steps" role="list" aria-label="Voortgang">
                     {([1, 2, 3] as Step[]).map((s) => (
@@ -257,8 +257,8 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                   {step === 1 && (
                     <>
                       <p className="v4urau-modal-intro">
-                        Hoe kunnen we je bereiken? We nemen contact op voor een vrijblijvend, persoonlijk
-                        kennismakingsgesprek.
+                        Hoe kunnen we je bereiken? De intake is een persoonlijk en betaald gesprek in Vlaanderen.
+                        We bevestigen tarief, locatie en mogelijke data in onze reactie — geen verrassingen.
                       </p>
                       <div className="v4urau-field-row">
                         <Field label="Naam *" error={errors.naam} htmlFor="intake-naam">
@@ -371,8 +371,8 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                           onChange={(e) => setField('consent', e.target.checked)}
                         />
                         <span>
-                          Ik ga ermee akkoord dat V4U mijn gegevens gebruikt om contact op te nemen voor een
-                          kennismakingsgesprek.
+                          Ik ga ermee akkoord dat V4U mijn gegevens gebruikt om contact op te nemen voor de
+                          persoonlijke intake.
                         </span>
                       </label>
                       {errors.consent && <p className="v4urau-error">{errors.consent}</p>}
@@ -388,7 +388,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
 
                 <footer className="v4urau-modal-footer">
                   <p className="v4urau-mono v4urau-modal-foot-note">
-                    Kennismaking gebeurt in persoon — persoonlijker en helder voor beide kanten.
+                    Persoonlijke betaalde intake · in Vlaanderen · tarief en locatie in onze reactie.
                   </p>
                   <div className="v4urau-modal-actions">
                     {step > 1 ? (

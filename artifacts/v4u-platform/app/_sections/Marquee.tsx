@@ -2,12 +2,12 @@ import React from 'react';
 import { c } from '../_lib/tokens';
 
 const words = [
-  'Verweven',
-  'Stabiel fundament',
-  'Eendracht tegen inflatie',
+  'Lifestyle & Longevity',
   'Veritas',
-  'Vigilance',
-  'Victory',
+  'Verbondenheid',
+  'Vertrouwen',
+  'Stabiel fundament',
+  'Eendracht',
 ];
 
 export function Marquee() {

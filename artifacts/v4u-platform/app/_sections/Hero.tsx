@@ -133,20 +133,27 @@ export function Hero() {
             </span>
           </div>
 
+          <div
+            className="v4urau-mono v4urau-italic"
+            style={{ fontSize: 12, letterSpacing: '0.22em', color: c.blue, marginBottom: 18, textTransform: 'uppercase' }}
+          >
+            Create your future together
+          </div>
+
           <h1
             className="v4urau-display"
             style={{ fontSize: 'clamp(40px, 6vw, 84px)', marginBottom: 28, textWrap: 'balance' as const }}
           >
-            Een lifestyle-platform voor wie de{' '}
+            Wij bouwen uw toekomst{' '}
             <span className="v4urau-italic" style={{ color: c.blue }}>
-              cyclus
-            </span>{' '}
-            wil doorbreken.
+              samen
+            </span>
+            .
           </h1>
 
           <p style={{ fontSize: 'clamp(16px, 1.5vw, 20px)', lineHeight: 1.55, color: c.warm, marginBottom: 36, maxWidth: 540 }}>
             Vforunity.be bundelt lifestyle coaching, een eigen shop, een members & affiliates-programma, partners en
-            events in één lidmaatschap. Geen losse apps, geen losse kostjes — één beweging, met je eigen tempo.
+            events in één lidmaatschap. Persoonlijke begeleiding voor lichaam en geest — gebouwd op waarheid, eerlijkheid en respect.
           </p>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 48 }}>

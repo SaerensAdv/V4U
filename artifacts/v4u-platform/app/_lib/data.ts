@@ -29,7 +29,7 @@ export const navItems: NavItem[] = [
 
 export type EcoCard = { num: string; icon: V4UIcon; title: string; body: string; tag: string };
 export const ecoCards: EcoCard[] = [
-  { num: '01', icon: Brain, title: 'Lifestyle Coaching', body: 'Mentaal, fysiek, voeding, slaap, sport. Persoonlijke begeleiding voor particulieren en ondernemers.', tag: 'Live' },
+  { num: '01', icon: Brain, title: 'Lifestyle & Longevity Coaching', body: 'Reset eerst — terug naar wie je werkelijk bent. Daarna ontdek je je echte mogelijkheden en bouwen we verder op jouw thema: loopbaan, burn-out, energie, ondernemer-balans.', tag: 'Live' },
   { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s — geselecteerd, niet vergaard.', tag: 'Q3 2026' },
   { num: '03', icon: UsersThree, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf, samen voordeliger.', tag: 'Q3 2026' },
   { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Eén weefsel, meer bereik.', tag: 'Q4 2026' },
@@ -107,8 +107,8 @@ export const tiers: Tier[] = [
 export type FaqItem = { q: string; a: string };
 export const faqItems: FaqItem[] = [
   { q: 'Is dit nu coaching of een webshop?', a: 'Het is een platform. Coaching is de eerste pijler die staat. Shop, members/affiliates, partners, events en tools & extra bouwen we publiek mee op — je krijgt vroege toegang als lid.' },
-  { q: 'Waarom de naam V4U / Vforunity.be?', a: 'V staat voor Verweven, Victory, Vigilance, Veritas. 4 voor stabiel fundament. Unity voor eendracht. Vforunity.be is het thuis van die filosofie.' },
-  { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Voor wie meer nodig heeft dan één uur per maand, en voor wie therapie niet werkte zoals het bij mij niet werkte.' },
+  { q: 'Waarom de naam V4U / Vforunity.be?', a: 'V staat voor Veritas, Verbondenheid, Vertrouwen en Verantwoordelijkheid. 4 voor een stabiel fundament. Unity voor eendracht. Vforunity.be is het thuis van die filosofie.' },
+  { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Als wij iemand niet kunnen helpen, verwijzen we eerlijk door — ook als daar voor ons niets aan verdient.' },
   { q: 'Wat als ik enkel iets wil kopen, geen lid?', a: 'Mag. De shop is straks toegankelijk voor iedereen — leden krijgen alleen voordeligere prijzen en cashback-multiplier.' },
   { q: 'Hoe word ik partner of consulent?', a: 'Vanaf Q4 2026 — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' },
 ];
@@ -133,7 +133,7 @@ export const footerCols: FooterCol[] = [
       { label: 'V · 4 · Unity' },
       { label: 'Founder-verhaal' },
       { label: 'Roadmap' },
-      { label: 'Manifest' },
+      { label: 'Lifestyle & Longevity' },
     ],
   },
   {

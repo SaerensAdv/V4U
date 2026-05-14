@@ -13,7 +13,7 @@ export function PillarMembers() {
             <SectionHeader
               eyebrow="Pijler 03 · Q3 2026"
               title={<>Members & <Accent>Affiliates</Accent>.</>}
-              intro={<>Eén lidmaatschap met ledenkortingen, Unity-cashback en het ambassador-programma. Wat je in coaching en producten stopt, krijgt iets terug. <em>Eendracht tegen inflatie.</em></>}
+              intro={<>Eén lidmaatschap met ledenkortingen, Unity-cashback en het ambassador-programma. Wat je in coaching en producten stopt, bouwt mee aan je saldo. <em>Samen sterker, voor de lange duur.</em></>}
               size="xl"
               tight
             />
