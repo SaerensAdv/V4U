@@ -14,6 +14,8 @@ body {
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: #2E5BE6 rgba(14, 16, 20, 0.06);
+  scrollbar-width: thin;
 }
 
 body {
@@ -22,6 +24,82 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  background: #F6F1E8;
+}
+
+/* ───────── Browser chrome branding ───────── */
+::selection {
+  background: #2E5BE6;
+  color: #F6F1E8;
+}
+::-moz-selection {
+  background: #2E5BE6;
+  color: #F6F1E8;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(14, 16, 20, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2E5BE6, #0A1838);
+  border-radius: 999px;
+  border: 2px solid #F6F1E8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2E5BE6;
+}
+
+/* Scroll progress bar (top-of-viewport) */
+.v4urau-scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 1000;
+  pointer-events: none;
+  background: transparent;
+}
+.v4urau-scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2E5BE6 0%, #A8C0FF 60%, #2E5BE6 100%);
+  box-shadow: 0 0 12px rgba(46, 91, 230, 0.6);
+  transition: width 0.08s linear;
+}
+
+/* Custom cursor (desktop fine-pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  .v4urau-cursor-dot,
+  .v4urau-cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform;
+  }
+  .v4urau-cursor-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: #2E5BE6;
+    transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, opacity 0.2s ease;
+  }
+  .v4urau-cursor-ring {
+    width: 28px; height: 28px; border-radius: 999px;
+    border: 1px solid rgba(46, 91, 230, 0.55);
+    transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease, opacity 0.2s ease;
+  }
+  .v4urau-cursor-dot.is-hover { width: 0; height: 0; opacity: 0; }
+  .v4urau-cursor-ring.is-hover {
+    width: 44px; height: 44px;
+    background: rgba(46, 91, 230, 0.12);
+    border-color: rgba(46, 91, 230, 0.9);
+  }
+  .v4urau-cursor-dot.is-hidden,
+  .v4urau-cursor-ring.is-hidden { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4urau-scroll-progress-bar { transition: none; }
 }
 
 img,

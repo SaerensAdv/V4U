@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { ScrollProgress } from "./_components/ScrollProgress";
+import { CustomCursor } from "./_components/CustomCursor";
 
 const consentDefaultScript = `
 window.dataLayer = window.dataLayer || [];
@@ -94,6 +96,22 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    title: "V4U",
+    capable: true,
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F1E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1838" },
+  ],
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -111,6 +129,8 @@ export default function RootLayout({
           async
           src="https://consentease.io/api/consent/uih8r0mniknm/script.js?v=1778766156963"
         />
+        <ScrollProgress />
+        <CustomCursor />
         {children}
       </body>
     </html>
