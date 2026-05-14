@@ -18,30 +18,42 @@ export default function CookiesPage() {
 
       <h2>2. Welke cookies gebruiken we?</h2>
       <p>
-        V4U streeft ernaar de website zo licht en privacyvriendelijk mogelijk te houden. In de huidige versie van vforunity.be gebruiken we{' '}
-        <strong>geen tracking-, analyse- of marketing-cookies</strong> en geen embeds van derden die zonder toestemming cookies plaatsen.
+        V4U streeft ernaar de website zo licht en privacyvriendelijk mogelijk te houden. We werken met een{' '}
+        <strong>opt-in cookiebanner</strong>: alle niet-noodzakelijke cookies (analyse, marketing, personalisatie) staan standaard <strong>uit</strong> tot je ze actief aanvaardt via de banner.
       </p>
-      <p>De enige technische opslag die kan voorkomen, is:</p>
+      <p>De volgende categorieën kunnen voorkomen:</p>
       <ul>
         <li>
-          <strong>Strikt noodzakelijke technische cookies</strong> — bijvoorbeeld voor het correct laden van de pagina, het bewaren van je sessie binnen een formulier of het functioneren van de website. Voor deze cookies is volgens de wet geen toestemming vereist.
+          <strong>Strikt noodzakelijke technische cookies</strong> — voor het correct laden van de pagina, het bewaren van je consent-keuze, het functioneren van formulieren en de website zelf. Voor deze cookies is volgens de wet geen toestemming vereist.
+        </li>
+        <li>
+          <strong>Analyse-, marketing- of personalisatie-cookies</strong> — enkel actief na uitdrukkelijke toestemming via de banner. Op dit moment is op vforunity.be nog geen analyse- of marketingplatform gekoppeld; zodra dat wel het geval is, zal het pas data verzamelen ná jouw consent.
         </li>
       </ul>
       <p>Concreet overzicht van wat momenteel op deze site kan worden opgeslagen:</p>
       <ul>
-        <li><strong>Browser-sessie-opslag</strong> — om de status van het kennismakings-formulier (geopend / gesloten / verzonden) bij te houden tijdens je bezoek. Wordt gewist zodra je het tabblad sluit.</li>
-        <li><strong>Server-logs</strong> — geen cookie, maar onze hosting bewaart standaard server-logs (IP-adres, datum/tijd, opgevraagde pagina) voor veiligheid en troubleshooting, gedurende een beperkte periode.</li>
+        <li>
+          <strong>Consent-cookie (ConsentEase)</strong> — bewaart jouw cookie-keuze zodat we die niet bij elk bezoek opnieuw moeten vragen. Strikt noodzakelijk en wordt geplaatst door onze cookie-management-dienst <a href="https://consentease.io" target="_blank" rel="noopener noreferrer">ConsentEase</a>.
+        </li>
+        <li>
+          <strong>Browser-sessie-opslag</strong> — om de status van het kennismakings-formulier (geopend / gesloten / verzonden) bij te houden tijdens je bezoek. Wordt gewist zodra je het tabblad sluit.
+        </li>
+        <li>
+          <strong>Server-logs</strong> — geen cookie, maar onze hosting bewaart standaard server-logs (IP-adres, datum/tijd, opgevraagde pagina) voor veiligheid en troubleshooting, gedurende een beperkte periode.
+        </li>
       </ul>
+
+      <h2>3. Je toestemming aanpassen</h2>
       <p>
-        Op dit moment plaatsen wij <strong>geen cookies van derden</strong> (geen Google Analytics, geen Meta-pixel, geen Hotjar of vergelijkbare tools).
+        Je kan je cookie-voorkeuren op elk moment wijzigen via de cookiebanner onderaan de pagina (heropen via het kleine cookie-icoon, of door site-data voor vforunity.be in je browser te wissen — dan verschijnt de banner opnieuw). We hanteren <a href="https://consentease.io" target="_blank" rel="noopener noreferrer">ConsentEase</a> als consent-management-platform en respecteren je keuze via Google Consent Mode v2.
       </p>
 
-      <h2>3. Cookies van derden</h2>
+      <h2>4. Cookies van derden</h2>
       <p>
-        Wanneer we in de toekomst diensten van derden integreren (bijvoorbeeld een ingebouwde video, kaart of betaalmodule), kunnen die hun eigen cookies plaatsen. We zullen dat dan duidelijk aankondigen en, waar nodig, vooraf je toestemming vragen via een cookiebanner.
+        Wanneer we in de toekomst diensten van derden integreren (bijvoorbeeld een ingebouwde video, kaart, betaalmodule of analyse-platform), kunnen die hun eigen cookies plaatsen. Die worden alleen geactiveerd nádat je daarvoor toestemming hebt gegeven via de banner.
       </p>
 
-      <h2>4. Hoe beheer je cookies?</h2>
+      <h2>5. Hoe beheer je cookies?</h2>
       <p>
         Je kan op elk moment cookies blokkeren of verwijderen via de instellingen van je browser. Hieronder de directe links naar de instructies van de meest gebruikte browsers:
       </p>
