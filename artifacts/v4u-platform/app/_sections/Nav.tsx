@@ -32,8 +32,18 @@ export function Nav() {
   // Source of truth = the checkbox itself. We mirror its state into React
   // only for icon-swap + side effects (scroll-lock, ESC, focus-trap).
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const checkboxRef = useRef<HTMLInputElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
+
+  // Toggle a `data-scrolled` flag once the user has scrolled past the top —
+  // CSS uses it to fade in the navbar background. Pure-scroll, no observer.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Sync React state from native checkbox change events (covers label clicks,
   // backdrop clicks, drawer-close clicks, and programmatic toggles).
@@ -103,7 +113,7 @@ export function Nav() {
         tabIndex={-1}
       />
 
-      <div className="v4urau-ed-row">
+      <div className="v4urau-ed-row" data-scrolled={scrolled ? 'true' : undefined}>
         <div className="v4urau-ed-grid">
           <div className="v4urau-ed-side v4urau-ed-side-left">{navLeft.map(renderNavLink)}</div>
           <a href="/" className="v4urau-ed-mast" aria-label="V4U — V for Unity">

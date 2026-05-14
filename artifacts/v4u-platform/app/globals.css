@@ -201,7 +201,8 @@ button {
 .v4urau-ed-utility-item { font-family: var(--font-mono), monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #EEF3FF; opacity: 0.85; display: inline-flex; align-items: center; gap: 3rem; }
 .v4urau-ed-utility-item span.dot { color: #A8C0FF; }
 @keyframes v4urau-ed-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.v4urau-ed-row { background: rgba(238, 243, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(46, 91, 230, 0.12); position: relative; }
+.v4urau-ed-row { background: transparent; border-bottom: 1px solid transparent; position: relative; transition: background 0.25s ease, backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease, border-color 0.25s ease; }
+.v4urau-ed-row[data-scrolled] { background: rgba(238, 243, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: rgba(46, 91, 230, 0.12); }
 .v4urau-ed-grid { max-width: 1280px; margin: 0 auto; padding: 16px 32px 16px 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-right: 160px; padding-left: 160px; }
 .v4urau-ed-cta-anchor { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); }
 .v4urau-ed-side { display: flex; gap: 26px; align-items: center; }
@@ -266,6 +267,8 @@ button {
 
 @media (max-width: 880px) {
   .v4urau-ed-utility { display: none; }
+  /* Mobile: always solid header (no transparency) regardless of scroll */
+  .v4urau-ed-row { background: rgba(238, 243, 255, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: rgba(46, 91, 230, 0.12); }
   .v4urau-ed-grid { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px !important; gap: 12px; padding-right: 20px !important; padding-left: 20px !important; }
   .v4urau-ed-side { display: none; }
   .v4urau-ed-cta-anchor { display: none; }
@@ -311,6 +314,7 @@ button {
   }
   .v4urau-btn-primary:hover,
   .v4urau-card:hover { transform: none !important; }
+  .v4urau-ed-row { transition: none !important; }
 }
 
 /* === Coaching intake modal === */
