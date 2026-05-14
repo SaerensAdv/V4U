@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
-import { X, CheckCircle, ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import { X, CheckCircle, ArrowRight, ArrowLeft } from '@phosphor-icons/react/dist/ssr';
 import { FOCUS_OPTIONS } from '../_lib/intake';
 
 type IntakeContextValue = {
@@ -41,9 +41,18 @@ const initialState: FormState = {
   consent: false,
 };
 
+type Step = 1 | 2 | 3;
+const TOTAL_STEPS = 3;
+const STEP_LABELS: Record<Step, string> = {
+  1: 'Contact',
+  2: 'Focus & situatie',
+  3: 'Doel & akkoord',
+};
+
 export function IntakeProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState<FormState>(initialState);
+  const [step, setStep] = useState<Step>(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -58,6 +67,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
     // reset after close-animation buffer
     setTimeout(() => {
       setForm(initialState);
+      setStep(1);
       setSubmitting(false);
       setSubmitted(false);
       setErrors({});
@@ -80,6 +90,20 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
       document.removeEventListener('keydown', onKey);
     };
   }, [isOpen, close]);
+
+  // Auto-focus the first field of each step (after the user navigates between steps).
+  useEffect(() => {
+    if (!isOpen) return;
+    const t = setTimeout(() => {
+      const root = dialogRef.current;
+      if (!root) return;
+      const firstField = root.querySelector<HTMLElement>(
+        'input:not([type="checkbox"]):not([type="hidden"]), textarea, select'
+      );
+      firstField?.focus();
+    }, 30);
+    return () => clearTimeout(t);
+  }, [step, isOpen]);
 
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -104,22 +128,38 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
     });
   }
 
-  function validate(): boolean {
+  function validateStep(s: Step): boolean {
     const next: Record<string, string> = {};
-    if (form.naam.trim().length < 2) next.naam = 'Vul je naam in.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Geen geldig e-mailadres.';
-    if (form.focus.length === 0) next.focus = 'Kies minstens één focusgebied.';
-    if (form.situatie.trim().length < 10) next.situatie = 'Geef wat meer context (min. 10 tekens).';
-    if (form.doel.trim().length < 10) next.doel = 'Geef wat meer context (min. 10 tekens).';
-    if (!form.consent) next.consent = 'Bevestig dat we contact mogen opnemen.';
+    if (s === 1) {
+      if (form.naam.trim().length < 2) next.naam = 'Vul je naam in.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Geen geldig e-mailadres.';
+    } else if (s === 2) {
+      if (form.focus.length === 0) next.focus = 'Kies minstens één focusgebied.';
+      if (form.situatie.trim().length < 10) next.situatie = 'Geef wat meer context (min. 10 tekens).';
+    } else if (s === 3) {
+      if (form.doel.trim().length < 10) next.doel = 'Geef wat meer context (min. 10 tekens).';
+      if (!form.consent) next.consent = 'Bevestig dat we contact mogen opnemen.';
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
+  }
+
+  function goNext() {
+    setServerError(null);
+    if (!validateStep(step)) return;
+    if (step < TOTAL_STEPS) setStep((s) => (s + 1) as Step);
+  }
+
+  function goPrev() {
+    setServerError(null);
+    setErrors({});
+    if (step > 1) setStep((s) => (s - 1) as Step);
   }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setServerError(null);
-    if (!validate()) return;
+    if (!validateStep(3)) return;
     setSubmitting(true);
     try {
       const res = await fetch('/coaching-intake', {
@@ -176,154 +216,209 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={onSubmit} noValidate>
-                <p className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.15em', color: '#7C7569', margin: 0 }}>
-                  COACHING · INTAKE
-                </p>
-                <h2 id={titleId} className="v4urau-h2-md" style={{ margin: '8px 0 8px' }}>
-                  Plan een kennismaking
-                </h2>
-                <p style={{ marginTop: 0, marginBottom: 28, color: '#4A4640', lineHeight: 1.6 }}>
-                  Vertel kort wat er speelt en waar je naartoe wil. We nemen binnen enkele werkdagen contact op voor een
-                  vrijblijvend kennismakingsgesprek.
-                </p>
-
-                <div className="v4urau-field-row">
-                  <Field label="Naam *" error={errors.naam} htmlFor="intake-naam">
-                    <input
-                      ref={firstFieldRef}
-                      id="intake-naam"
-                      type="text"
-                      autoComplete="name"
-                      value={form.naam}
-                      onChange={(e) => setField('naam', e.target.value)}
-                      className="v4urau-input"
-                      required
-                    />
-                  </Field>
-                  <Field label="E-mail *" error={errors.email} htmlFor="intake-email">
-                    <input
-                      id="intake-email"
-                      type="email"
-                      autoComplete="email"
-                      value={form.email}
-                      onChange={(e) => setField('email', e.target.value)}
-                      className="v4urau-input"
-                      required
-                    />
-                  </Field>
-                </div>
-
-                <Field label="Telefoon (optioneel)" htmlFor="intake-tel">
-                  <input
-                    id="intake-tel"
-                    type="tel"
-                    autoComplete="tel"
-                    value={form.telefoon}
-                    onChange={(e) => setField('telefoon', e.target.value)}
-                    className="v4urau-input"
-                  />
-                </Field>
-
-                <Field
-                  label="Waar wil je aan werken? (meerdere mogelijk) *"
-                  error={errors.focus}
-                  htmlFor="intake-focus"
-                >
-                  <div id="intake-focus" className="v4urau-checkgrid">
-                    {FOCUS_OPTIONS.map((opt) => {
-                      const checked = form.focus.includes(opt.value);
-                      return (
-                        <label
-                          key={opt.value}
-                          className={`v4urau-chip ${checked ? 'v4urau-chip-on' : ''}`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleFocus(opt.value)}
-                            className="v4urau-sr-only"
-                          />
-                          {opt.label}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </Field>
-
-                <Field label="Huidige situatie *" error={errors.situatie} htmlFor="intake-sit">
-                  <textarea
-                    id="intake-sit"
-                    value={form.situatie}
-                    onChange={(e) => setField('situatie', e.target.value)}
-                    className="v4urau-textarea"
-                    rows={4}
-                    placeholder="Wat speelt er nu? Wat probeer je al?"
-                    required
-                  />
-                </Field>
-
-                <Field label="Wat wil je bereiken? *" error={errors.doel} htmlFor="intake-doel">
-                  <textarea
-                    id="intake-doel"
-                    value={form.doel}
-                    onChange={(e) => setField('doel', e.target.value)}
-                    className="v4urau-textarea"
-                    rows={3}
-                    placeholder="Welke verandering zou voor jou het verschil maken?"
-                    required
-                  />
-                </Field>
-
-                <p className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.12em', color: '#7C7569', margin: '0 0 20px', textTransform: 'uppercase' }}>
-                  Kennismaking gebeurt in persoon — persoonlijker en helder voor beide kanten.
-                </p>
-
-                <Field label="Extra bericht (optioneel)" htmlFor="intake-msg">
-                  <textarea
-                    id="intake-msg"
-                    value={form.bericht}
-                    onChange={(e) => setField('bericht', e.target.value)}
-                    className="v4urau-textarea"
-                    rows={2}
-                  />
-                </Field>
-
-                <label className="v4urau-consent">
-                  <input
-                    type="checkbox"
-                    checked={form.consent}
-                    onChange={(e) => setField('consent', e.target.checked)}
-                  />
-                  <span>
-                    Ik ga ermee akkoord dat V4U mijn gegevens gebruikt om contact op te nemen voor een
-                    kennismakingsgesprek.
-                  </span>
-                </label>
-                {errors.consent && <p className="v4urau-error">{errors.consent}</p>}
-
-                {serverError && (
-                  <p className="v4urau-error" role="alert" style={{ marginTop: 16 }}>
-                    {serverError}
+              <form onSubmit={onSubmit} noValidate className="v4urau-modal-form">
+                <header className="v4urau-modal-head">
+                  <p className="v4urau-mono v4urau-modal-eyebrow">
+                    COACHING · INTAKE — STAP {step} / {TOTAL_STEPS}
                   </p>
-                )}
+                  <h2 id={titleId} className="v4urau-modal-title">
+                    Plan een kennismaking
+                  </h2>
+                  <div className="v4urau-modal-steps" role="list" aria-label="Voortgang">
+                    {([1, 2, 3] as Step[]).map((s) => (
+                      <div
+                        key={s}
+                        role="listitem"
+                        className={
+                          'v4urau-modal-step' +
+                          (s === step ? ' is-active' : '') +
+                          (s < step ? ' is-done' : '')
+                        }
+                        aria-current={s === step ? 'step' : undefined}
+                      >
+                        <span className="v4urau-modal-step-num">{s}</span>
+                        <span className="v4urau-modal-step-label">{STEP_LABELS[s]}</span>
+                      </div>
+                    ))}
+                  </div>
+                </header>
 
-                <div style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  <button
-                    type="submit"
-                    className="v4urau-btn v4urau-btn-primary"
-                    disabled={submitting}
-                  >
-                    {submitting ? 'Versturen…' : (
-                      <>
-                        Verstuur aanvraag <ArrowRight size={16} />
-                      </>
-                    )}
-                  </button>
-                  <button type="button" className="v4urau-btn v4urau-btn-ghost" onClick={close} disabled={submitting}>
-                    Annuleren
-                  </button>
+                <div className="v4urau-modal-body">
+                  {step === 1 && (
+                    <>
+                      <p className="v4urau-modal-intro">
+                        Hoe kunnen we je bereiken? We nemen contact op voor een vrijblijvend, persoonlijk
+                        kennismakingsgesprek.
+                      </p>
+                      <div className="v4urau-field-row">
+                        <Field label="Naam *" error={errors.naam} htmlFor="intake-naam">
+                          <input
+                            ref={firstFieldRef}
+                            id="intake-naam"
+                            type="text"
+                            autoComplete="name"
+                            value={form.naam}
+                            onChange={(e) => setField('naam', e.target.value)}
+                            className="v4urau-input"
+                            required
+                          />
+                        </Field>
+                        <Field label="E-mail *" error={errors.email} htmlFor="intake-email">
+                          <input
+                            id="intake-email"
+                            type="email"
+                            autoComplete="email"
+                            value={form.email}
+                            onChange={(e) => setField('email', e.target.value)}
+                            className="v4urau-input"
+                            required
+                          />
+                        </Field>
+                      </div>
+                      <Field label="Telefoon (optioneel)" htmlFor="intake-tel">
+                        <input
+                          id="intake-tel"
+                          type="tel"
+                          autoComplete="tel"
+                          value={form.telefoon}
+                          onChange={(e) => setField('telefoon', e.target.value)}
+                          className="v4urau-input"
+                        />
+                      </Field>
+                    </>
+                  )}
+
+                  {step === 2 && (
+                    <>
+                      <Field
+                        label="Waar wil je aan werken? (meerdere mogelijk) *"
+                        error={errors.focus}
+                        htmlFor="intake-focus"
+                      >
+                        <div id="intake-focus" className="v4urau-checkgrid">
+                          {FOCUS_OPTIONS.map((opt) => {
+                            const checked = form.focus.includes(opt.value);
+                            return (
+                              <label
+                                key={opt.value}
+                                className={`v4urau-chip ${checked ? 'v4urau-chip-on' : ''}`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleFocus(opt.value)}
+                                  className="v4urau-sr-only"
+                                />
+                                {opt.label}
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </Field>
+
+                      <Field label="Huidige situatie *" error={errors.situatie} htmlFor="intake-sit">
+                        <textarea
+                          id="intake-sit"
+                          value={form.situatie}
+                          onChange={(e) => setField('situatie', e.target.value)}
+                          className="v4urau-textarea"
+                          rows={4}
+                          placeholder="Wat speelt er nu? Wat probeer je al?"
+                          required
+                        />
+                      </Field>
+                    </>
+                  )}
+
+                  {step === 3 && (
+                    <>
+                      <Field label="Wat wil je bereiken? *" error={errors.doel} htmlFor="intake-doel">
+                        <textarea
+                          id="intake-doel"
+                          value={form.doel}
+                          onChange={(e) => setField('doel', e.target.value)}
+                          className="v4urau-textarea"
+                          rows={3}
+                          placeholder="Welke verandering zou voor jou het verschil maken?"
+                          required
+                        />
+                      </Field>
+
+                      <Field label="Extra bericht (optioneel)" htmlFor="intake-msg">
+                        <textarea
+                          id="intake-msg"
+                          value={form.bericht}
+                          onChange={(e) => setField('bericht', e.target.value)}
+                          className="v4urau-textarea"
+                          rows={2}
+                        />
+                      </Field>
+
+                      <label className="v4urau-consent">
+                        <input
+                          type="checkbox"
+                          checked={form.consent}
+                          onChange={(e) => setField('consent', e.target.checked)}
+                        />
+                        <span>
+                          Ik ga ermee akkoord dat V4U mijn gegevens gebruikt om contact op te nemen voor een
+                          kennismakingsgesprek.
+                        </span>
+                      </label>
+                      {errors.consent && <p className="v4urau-error">{errors.consent}</p>}
+
+                      {serverError && (
+                        <p className="v4urau-error" role="alert" style={{ marginTop: 12 }}>
+                          {serverError}
+                        </p>
+                      )}
+                    </>
+                  )}
                 </div>
+
+                <footer className="v4urau-modal-footer">
+                  <p className="v4urau-mono v4urau-modal-foot-note">
+                    Kennismaking gebeurt in persoon — persoonlijker en helder voor beide kanten.
+                  </p>
+                  <div className="v4urau-modal-actions">
+                    {step > 1 ? (
+                      <button
+                        type="button"
+                        className="v4urau-btn v4urau-btn-ghost"
+                        onClick={goPrev}
+                        disabled={submitting}
+                      >
+                        <ArrowLeft size={16} /> Vorige
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="v4urau-btn v4urau-btn-ghost"
+                        onClick={close}
+                        disabled={submitting}
+                      >
+                        Annuleren
+                      </button>
+                    )}
+                    {step < TOTAL_STEPS ? (
+                      <button type="button" className="v4urau-btn v4urau-btn-primary" onClick={goNext}>
+                        Volgende <ArrowRight size={16} />
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        className="v4urau-btn v4urau-btn-primary"
+                        disabled={submitting}
+                      >
+                        {submitting ? 'Versturen…' : (
+                          <>
+                            Verstuur aanvraag <ArrowRight size={16} />
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
+                </footer>
               </form>
             )}
           </div>

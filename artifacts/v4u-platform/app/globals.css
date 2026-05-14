@@ -322,26 +322,65 @@ button {
   position: fixed; inset: 0; z-index: 200;
   background: rgba(14, 16, 20, 0.55);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  display: flex; align-items: flex-start; justify-content: center;
-  padding: clamp(16px, 4vw, 48px);
-  overflow-y: auto;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+  overflow: hidden;
   animation: v4urau-fade-in 0.18s ease-out;
 }
 @keyframes v4urau-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .v4urau-modal {
   position: relative;
   width: 100%; max-width: 640px;
+  max-height: 100%;
+  display: flex; flex-direction: column;
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(168, 192, 255, 0.45), transparent 60%),
     radial-gradient(100% 70% at 0% 100%, rgba(46, 91, 230, 0.10), transparent 65%),
     linear-gradient(180deg, #EEF3FF 0%, #DDE7FF 100%);
   border: 1px solid rgba(46, 91, 230, 0.18);
   border-radius: 16px;
-  padding: clamp(28px, 5vw, 44px);
+  padding: clamp(20px, 3.5vw, 36px);
   box-shadow: 0 30px 60px -20px rgba(11, 26, 70, 0.45);
   font-family: var(--font-body);
   color: #0A1838;
   animation: v4urau-modal-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Wizard layout: head + body + footer fit within modal; body never scrolls. */
+.v4urau-modal-form { display: flex; flex-direction: column; gap: 18px; min-height: 0; flex: 1; }
+.v4urau-modal-head { flex: none; }
+.v4urau-modal-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+.v4urau-modal-body .v4urau-textarea { resize: none; }
+.v4urau-chip:focus-within { outline: 2px solid #2E5BE6; outline-offset: 2px; }
+.v4urau-modal-footer { flex: none; display: flex; flex-direction: column; gap: 14px; padding-top: 8px; border-top: 1px solid rgba(46, 91, 230, 0.12); }
+.v4urau-modal-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.v4urau-modal-actions .v4urau-btn-ghost { margin-right: auto; }
+.v4urau-modal-eyebrow { font-size: 11px; letter-spacing: 0.15em; color: #7C7569; margin: 0; text-transform: uppercase; }
+.v4urau-modal-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3vw, 34px); line-height: 1.1; margin: 6px 0 14px; }
+.v4urau-modal-intro { font-size: 14px; color: #4A4640; line-height: 1.55; margin: 0 0 8px; }
+.v4urau-modal-foot-note { font-size: 10.5px; letter-spacing: 0.12em; color: #7C7569; margin: 0; text-transform: uppercase; line-height: 1.4; }
+
+/* Step indicator */
+.v4urau-modal-steps { display: flex; gap: 8px; align-items: center; }
+.v4urau-modal-step { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(14, 16, 20, 0.05); color: #7C7569; font-size: 12px; transition: background 0.2s, color 0.2s; flex: 1; min-width: 0; }
+.v4urau-modal-step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(14, 16, 20, 0.12); color: #4A4640; font-family: var(--font-mono); font-size: 11px; flex: none; }
+.v4urau-modal-step-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v4urau-modal-step.is-active { background: #2E5BE6; color: #fff; }
+.v4urau-modal-step.is-active .v4urau-modal-step-num { background: rgba(255,255,255,0.25); color: #fff; }
+.v4urau-modal-step.is-done { background: rgba(46, 91, 230, 0.12); color: #2E5BE6; }
+.v4urau-modal-step.is-done .v4urau-modal-step-num { background: #2E5BE6; color: #fff; }
+@media (max-width: 520px) {
+  .v4urau-modal-step-label { display: none; }
+  .v4urau-modal-step { flex: none; padding: 6px; }
+}
+@media (max-height: 640px) {
+  .v4urau-modal { padding: 18px 22px; }
+  .v4urau-modal-title { font-size: 22px; margin: 4px 0 10px; }
+  .v4urau-modal-intro { font-size: 13px; margin-bottom: 4px; }
+  .v4urau-modal-form { gap: 12px; }
+  .v4urau-field { margin-bottom: 12px; }
+  .v4urau-textarea { min-height: 64px; }
 }
 @keyframes v4urau-modal-in {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
