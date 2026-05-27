@@ -114,6 +114,12 @@ uri = "file://attached_assets/generated_images/editorial_portrait_photograph_of_
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "9WRSZgSmsB0afC3hO9byk"
+uri = "file://attached_assets/generated_images/editorial_photograph_of_a_9054.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "5WuM9Gp2IGQw-VJ0kzDRs"
 uri = "file://docs/v4u/05-scope-of-work.md"
