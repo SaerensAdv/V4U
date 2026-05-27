@@ -10,7 +10,7 @@ export function Founder() {
         <div className="v4urau-stack-2-tight" style={{ maxWidth: 980, margin: '0 auto' }}>
           <figure style={{ aspectRatio: '4/5', borderRadius: 18, position: 'relative', overflow: 'hidden', maxWidth: 360, margin: '0 auto', width: '100%', background: c.ink }}>
             <img
-              src="/founder-geert.jpg"
+              src="/founder-geert-pointing.jpg"
               alt="Geert Verween, oprichter van V4U"
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
