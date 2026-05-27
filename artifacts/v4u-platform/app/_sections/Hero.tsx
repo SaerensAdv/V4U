@@ -58,7 +58,7 @@ const EcoRing = () => {
         </g>
 
         <g>
-          <circle cx={cx} cy={cy} r="62" fill="#F5C84B" />
+          <circle cx={cx} cy={cy} r="62" fill={c.yellow} />
           <image
             href="/v4u-badge.png"
             x={cx - 56}
@@ -106,7 +106,7 @@ const EcoRing = () => {
               boxShadow: '0 2px 10px rgba(11, 26, 46, 0.08)',
             }}
           >
-            <Icon size={14} color={c.blue} weight="duotone" />
+            <Icon size={14} color={c.yellow} weight="duotone" />
             {p.label}
           </div>
         );
@@ -127,7 +127,7 @@ export function Hero() {
       <div className="v4urau-hero-grid">
         <div>
           <div className="v4urau-pill" style={{ marginBottom: 28, maxWidth: '100%' }}>
-            <Circle size={10} color={c.blue} weight="fill" />{' '}
+            <Circle size={10} color={c.yellow} weight="fill" />{' '}
             <span className="v4urau-mono v4urau-pill-text" style={{ letterSpacing: '0.18em', color: c.warm }}>
               VFORUNITY.BE<span className="v4urau-pill-text-long"> · EEN PLATFORM IN OPBOUW</span> · 6 PIJLERS
             </span>

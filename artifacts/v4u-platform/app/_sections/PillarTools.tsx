@@ -30,13 +30,13 @@ export function PillarTools() {
                     width: 44,
                     height: 44,
                     borderRadius: 12,
-                    background: c.blue,
+                    background: c.yellow,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Icon size={22} color={c.surface} weight="duotone" />
+                  <Icon size={22} color={c.ink} weight="duotone" />
                 </div>
                 <div style={{ fontSize: 19, fontWeight: 500 }}>{t.title}</div>
                 <p style={{ fontSize: 14, color: c.warm, lineHeight: 1.55 }}>{t.desc}</p>

@@ -28,7 +28,7 @@ export function Faq() {
                 }}
               >
                 <span>{item.q}</span>
-                <Plus size={18} color={c.blue} />
+                <Plus size={18} color={c.yellow} />
               </summary>
               <p style={{ marginTop: 16, fontSize: 15, lineHeight: 1.65, color: c.warm }}>{item.a}</p>
             </details>

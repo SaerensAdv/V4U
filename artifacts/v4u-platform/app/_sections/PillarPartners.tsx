@@ -38,13 +38,13 @@ export function PillarPartners() {
                     width: 48,
                     height: 48,
                     borderRadius: 12,
-                    background: c.blue,
+                    background: c.yellow,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Icon size={24} color={c.surface} weight="duotone" />
+                  <Icon size={24} color={c.ink} weight="duotone" />
                 </div>
                 <div className="v4urau-display" style={{ fontSize: 32 }}>{r.role}</div>
                 <p style={{ fontSize: 15, lineHeight: 1.6, color: c.bone + 'BB', flex: 1 }}>{r.desc}</p>

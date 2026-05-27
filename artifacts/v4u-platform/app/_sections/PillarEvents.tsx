@@ -50,7 +50,7 @@ export function PillarEvents() {
             flexWrap: 'wrap',
           }}
         >
-          <ForkKnife size={22} color={c.blue} weight="duotone" />
+          <ForkKnife size={22} color={c.yellow} weight="duotone" />
           <div style={{ flex: '1 1 240px', minWidth: 0 }}>
             <strong style={{ fontSize: 15 }}>Catering V4U — KBO geregistreerd.</strong>
             <span style={{ color: c.warm, fontSize: 14, marginLeft: 6 }}>

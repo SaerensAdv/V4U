@@ -205,8 +205,8 @@ button {
 /* Pills, buttons, cards */
 .v4urau-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(46, 91, 230, 0.12); border-radius: 999px; font-size: 12px; background: #FFFFFF; color: #0A1838; max-width: 100%; }
 .v4urau-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 14px; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, color 0.2s, border-color 0.2s; cursor: pointer; border: 0; font-family: var(--font-body), sans-serif; text-decoration: none; min-height: 44px; }
-.v4urau-btn-primary { background: #2E5BE6; color: #FFFFFF; }
-.v4urau-btn-primary:hover { background: #1E47C7; transform: translateY(-1px); }
+.v4urau-btn-primary { background: #F5C84B; color: #0A1838; }
+.v4urau-btn-primary:hover { background: #E0B12E; transform: translateY(-1px); }
 .v4urau-btn-ghost { background: transparent; color: #0A1838; border: 1px solid rgba(11, 26, 46, 0.25); }
 .v4urau-btn-ghost:hover { background: #0A1838; color: #EEF3FF; border-color: #0A1838; }
 .v4urau-card { background: #FFFFFF; border: 1px solid rgba(67, 100, 220, 0.18); border-radius: 18px; padding: 28px; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s; }

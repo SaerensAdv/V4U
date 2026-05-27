@@ -48,7 +48,7 @@ export function PillarCoaching() {
             const Icon = p.icon;
             return (
               <div key={p.label} className="v4urau-card">
-                <Icon size={24} color={c.blue} weight="duotone" />
+                <Icon size={24} color={c.yellow} weight="duotone" />
                 <div style={{ marginTop: 16, fontSize: 17, fontWeight: 500 }}>{p.label}</div>
                 <p style={{ marginTop: 6, fontSize: 14, color: c.warm, lineHeight: 1.5 }}>{p.desc}</p>
               </div>
@@ -74,7 +74,7 @@ export function PillarCoaching() {
                   borderTop: `1px solid ${c.border}`,
                 }}
               >
-                <Icon size={20} color={c.blue} weight="duotone" />
+                <Icon size={20} color={c.yellow} weight="duotone" />
                 <div
                   className="v4urau-mono"
                   style={{ marginTop: 12, fontSize: 11, letterSpacing: '0.18em', color: c.blue, textTransform: 'uppercase' }}

@@ -8,6 +8,8 @@ export const c = {
   blue: '#2E5BE6',
   blueDeep: '#1E47C7',
   blueTint: '#A8C0FF',
+  yellow: '#F5C84B',
+  yellowDeep: '#E0B12E',
   sec: '#6E83B8',
   secMuted: '#9FAED1',
   warm: '#3A4768',
