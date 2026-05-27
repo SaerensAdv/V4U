@@ -58,7 +58,7 @@ const EcoRing = () => {
         </g>
 
         <g>
-          <circle cx={cx} cy={cy} r="62" fill={c.bone} />
+          <circle cx={cx} cy={cy} r="62" fill="#F5C84B" />
           <image
             href="/v4u-badge.png"
             x={cx - 56}
