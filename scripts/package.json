@@ -8,6 +8,7 @@
     "build-roadmap-pdf": "tsx ./src/build-roadmap-pdf.ts",
     "build-fundament-pdf": "tsx ./src/build-fundament-pdf.ts",
     "build-coaching-pdf": "tsx ./src/build-coaching-pdf.ts",
+    "build-members-concept-pdf": "tsx ./src/build-members-concept-pdf.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

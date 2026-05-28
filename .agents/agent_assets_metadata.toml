@@ -155,3 +155,9 @@ id = "Wojdb5wcPzNPKRfQCrNgr"
 uri = "file://attached_assets/V4U-Roadmap-voor-de-Klant-2026.pdf"
 type = "pdf"
 title = "99 — V4U Roadmap voor de Klant (v2)"
+
+[[outputs]]
+id = "DGlHAfeP2yfycNjd4Qql4"
+uri = "file://attached_assets/V4U-Lidmaatschap-Concept-2026.pdf"
+type = "pdf"
+title = "V4U Lidmaatschap-concept — wat zit er binnen?"

@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>V4U — Lidmaatschap Concept 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Geist', sans-serif;
+        font-size: 9pt;
+        color: #6b6f76;
+      }
+    }
+    @page :first { margin: 0; }
+    @page cover { margin: 0; }
+
+    :root {
+      --bone: #F6F1E8;
+      --bone-2: #EFE7D7;
+      --ink: #0E1014;
+      --sage: #3F5E50;
+      --tangerine: #E8763C;
+      --cobalt: #2E5BE6;
+      --sky: #A8C0FF;
+      --muted: #6b6f76;
+      --line: rgba(14,16,20,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; }
+
+    .cover {
+      page: cover;
+      width: 210mm; height: 297mm;
+      background:
+        radial-gradient(ellipse 120% 80% at 80% -10%, rgba(168,192,255,.55), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 0% 30%, rgba(232,118,60,.18), transparent 65%),
+        radial-gradient(ellipse 100% 70% at 50% 110%, rgba(46,91,230,.20), transparent 60%),
+        linear-gradient(180deg, #F6F1E8 0%, #EAF0FB 100%);
+      position: relative;
+      padding: 28mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cover-mark { font-family: 'Instrument Serif', serif; font-size: 28pt; letter-spacing: 0.02em; }
+    .cover-meta { text-align: right; line-height: 1.7; opacity: .75; }
+    .cover-main { margin-top: 0; }
+    .cover-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 18mm;
+    }
+    .cover-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 64pt;
+      line-height: .98;
+      letter-spacing: -0.015em;
+      margin: 0 0 10mm 0;
+      max-width: 165mm;
+    }
+    .cover-title em { font-style: italic; color: var(--cobalt); }
+    .cover-sub {
+      font-size: 13pt;
+      line-height: 1.5;
+      max-width: 130mm;
+      color: var(--ink);
+      opacity: .82;
+      font-family: 'Geist', sans-serif;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); opacity: .7;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
+    }
+
+    .toc { page-break-after: always; padding: 4mm 0 0 0; }
+    .toc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6mm;
+    }
+    .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42pt;
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 14mm 0;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-top: 1px solid var(--line); padding: 8mm 0 6mm 0; }
+    .toc-list li:last-child { border-bottom: 1px solid var(--line); }
+    .toc-list a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--ink); }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; color: var(--cobalt);
+      letter-spacing: .1em;
+      width: 22px;
+    }
+    .toc-list .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt;
+      line-height: 1.1;
+      flex: 1;
+      margin: 0;
+    }
+    .toc-dots { display: none; }
+    .toc-intro {
+      margin: 3mm 0 0 36px;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 145mm;
+    }
+
+    .chapter { page-break-before: always; }
+    .chapter-head { margin-bottom: 10mm; }
+    .chapter-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+    .chapter-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36pt;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin: 0 0 6mm 0;
+      max-width: 165mm;
+    }
+    .chapter-intro {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: .82;
+      margin: 0 0 5mm 0;
+      max-width: 155mm;
+    }
+    .chapter-rule { width: 18mm; height: 1.5px; background: var(--cobalt); margin-bottom: 6mm; }
+
+    .chapter-body h1, .chapter-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.15;
+      margin: 12mm 0 4mm 0;
+      letter-spacing: -.005em;
+      page-break-after: avoid;
+    }
+    .chapter-body h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 16pt;
+      margin: 8mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body h4 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sage);
+      margin: 6mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body p { margin: 0 0 3mm 0; max-width: 165mm; }
+    .chapter-body strong { font-weight: 600; color: var(--ink); }
+    .chapter-body em { font-style: italic; }
+    .chapter-body a { color: var(--cobalt); text-decoration: none; border-bottom: 1px dotted var(--cobalt); }
+
+    .chapter-body ul, .chapter-body ol { margin: 0 0 4mm 0; padding-left: 6mm; }
+    .chapter-body li { margin-bottom: 1.5mm; }
+
+    .chapter-body blockquote {
+      margin: 4mm 0; padding: 4mm 6mm;
+      background: var(--bone-2);
+      border-left: 3px solid var(--tangerine);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+    .chapter-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      background: var(--bone-2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .chapter-body pre {
+      background: var(--ink); color: var(--bone);
+      padding: 4mm; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .chapter-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .chapter-body table {
+      width: 100%; border-collapse: collapse;
+      margin: 4mm 0 6mm 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body table th {
+      text-align: left;
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sage);
+      padding: 3mm 3mm 2mm 0;
+      border-bottom: 1.5px solid var(--ink);
+      vertical-align: bottom;
+    }
+    .chapter-body table td {
+      padding: 2.5mm 3mm 2.5mm 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .chapter-body table tr:last-child td { border-bottom: 0; }
+
+    .chapter-body hr { border: 0; border-top: 1px solid var(--line); margin: 8mm 0; }
+
+    h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+  </style>
+</head>
+<body>
+  
+    <section class="cover">
+      <div class="cover-top">
+        <div class="cover-mark">V4U</div>
+        <div class="cover-meta">Voor / V for Unity<br/>Concept · ter inspiratie<br/>28 mei 2026</div>
+      </div>
+      <div class="cover-main">
+        <div class="cover-eyebrow">Concept · Editie 01</div>
+        <h1 class="cover-title">Wat zit er <em>binnen</em> een V4U-lidmaatschap?</h1>
+        <p class="cover-sub">Een concept ter inspiratie: niet welk model of welke prijs, maar wat een lid feitelijk beleeft. Zes belevingsgebieden, een leden-reis, en een uitrol in drie cirkels tegen het verzuip-gevoel.</p>
+      </div>
+      <div class="cover-bottom">
+        <div>vforunity.be</div>
+        <div class="cover-badge">Beleving · Menu · Volgorde</div>
+      </div>
+    </section>
+  
+    <section class="toc">
+      <div class="toc-eyebrow">Inhoud</div>
+      <h1 class="toc-title">Wat zit erin</h1>
+      <ul class="toc-list">
+      <li>
+        <a href="#sec-vraagstuk">
+          <span class="toc-num">00</span>
+          <span class="toc-title">Het vraagstuk: wat zit er ín een lidmaatschap?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Waarom dit een concept-document is, de herkadering van “lidmaatschap = toetreden tot een gemeenschap”, en hoe het stuk gelezen moet worden.</p>
+      </li>
+      <li>
+        <a href="#sec-belevingsgebieden">
+          <span class="toc-num">01</span>
+          <span class="toc-title">Zes belevingsgebieden</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Het volledige menu: ankerplek, content, gemeenschap, toegang, netwerk en tools — elk met concrete offerings en een inschatting van zwaarte.</p>
+      </li>
+      <li>
+        <a href="#sec-leden-reis">
+          <span class="toc-num">02</span>
+          <span class="toc-title">De leden-reis: hoe voelt een maand als lid?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Hetzelfde menu verteld als beleving — aankomen, verdiepen, verbinden, terugkijken — om de abstractie concreet te maken.</p>
+      </li>
+      <li>
+        <a href="#sec-gelaagdheid">
+          <span class="toc-num">03</span>
+          <span class="toc-title">Gelaagdheid: hoe verhoudt dit zich tot de tiers?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">De belevingsgebieden gelegd over de al gekozen Founder’s Circle / Premium-structuur, met founder-voordelen die over oprichterschap gaan — niet over korting.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-eerst">
+          <span class="toc-num">04</span>
+          <span class="toc-title">Wat eerst? Tegen het verzuip-gevoel</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Drie uitrol-cirkels — kernpakket, verdieping, ankerplek-ambitie — zodat je één complete laag tegelijk bouwt in plaats van alles ineens.</p>
+      </li>
+      <li>
+        <a href="#sec-keuzes">
+          <span class="toc-num">05</span>
+          <span class="toc-title">Keuzes voor jou</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vijf richtinggevende vragen om op te reageren, plus hoe we vanaf hier verder gaan. Geen huiswerk — vertrekpunten.</p>
+      </li></ul>
+    </section>
+  
+    <section class="chapter" id="sec-vraagstuk">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 00 — V4U Lidmaatschap-concept</div>
+        <h1 class="chapter-title">Het vraagstuk: wat zit er ín een lidmaatschap?</h1>
+        <p class="chapter-intro">Waarom dit een concept-document is, de herkadering van “lidmaatschap = toetreden tot een gemeenschap”, en hoe het stuk gelezen moet worden.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Dit is een concept-document, geen specificatie.</strong> Het doel is inspiratie: een rijk maar geordend beeld van wat een V4U-lidmaatschap zou <em>kunnen</em> bevatten, zodat jij — de klant — kunt reageren, schrappen en kiezen. Niets hierin is vastgelegd.</p>
+<hr>
+<h2>De vraag waar je nu mee zit</h2>
+<blockquote>
+<p><em>&quot;Wat moet ik allemaal aanbieden binnen deze lidmaatschappen?&quot;</em></p>
+</blockquote>
+<p>Dat is de juiste vraag, en het is een lastige. Het eerdere lidmaatschaps-rapport (kit-doc 03) beantwoordde een <strong>andere</strong> vraag: welk model, welke prijs, welke cashback-mechaniek. Dat staat los van wat een lid feitelijk <em>beleeft</em> als hij inlogt. Dit document gaat puur over die belevingslaag — de inhoud van het community-achtige platform.</p>
+<hr>
+<h2>De valkuil: een lidmaatschap als kortingskaart</h2>
+<p>De meest voorkomende fout bij lifestyle-platforms is het lidmaatschap volstoppen met perks: korting hier, voorrang daar, een gratis dit. Het resultaat voelt als een klantenkaart van een supermarkt — transactioneel, vervangbaar, en moeilijk om je echt verbonden bij te voelen.</p>
+<p>V4U heeft een sterkere kaart in handen. De naam zegt het al: <strong>V for Unity</strong>. Het lidmaatschap is geen abonnement op kortingen, maar een <strong>toetreding tot een gemeenschap rond bewust leven</strong>. Dat onderscheid bepaalt álles wat er binnen zit.</p>
+<blockquote>
+<p>Een lid betaalt niet voor toegang tot producten. Een lid betaalt om érgens bij te horen — een plek, een groep mensen, een manier van leven.</p>
+</blockquote>
+<hr>
+<h2>De herkadering die dit document hanteert</h2>
+<p>Daarom wordt elk mogelijk onderdeel hieronder getoetst aan één vraag:</p>
+<p><strong>&quot;Maakt dit het gevoel van toetreden tot een gemeenschap sterker — of is het gewoon een korting met een strik erom?&quot;</strong></p>
+<p>Onderdelen die alleen transactioneel zijn (puur korting) horen thuis in de cashback-mechaniek, niet in de beleving. Onderdelen die <em>verbinding, groei en identiteit</em> voeden, vormen de kern van het lidmaatschap.</p>
+<hr>
+<h2>Hoe dit document is opgebouwd</h2>
+<table>
+<thead>
+<tr>
+<th>Hoofdstuk</th>
+<th>Wat je erin vindt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>01 — Zes belevingsgebieden</strong></td>
+<td>Het volledige menu: alles wat een V4U-lidmaatschap zou kunnen bevatten, gegroepeerd in zes herkenbare gebieden. Dit is de inspiratie-laag — bedoeld om uit te kiezen, niet om alles te bouwen.</td>
+</tr>
+<tr>
+<td><strong>02 — De leden-reis</strong></td>
+<td>Hetzelfde menu, maar dan verteld als beleving: hoe voelt een maand als V4U-lid? Maakt de abstractie concreet.</td>
+</tr>
+<tr>
+<td><strong>03 — Gelaagdheid</strong></td>
+<td>Hoe de onderdelen zich verhouden tot de al gekozen tiers (Founder&#39;s Circle vs Premium).</td>
+</tr>
+<tr>
+<td><strong>04 — Wat eerst?</strong></td>
+<td>De belangrijkste sectie tegen het verzuip-gevoel: een minimaal kernpakket voor de launch, en wat gefaseerd later komt.</td>
+</tr>
+<tr>
+<td><strong>05 — Keuzes voor jou</strong></td>
+<td>Open vragen om op te reageren — geen huiswerk, wel richtingaanwijzers.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Wat dit document <strong>niet</strong> is</h2>
+<ul>
+<li>Geen prijszetting (zie kit-doc 03).</li>
+<li>Geen technische bouwspecificatie.</li>
+<li>Geen definitieve feature-lijst. Het is een <strong>gespreksstuk</strong> — een vertrekpunt om samen scherp te krijgen welke beleving bij V4U past.</li>
+</ul>
+<p>Lees het als een brainstorm op papier. De beste uitkomst is dat je bij de helft denkt <em>&quot;dit wel, dit niet, en dit had ik zelf nog niet bedacht.&quot;</em></p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-belevingsgebieden">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 01 — V4U Lidmaatschap-concept</div>
+        <h1 class="chapter-title">Zes belevingsgebieden</h1>
+        <p class="chapter-intro">Het volledige menu: ankerplek, content, gemeenschap, toegang, netwerk en tools — elk met concrete offerings en een inschatting van zwaarte.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Dit is het volledige menu. Zes herkenbare gebieden waarin een V4U-lidmaatschap waarde kan bieden. <strong>Niet alles hoeft gebouwd te worden</strong> — zie het als een buffet waar je een coherent bord van samenstelt. Per onderdeel staat een korte inschatting van zwaarte (hoe veel werk om te leveren) zodat je gevoel krijgt voor wat haalbaar is.</p>
+<blockquote>
+<p>Legenda zwaarte: 🟢 licht (content/instelling) · 🟡 gemiddeld (terugkerend werk) · 🔴 zwaar (techniek of fysiek)</p>
+</blockquote>
+<hr>
+<h2>Gebied 1 — De ankerplek (je digitale thuisbasis)</h2>
+<p><em>Het eerste wat een lid ziet na inloggen. Geen winkel, maar een thuis.</em></p>
+<ul>
+<li><strong>Persoonlijk ledendashboard</strong> — welkom op naam, je leefstijl-focus, je actieve traject, je cashback-saldo in één rustig overzicht. 🟡</li>
+<li><strong>Je leefstijl-profiel</strong> — de uitkomst van je intake bewaard en zichtbaar: waar sta je, waar wil je heen. Wordt rijker naarmate je V4U gebruikt. 🟡</li>
+<li><strong>Voortgangsoverzicht</strong> — sessies gevolgd, challenges voltooid, mijlpalen. Geen punten-gamificatie, wel een rustige spiegel. 🟡</li>
+<li><strong>Founders-erkenning</strong> — &quot;Founder sinds 2026&quot;-merkteken voor het oprichters-cohort. 🟢</li>
+</ul>
+<p><strong>Waarom dit telt</strong>: een lid dat inlogt en zichzélf ziet (niet een productcatalogus) voelt eigenaarschap. Dit is de ruggengraat van het &quot;thuis&quot;-gevoel.</p>
+<hr>
+<h2>Gebied 2 — Content &amp; kennis (het magazine en de kennisbank)</h2>
+<p><em>De redactionele ziel van V4U, alleen volledig toegankelijk voor leden.</em></p>
+<ul>
+<li><strong>Maandelijks digitaal magazine</strong> — editorial verhalen over bewust leven, in de V4U-toon. Het kloppend hart van de &quot;editie&quot;-cultuur. 🟡</li>
+<li><strong>Coaching-kennisbank</strong> — artikelen, protocollen en video&#39;s per leefstijl-domein (mentaal, fysiek, voeding, slaap, beweging). Wat een coach normaal in een sessie deelt, hier als naslag. 🟡</li>
+<li><strong>Diepte-interviews</strong> — gesprekken met coaches, partners en leden over hoe zij bewust leven. 🟡</li>
+<li><strong>Audio / luister-editie</strong> — magazine en interviews ook als podcast in V4U-toon. 🟡</li>
+<li><strong>Leden-only archief</strong> — alles blijft beschikbaar; niet-leden zien een teaser. 🟢</li>
+</ul>
+<p><strong>Waarom dit telt</strong>: content is wat een lid <em>tussen</em> aankopen en sessies door bindt. Het is de goedkoopste manier om wekelijks waarde te leveren zonder fysieke levering.</p>
+<hr>
+<h2>Gebied 3 — Gemeenschap &amp; verbinding (het hart van &quot;Unity&quot;)</h2>
+<p><em>Hier verdient het lidmaatschap zijn naam. Mensen, niet producten.</em></p>
+<ul>
+<li><strong>Besloten ledenruimte</strong> — een rustige, gemodereerde community (per leefstijl-domein of per regio), géén chaotisch forum. Editorial-toon ook hier. 🔴</li>
+<li><strong>Maandelijkse challenges</strong> — 30-dagen-beweeg, slaap-reset, suikervrij-maand. Samen iets doen creëert verbinding. 🟡</li>
+<li><strong>Accountability-groepen / buddy-matching</strong> — kleine groepjes of duo&#39;s die elkaar op koers houden. 🟡</li>
+<li><strong>Leden-spotlights</strong> — verhalen van leden zelf, redactioneel gebracht. Maakt de gemeenschap zichtbaar. 🟢</li>
+<li><strong>Vraag-het-de-coach</strong> — periodieke open sessie (live of asynchroon) waar leden vragen stellen. 🟡</li>
+</ul>
+<p><strong>Waarom dit telt</strong>: dit is wat een kortingskaart nóóit kan bieden. Het is ook het moeilijkst goed te doen — daarom in hoofdstuk 04 bewust gefaseerd.</p>
+<hr>
+<h2>Gebied 4 — Toegang &amp; voorrang (access)</h2>
+<p><em>Lid zijn opent deuren die voor anderen dicht zijn.</em></p>
+<ul>
+<li><strong>Voorrang op de coach-agenda</strong> — leden boeken eerder dan niet-leden. 🟢</li>
+<li><strong>Gratis of voordelige intake</strong> — drempel weg om met coaching te starten. 🟢</li>
+<li><strong>Leden-events</strong> — workshops, talks, en (later) retreats, digitaal en fysiek. 🔴</li>
+<li><strong>Vroege toegang tot shop-drops</strong> — leden zien nieuwe producten eerst. 🟢</li>
+<li><strong>Members-prijzen + cashback</strong> — koppelt naar de al gekozen mechaniek (8 % shop / 5 % coaching). 🟡</li>
+</ul>
+<p><strong>Waarom dit telt</strong>: schaarste en voorrang zijn krachtige verbinders — mits ze écht zijn. Niet overdrijven; één of twee geloofwaardige voorrang-momenten zijn sterker dan tien holle.</p>
+<hr>
+<h2>Gebied 5 — Het netwerk (partners &amp; ankerplekken)</h2>
+<p><em>V4U als knooppunt van een groter ecosysteem van bewust leven.</em></p>
+<ul>
+<li><strong>Leden-only partner-deals</strong> — zorgvuldig gecureerde partners (studio&#39;s, voeding, wellness), geen kortingsbombardement. 🟡</li>
+<li><strong>Lokale ankerplekken</strong> — fysieke plekken (een café, een studio) waar leden welkom zijn of voordeel krijgen. Sluit aan bij het ankerplek-idee uit het fundament. 🔴</li>
+<li><strong>Partner-introducties</strong> — leden krijgen waarde van partners, partners krijgen toegang tot een betrokken publiek. 🟡</li>
+</ul>
+<p><strong>Waarom dit telt</strong>: dit maakt het lidmaatschap groter dan V4U zelf — het wordt een toegangspas tot een wereld. Maar het hangt af van partner-acquisitie, dus realistisch een latere fase.</p>
+<hr>
+<h2>Gebied 6 — Tools &amp; begeleiding</h2>
+<p><em>Praktische hulpmiddelen die het bewuste leven dagelijks ondersteunen.</em></p>
+<ul>
+<li><strong>Leefstijl-tools</strong> — planners, trackers, zelf-assessments per domein. 🔴</li>
+<li><strong>Persoonlijke aanbevelingen</strong> — content/producten/sessies afgestemd op je profiel. 🔴</li>
+<li><strong>Doelen &amp; rituelen</strong> — leden zetten intenties, V4U herinnert zacht (geen pushy notificaties). 🟡</li>
+<li><strong>Downloadbare gidsen</strong> — protocollen, recepten, routines als pdf. 🟢</li>
+</ul>
+<p><strong>Waarom dit telt</strong>: tools verhogen dagelijks gebruik, maar zijn techniek-zwaar. De lichte varianten (gidsen, downloadbare protocollen) leveren 80 % van de waarde voor 20 % van het werk — begin daar.</p>
+<hr>
+<h2>Het hele menu in één overzicht</h2>
+<table>
+<thead>
+<tr>
+<th>Gebied</th>
+<th>Lichtste startpunt 🟢</th>
+<th>Volgende stap 🟡</th>
+<th>Ambitie later 🔴</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Ankerplek</td>
+<td>Founders-merkteken</td>
+<td>Ledendashboard + profiel</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Content</td>
+<td>Leden-only archief</td>
+<td>Maandelijks magazine + kennisbank</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3. Gemeenschap</td>
+<td>Leden-spotlights</td>
+<td>Challenges + accountability</td>
+<td>Besloten ledenruimte</td>
+</tr>
+<tr>
+<td>4. Toegang</td>
+<td>Voorrang + vroege drops</td>
+<td>Cashback-koppeling</td>
+<td>Fysieke events</td>
+</tr>
+<tr>
+<td>5. Netwerk</td>
+<td>—</td>
+<td>Partner-deals</td>
+<td>Lokale ankerplekken</td>
+</tr>
+<tr>
+<td>6. Tools</td>
+<td>Downloadbare gidsen</td>
+<td>Doelen &amp; rituelen</td>
+<td>Tools + aanbevelingen</td>
+</tr>
+</tbody></table>
+<p>De volgende hoofdstukken maken dit concreet: eerst als beleving (02), dan als prioritering (04).</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-leden-reis">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 02 — V4U Lidmaatschap-concept</div>
+        <h1 class="chapter-title">De leden-reis: hoe voelt een maand als lid?</h1>
+        <p class="chapter-intro">Hetzelfde menu verteld als beleving — aankomen, verdiepen, verbinden, terugkijken — om de abstractie concreet te maken.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Een menu van features blijft abstract. Daarom hier hetzelfde, maar verteld als beleving. Dit is een <strong>illustratie</strong> — niet alles hieronder hoeft te bestaan bij de launch. Het laat zien hoe de losse onderdelen samen één gevoel maken.</p>
+<p>Ontmoet <em>Lien</em>, 38, net lid geworden van de V4U Founder&#39;s Circle.</p>
+<hr>
+<h2>Week 1 — Aankomen</h2>
+<p>Lien wordt lid. Geen formulier-en-klaar, maar een <strong>welkomsmoment</strong>. Ze vult een korte leefstijl-intake in: waar sta je, wat knelt, waar wil je heen. Op haar dashboard verschijnt geen winkel, maar <strong>haar eigen profiel</strong> — met een rustige samenvatting van wat ze net deelde en een merkteken: <em>Founder sinds 2026</em>.</p>
+<p>In de eerste dagen valt er een <strong>fysieke welkomsbox</strong> op de mat (voor founders). En in haar mailbox: niet een verkoopmail, maar de <strong>eerste editie van het magazine</strong>, persoonlijk ingeleid.</p>
+<blockquote>
+<p>Het gevoel: <em>ik ben ergens binnengekomen, niet iets gaan kopen.</em></p>
+</blockquote>
+<hr>
+<h2>Week 2 — Verdiepen</h2>
+<p>Lien plant haar <strong>gratis intake-gesprek</strong> met een coach (leden krijgen voorrang in de agenda). Ter voorbereiding leest ze in de <strong>kennisbank</strong> een protocol over slaap — precies het thema dat ze bij de intake aanstipte.</p>
+<p>Ze ontdekt dat er een <strong>maandelijkse challenge</strong> loopt: een slaap-reset van 30 dagen. Ze doet mee. Niet alleen — ze wordt aan een klein <strong>accountability-groepje</strong> gekoppeld van leden met hetzelfde doel.</p>
+<blockquote>
+<p>Het gevoel: <em>V4U kent mijn vraag en geeft me een volgende stap.</em></p>
+</blockquote>
+<hr>
+<h2>Week 3 — Verbinden</h2>
+<p>In de besloten <strong>ledenruimte</strong> deelt Lien hoe haar slaap-reset gaat. Een andere lid reageert; een coach pikt er een veelgestelde vraag uit voor de volgende <em>vraag-het-de-coach</em>-sessie.</p>
+<p>Ze koopt een product uit de shop — een supplement dat in haar slaap-protocol werd genoemd. In de checkout ziet ze het rustig staan: <strong>&quot;Vandaag verdiend: €3,20 V4U-tegoed.&quot;</strong> Geen punten, geen gepush. Gewoon eerlijk.</p>
+<blockquote>
+<p>Het gevoel: <em>dit is een plek met mensen, niet een webshop.</em></p>
+</blockquote>
+<hr>
+<h2>Week 4 — Terugkijken</h2>
+<p>Aan het eind van de maand sluit de <strong>magazine-mail</strong> af met een zacht overzicht: haar challenge-voortgang, haar cashback-saldo, en een teaser voor de volgende editie. Op haar dashboard ziet ze haar <strong>mijlpalen</strong> — geen scorebord, wel een spiegel.</p>
+<p>Er staat een <strong>leden-event</strong> aangekondigd: een workshop over winterritueel. Founders mogen eerst boeken.</p>
+<blockquote>
+<p>Het gevoel: <em>ik kijk uit naar volgende maand.</em> En precies dat is renewal.</p>
+</blockquote>
+<hr>
+<h2>Wat deze reis laat zien</h2>
+<p>Geen enkel onderdeel hierboven is op zichzelf spectaculair. De <strong>kracht zit in de samenhang</strong>: aankomen → verdiepen → verbinden → terugkijken, maand na maand. Dat ritme is wat een lid bindt — veel meer dan welke korting ook.</p>
+<p>Het laat ook zien dat je <strong>niet alles tegelijk nodig hebt</strong>. Lien&#39;s eerste maand draait grotendeels op: profiel, magazine, kennisbank, één challenge, voorrang en cashback. Dat is een haalbaar kernpakket — precies de afbakening in hoofdstuk 04.</p>
+<blockquote>
+<p>De vuistregel: bouw het <em>ritme</em> eerst, de <em>rijkdom</em> daarna.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-gelaagdheid">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 03 — V4U Lidmaatschap-concept</div>
+        <h1 class="chapter-title">Gelaagdheid: hoe verhoudt dit zich tot de tiers?</h1>
+        <p class="chapter-intro">De belevingsgebieden gelegd over de al gekozen Founder’s Circle / Premium-structuur, met founder-voordelen die over oprichterschap gaan — niet over korting.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>In het eerdere lidmaatschaps-rapport (kit-doc 03) is een tier-structuur gekozen. Dit hoofdstuk legt de belevingsgebieden uit hoofdstuk 01 over díe structuur — zodat duidelijk is wie wat krijgt. <strong>Consistent met de al gemaakte keuzes</strong>; hier worden geen prijzen of mechaniek herzien.</p>
+<hr>
+<h2>De al gekozen tiers (korte herhaling)</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Wanneer</th>
+<th>Prijs</th>
+<th>Kern</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Founder&#39;s Circle</strong></td>
+<td>Launch, cap 250</td>
+<td>€149/jr, levenslange prijsgarantie</td>
+<td>Oprichters-cohort</td>
+</tr>
+<tr>
+<td><strong>Premium-laag</strong></td>
+<td>Na cap (fase 3)</td>
+<td>€99/jr, open</td>
+<td>Reguliere leden</td>
+</tr>
+<tr>
+<td><em>Coöperatieve lifetime-tier</em></td>
+<td><em>Optioneel jaar 2-3</em></td>
+<td><em>€499 eenmalig</em></td>
+<td><em>Meest betrokken leden</em></td>
+</tr>
+</tbody></table>
+<p>Bron: kit-doc 03, hoofdstuk 12. <strong>Geen tier-wildgroei</strong> — drie tiers maximaal, ooit.</p>
+<hr>
+<h2>Belangrijk principe: niet stapelen op exclusiviteit</h2>
+<p>De verleiding is om elke feature te splitsen in &quot;Founder krijgt meer, Premium krijgt minder&quot;. <strong>Doe dat niet.</strong> Het maakt het aanbod verwarrend en voelt kleinzielig. Het overgrote deel van de beleving is <strong>identiek</strong> voor beide tiers — beiden zijn volwaardig lid.</p>
+<p>Het verschil zit in een handvol <strong>founder-eigen</strong> elementen die te maken hebben met <em>oprichterschap</em>, niet met <em>meer korting</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Onderdeel</th>
+<th align="center">Founder&#39;s Circle</th>
+<th align="center">Premium-laag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Alle content &amp; kennisbank</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td>Gemeenschap &amp; challenges</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td>Cashback (8 % / 5 %)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td>Voorrang coach-agenda</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td>Leden-events</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td>Partner-deals</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td><strong>Levenslange prijsgarantie</strong></td>
+<td align="center">✅</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td><strong>Founder-merkteken op profiel</strong></td>
+<td align="center">✅</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td><strong>Fysieke welkomsbox</strong></td>
+<td align="center">✅</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td><strong>Mee-beslissen over eerste partners</strong></td>
+<td align="center">✅</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td><strong>Founders-only kick-off event</strong></td>
+<td align="center">✅</td>
+<td align="center">—</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>De boodschap naar Premium-leden is nooit &quot;jij krijgt minder&quot;, maar &quot;de founders hebben dit gebouwd — sluit nu aan.&quot;</p>
+</blockquote>
+<hr>
+<h2>Waarom de founder-perks géén kortingen zijn</h2>
+<p>Let op het patroon: elk founder-voordeel gaat over <strong>status, invloed en herinnering</strong> — niet over een dikkere korting. Dat is bewust. Een founder betaalt méér (€149 vs €99) en krijgt in ruil <em>betekenis</em>, niet <em>meer geld terug</em>. Dat houdt het model eerlijk en de brand premium.</p>
+<p>Als je later twijfelt of een nieuw founder-voordeel klopt, stel deze vraag: <em>&quot;Gaat dit over oprichterschap, of over geld?&quot;</em> Hoort het bij geld → niet doen.</p>
+<hr>
+<h2>De coöperatieve lifetime-tier (later, optioneel)</h2>
+<p>Mocht de €499-lifetime-tier er ooit komen (jaar 2-3), dan past die in ditzelfde principe: het extra is <strong>permanentie en diepe verbondenheid</strong>, niet een grotere korting. Denk aan een naamvermelding op een fysieke ankerplek, of een levenslange stem in de richting van V4U. Niet urgent — staat hier alleen voor de volledigheid.</p>
+<hr>
+<h2>Samengevat</h2>
+<ul>
+<li><strong>De beleving is grotendeels gelijk</strong> voor alle leden — dat houdt het simpel en waardig.</li>
+<li><strong>Founder-voordelen draaien om oprichterschap</strong>, niet om korting.</li>
+<li><strong>Geen feature-versplintering</strong> per tier; dat ondermijnt zowel duidelijkheid als brand.</li>
+</ul>
+<p>Hiermee is de &quot;wie krijgt wat&quot;-vraag beantwoord zonder de eerder gemaakte prijskeuzes aan te raken. De volgende vraag — <em>wat bouw je eerst?</em> — is de belangrijkste, en die behandelt hoofdstuk 04.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-eerst">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 04 — V4U Lidmaatschap-concept</div>
+        <h1 class="chapter-title">Wat eerst? Tegen het verzuip-gevoel</h1>
+        <p class="chapter-intro">Drie uitrol-cirkels — kernpakket, verdieping, ankerplek-ambitie — zodat je één complete laag tegelijk bouwt in plaats van alles ineens.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Dit is de belangrijkste sectie. Het menu in hoofdstuk 01 is rijk — en juist daarin schuilt het gevaar: alles tegelijk willen bouwen en vastlopen. De oplossing is niet <em>minder ambitie</em>, maar <strong>volgorde</strong>.</p>
+<blockquote>
+<p>Vuistregel uit de leden-reis: <strong>bouw het ritme eerst, de rijkdom daarna.</strong></p>
+</blockquote>
+<hr>
+<h2>De drie lagen van uitrol</h2>
+<p>Denk in drie cirkels, van binnen naar buiten. Elke cirkel is op zichzelf een compleet, waardig lidmaatschap. Je hoeft pas naar de volgende als de vorige draait.</p>
+<h3>Cirkel 1 — Het kernpakket (launch-klaar)</h3>
+<p><em>Wat een founder vanaf dag 1 moet voelen. Allemaal licht tot gemiddeld in zwaarte.</em></p>
+<ul>
+<li><strong>Ledendashboard + leefstijl-profiel</strong> (Gebied 1) — het &quot;thuis&quot;-gevoel.</li>
+<li><strong>Founder-merkteken + welkomsbox</strong> (Gebied 1 + 4) — het oprichters-gevoel.</li>
+<li><strong>Maandelijks magazine + leden-only kennisbank</strong> (Gebied 2) — wekelijkse waarde zonder fysieke levering.</li>
+<li><strong>Voorrang coach-agenda + gratis intake</strong> (Gebied 4) — directe, geloofwaardige toegang.</li>
+<li><strong>Cashback-koppeling</strong> (Gebied 4) — de al gebouwde mechaniek, zichtbaar gemaakt.</li>
+<li><strong>Eén maandelijkse challenge</strong> (Gebied 3) — het lichtste stukje gemeenschap, hoog effect.</li>
+</ul>
+<p><strong>Waarom deze zes</strong>: samen leveren ze de volledige leden-reis uit hoofdstuk 02 (aankomen → verdiepen → verbinden → terugkijken) zónder de zwaarste techniek. Een founder die dit krijgt, voelt zich volwaardig lid.</p>
+<blockquote>
+<p>Dit is genoeg om te lanceren. Alles hierna is verrijking, geen voorwaarde.</p>
+</blockquote>
+<hr>
+<h3>Cirkel 2 — Verdieping (maand 4-9, founders-fase)</h3>
+<p><em>Toevoegen zodra het kernpakket draait en je founder-feedback hebt.</em></p>
+<ul>
+<li><strong>Besloten ledenruimte</strong> (Gebied 3) — nu pas, want gemeenschap heeft kritische massa nodig. Met 250 betrokken founders is dat moment er.</li>
+<li><strong>Accountability-groepen</strong> (Gebied 3) — bouwt voort op de challenges.</li>
+<li><strong>Leden-spotlights + vraag-het-de-coach</strong> (Gebied 2 + 3) — voedt de community-laag met content.</li>
+<li><strong>Eerste partner-deals</strong> (Gebied 5) — zodra partner-gesprekken iets opleveren.</li>
+<li><strong>Downloadbare gidsen &amp; protocollen</strong> (Gebied 6) — lichte tools-laag.</li>
+</ul>
+<p><strong>Waarom nu</strong>: de founders-fase is je levende testlab. Je voegt verbinding toe wanneer er mensen zijn om mee te verbinden — niet in een lege ruimte bij de launch.</p>
+<hr>
+<h3>Cirkel 3 — De ankerplek-ambitie (jaar 2+)</h3>
+<p><em>De zware, onderscheidende dromen. Pas als het fundament staat.</em></p>
+<ul>
+<li><strong>Fysieke leden-events / retreats</strong> (Gebied 4) — logistiek zwaar, hoog merk-effect.</li>
+<li><strong>Lokale ankerplekken</strong> (Gebied 5) — fysieke plekken; hangt af van partnerschappen en locatie (open beslispunt uit het fundament).</li>
+<li><strong>Leefstijl-tools &amp; persoonlijke aanbevelingen</strong> (Gebied 6) — techniek-intensief; bouw alleen als data en gebruik het rechtvaardigen.</li>
+<li><strong>Audio/podcast-editie</strong> (Gebied 2) — schaalt de content-laag uit.</li>
+</ul>
+<p><strong>Waarom later</strong>: dit zijn de dingen die V4U uniek maken op lange termijn, maar ze vragen budget, partners en bewezen vraag. Ze horen niet in een eerste of tweede uitrol.</p>
+<hr>
+<h2>Het overzicht in één tabel</h2>
+<table>
+<thead>
+<tr>
+<th>Cirkel</th>
+<th>Wanneer</th>
+<th>Onderdelen</th>
+<th>Doel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Kernpakket</strong></td>
+<td>Launch</td>
+<td>Dashboard, profiel, founder-merkteken, magazine, kennisbank, voorrang, cashback, 1 challenge</td>
+<td>Volwaardig lid-gevoel vanaf dag 1</td>
+</tr>
+<tr>
+<td><strong>2. Verdieping</strong></td>
+<td>Maand 4-9</td>
+<td>Ledenruimte, accountability, spotlights, vraag-de-coach, partner-deals, gidsen</td>
+<td>Gemeenschap verdiepen met echte mensen</td>
+</tr>
+<tr>
+<td><strong>3. Ankerplek</strong></td>
+<td>Jaar 2+</td>
+<td>Fysieke events, lokale ankerplekken, tools, podcast</td>
+<td>Lange-termijn onderscheid</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>De gouden regel voor twijfelgevallen</h2>
+<p>Als je twijfelt of iets in de launch hoort, stel twee vragen:</p>
+<ol>
+<li><strong>Levert het wekelijks of maandelijks waarde, zonder dat jij elke keer zwaar werk moet leveren?</strong> → kandidaat voor cirkel 1.</li>
+<li><strong>Heeft het andere leden of partners nodig om te werken?</strong> → minstens cirkel 2.</li>
+</ol>
+<p>Zo voorkom je het verzuip-gevoel: niet kiezen tussen alles of niets, maar <strong>één complete cirkel tegelijk</strong>.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-keuzes">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 05 — V4U Lidmaatschap-concept</div>
+        <h1 class="chapter-title">Keuzes voor jou</h1>
+        <p class="chapter-intro">Vijf richtinggevende vragen om op te reageren, plus hoe we vanaf hier verder gaan. Geen huiswerk — vertrekpunten.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Geen huiswerk — richtingaanwijzers. Dit zijn de vragen waarop jouw antwoord het concept scherp maakt. Er zijn geen foute antwoorden; elk antwoord stuurt simpelweg wat we verder uitwerken.</p>
+<hr>
+<h2>De vijf kernvragen</h2>
+<h3>K1 — Wat is het hart van het lidmaatschap voor jou?</h3>
+<p>Als je één belevingsgebied moest kiezen als <em>de reden</em> dat iemand lid wordt, welk is het?</p>
+<ul>
+<li><strong>Content &amp; kennis</strong> (de redactionele V4U-wereld) — <em>makkelijkst te leveren</em></li>
+<li><strong>Gemeenschap &amp; verbinding</strong> (de mensen, de &quot;Unity&quot;) — <em>sterkste binding, meeste werk</em></li>
+<li><strong>Toegang &amp; voordeel</strong> (coaching-voorrang, cashback, events) — <em>meest concreet</em></li>
+</ul>
+<blockquote>
+<p>Mijn voorlopige lezing: <strong>content als motor bij de launch, gemeenschap als ziel die je in fase 2 laat groeien.</strong> Klopt dat met jouw gevoel?</p>
+</blockquote>
+<hr>
+<h3>K2 — Hoe &quot;besloten&quot; moet het voelen?</h3>
+<ul>
+<li><strong>Open etalage</strong> — niet-leden zien veel, leden krijgen de diepte. Lage drempel, meer bereik.</li>
+<li><strong>Echte drempel</strong> — niet-leden zien weinig; lid worden is <em>binnenkomen</em>. Sterker exclusiviteits-gevoel, hogere acquisitie-friction.</li>
+</ul>
+<p>Dit sluit aan bij de archetype-keuze (Premium-laag vs Voordeur) uit kit-doc 03. Geen herziening nodig, wel goed om je <em>gevoel</em> hierover te kennen.</p>
+<hr>
+<h3>K3 — Hoeveel wil je zelf leveren per maand?</h3>
+<p>De belevingsgebieden verschillen sterk in terugkerend werk. Een eerlijk antwoord hier bepaalt wat haalbaar is:</p>
+<ul>
+<li><strong>Weinig tijd</strong> → leun op content-archief, downloadbare gidsen, geautomatiseerde cashback.</li>
+<li><strong>Wekelijks beschikbaar</strong> → magazine, challenges, vraag-het-de-coach worden realistisch.</li>
+<li><strong>Het is mijn hoofdbezigheid</strong> → de volle community-laag komt in beeld.</li>
+</ul>
+<hr>
+<h3>K4 — Fysiek of digitaal?</h3>
+<p>De &quot;ankerplek&quot;-ambitie kan puur digitaal blijven of fysiek worden (events, een locatie).</p>
+<ul>
+<li><strong>Voorlopig digitaal</strong> — sneller, goedkoper, schaalbaar.</li>
+<li><strong>Fysiek als horizon</strong> — krachtiger merk, maar koppelt aan het open locatie-beslispunt uit het fundament.</li>
+</ul>
+<blockquote>
+<p>Niet nu beslissen — wel goed om te weten of fysiek een <em>droom</em> of een <em>plan</em> is.</p>
+</blockquote>
+<hr>
+<h3>K5 — Akkoord met de volgorde uit hoofdstuk 04?</h3>
+<p>De voorgestelde uitrol is: <strong>kernpakket → verdieping → ankerplek</strong>, één cirkel tegelijk.</p>
+<ul>
+<li>☐ Ja, die volgorde voelt goed</li>
+<li>☐ Ik wil iets uit cirkel 2 of 3 naar voren halen (welk, en waarom?)</li>
+<li>☐ Ik wil cirkel 1 nog kleiner</li>
+</ul>
+<hr>
+<h2>Hoe nu verder</h2>
+<p>Dit document is bewust een <strong>vertrekpunt</strong>, geen eindpunt. De logische volgende stappen, afhankelijk van jouw reacties hierboven:</p>
+<ol>
+<li><strong>Je reageert</strong> op het menu (hoofdstuk 01) en de keuzes (K1-K5) — schrappen, toevoegen, nuanceren.</li>
+<li>We <strong>scherpen het kernpakket</strong> (cirkel 1) aan tot een definitieve launch-lijst.</li>
+<li>Pas dán, en pas na jouw bevestigingsformulier, werken we het uit tot bouwbare specs.</li>
+</ol>
+<blockquote>
+<p>Onthoud: dit is inspiratie om op te reageren, niet een lijst om af te vinken. De beste uitkomst is dat dit document jouw eigen idee scherper maakt.</p>
+</blockquote>
+<hr>
+<h2>Eén ding om mee te nemen</h2>
+<p>Als je maar één zin uit dit hele document onthoudt:</p>
+<blockquote>
+<p><strong>Een V4U-lidmaatschap is geen verzameling kortingen — het is een ritme van aankomen, verdiepen, verbinden en terugkijken, maand na maand.</strong></p>
+</blockquote>
+<p>Bouw dat ritme eerst. De rest is verrijking.</p>
+</div>
+    </section>
+</body>
+</html>
