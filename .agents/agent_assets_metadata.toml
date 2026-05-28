@@ -125,3 +125,9 @@ id = "5WuM9Gp2IGQw-VJ0kzDRs"
 uri = "file://docs/v4u/05-scope-of-work.md"
 type = "text"
 title = "Scope of Work — V4U Platform · Fase 1 (definitief)"
+
+[[outputs]]
+id = "-Ns8tLuW2vYN29cjHSxxN"
+uri = "file://attached_assets/V4U-Dropshipping-Verkenning-2026.pdf"
+type = "pdf"
+title = "V4U — Dropshipping-verkenning 2026 (v2, met executive summary)"

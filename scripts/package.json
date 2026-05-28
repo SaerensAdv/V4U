@@ -9,6 +9,8 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "marked": "^18.0.4",
+    "puppeteer": "^25.1.0",
     "tsx": "catalog:"
   }
 }
