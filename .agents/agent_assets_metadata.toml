@@ -130,10 +130,28 @@ title = "Scope of Work — V4U Platform · Fase 1 (definitief)"
 id = "-Ns8tLuW2vYN29cjHSxxN"
 uri = "file://attached_assets/V4U-Dropshipping-Verkenning-2026.pdf"
 type = "pdf"
-title = "V4U — Dropshipping-verkenning 2026 (v2, met executive summary)"
+title = "02 — V4U Dropshipping-verkenning"
 
 [[outputs]]
 id = "bSx4ieeHD0Cyp786CJ0Tj"
 uri = "file://attached_assets/V4U-Lidmaatschap-en-Cashback-2026.pdf"
 type = "pdf"
-title = "V4U — Lidmaatschap & Cashback (definitieve versie)"
+title = "03 — V4U Lidmaatschap & Cashback"
+
+[[outputs]]
+id = "LZCQ4MrWbENclrVvhoOYx"
+uri = "file://attached_assets/V4U-Fundament-en-Visie-2026.pdf"
+type = "pdf"
+title = "00 — V4U Fundament & Visie (v2)"
+
+[[outputs]]
+id = "YKe7TZnF4oWRU1NbXpOe2"
+uri = "file://attached_assets/V4U-Coaching-Pijler-2026.pdf"
+type = "pdf"
+title = "01 — V4U Coaching-Pijler verkenning (v2)"
+
+[[outputs]]
+id = "Wojdb5wcPzNPKRfQCrNgr"
+uri = "file://attached_assets/V4U-Roadmap-voor-de-Klant-2026.pdf"
+type = "pdf"
+title = "99 — V4U Roadmap voor de Klant (v2)"

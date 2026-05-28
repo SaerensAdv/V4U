@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "hello": "tsx ./src/hello.ts",
+    "build-roadmap-pdf": "tsx ./src/build-roadmap-pdf.ts",
+    "build-fundament-pdf": "tsx ./src/build-fundament-pdf.ts",
+    "build-coaching-pdf": "tsx ./src/build-coaching-pdf.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

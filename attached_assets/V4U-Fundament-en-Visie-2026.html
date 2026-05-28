@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>V4U — Fundament & Visie 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Geist', sans-serif;
+        font-size: 9pt;
+        color: #6b6f76;
+      }
+    }
+    @page :first { margin: 0; }
+    @page cover { margin: 0; }
+
+    :root {
+      --bone: #F6F1E8;
+      --bone-2: #EFE7D7;
+      --ink: #0E1014;
+      --sage: #3F5E50;
+      --tangerine: #E8763C;
+      --cobalt: #2E5BE6;
+      --sky: #A8C0FF;
+      --muted: #6b6f76;
+      --line: rgba(14,16,20,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; }
+
+    .cover {
+      page: cover;
+      width: 210mm; height: 297mm;
+      background:
+        radial-gradient(ellipse 120% 80% at 80% -10%, rgba(168,192,255,.55), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 0% 30%, rgba(232,118,60,.18), transparent 65%),
+        radial-gradient(ellipse 100% 70% at 50% 110%, rgba(46,91,230,.20), transparent 60%),
+        linear-gradient(180deg, #F6F1E8 0%, #EAF0FB 100%);
+      position: relative;
+      padding: 28mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cover-mark { font-family: 'Instrument Serif', serif; font-size: 28pt; letter-spacing: 0.02em; }
+    .cover-meta { text-align: right; line-height: 1.7; opacity: .75; }
+    .cover-main { margin-top: 0; }
+    .cover-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 18mm;
+    }
+    .cover-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 64pt;
+      line-height: .98;
+      letter-spacing: -0.015em;
+      margin: 0 0 10mm 0;
+      max-width: 165mm;
+    }
+    .cover-title em { font-style: italic; color: var(--cobalt); }
+    .cover-sub {
+      font-size: 13pt;
+      line-height: 1.5;
+      max-width: 130mm;
+      color: var(--ink);
+      opacity: .82;
+      font-family: 'Geist', sans-serif;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); opacity: .7;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
+    }
+
+    .toc { page-break-after: always; padding: 4mm 0 0 0; }
+    .toc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6mm;
+    }
+    .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42pt;
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 14mm 0;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-top: 1px solid var(--line); padding: 8mm 0 6mm 0; }
+    .toc-list li:last-child { border-bottom: 1px solid var(--line); }
+    .toc-list a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--ink); }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; color: var(--cobalt);
+      letter-spacing: .1em;
+      width: 22px;
+    }
+    .toc-list .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt;
+      line-height: 1.1;
+      flex: 1;
+      margin: 0;
+    }
+    .toc-dots { display: none; }
+    .toc-intro {
+      margin: 3mm 0 0 36px;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 145mm;
+    }
+
+    .chapter { page-break-before: always; }
+    .chapter-head { margin-bottom: 10mm; }
+    .chapter-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+    .chapter-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36pt;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin: 0 0 6mm 0;
+      max-width: 165mm;
+    }
+    .chapter-intro {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: .82;
+      margin: 0 0 5mm 0;
+      max-width: 155mm;
+    }
+    .chapter-rule { width: 18mm; height: 1.5px; background: var(--cobalt); margin-bottom: 6mm; }
+
+    .chapter-body h1, .chapter-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.15;
+      margin: 12mm 0 4mm 0;
+      letter-spacing: -.005em;
+      page-break-after: avoid;
+    }
+    .chapter-body h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 16pt;
+      margin: 8mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body h4 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sage);
+      margin: 6mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body p { margin: 0 0 3mm 0; max-width: 165mm; }
+    .chapter-body strong { font-weight: 600; color: var(--ink); }
+    .chapter-body em { font-style: italic; }
+    .chapter-body a { color: var(--cobalt); text-decoration: none; border-bottom: 1px dotted var(--cobalt); }
+
+    .chapter-body ul, .chapter-body ol { margin: 0 0 4mm 0; padding-left: 6mm; }
+    .chapter-body li { margin-bottom: 1.5mm; }
+
+    .chapter-body blockquote {
+      margin: 4mm 0; padding: 4mm 6mm;
+      background: var(--bone-2);
+      border-left: 3px solid var(--tangerine);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+    .chapter-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      background: var(--bone-2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .chapter-body pre {
+      background: var(--ink); color: var(--bone);
+      padding: 4mm; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .chapter-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .chapter-body table {
+      width: 100%; border-collapse: collapse;
+      margin: 4mm 0 6mm 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body table th {
+      text-align: left;
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sage);
+      padding: 3mm 3mm 2mm 0;
+      border-bottom: 1.5px solid var(--ink);
+      vertical-align: bottom;
+    }
+    .chapter-body table td {
+      padding: 2.5mm 3mm 2.5mm 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .chapter-body table tr:last-child td { border-bottom: 0; }
+
+    .chapter-body hr { border: 0; border-top: 1px solid var(--line); margin: 8mm 0; }
+
+    h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+  </style>
+</head>
+<body>
+  
+    <section class="cover">
+      <div class="cover-top">
+        <div class="cover-mark">V4U</div>
+        <div class="cover-meta">Voor / V for Unity<br/>Fundament-document · vertrouwelijk<br/>28 mei 2026</div>
+      </div>
+      <div class="cover-main">
+        <div class="cover-eyebrow">Fundament · Editie 01</div>
+        <h1 class="cover-title">Wat is V4U, voor <em>wie</em> bestaat het, en waarom?</h1>
+        <p class="cover-sub">Het fundament-document dat de andere rapporten in deze kit van context voorziet: visie, filosofie, zes pijlers, merk-toon en de scherpe doelgroep-definitie.</p>
+      </div>
+      <div class="cover-bottom">
+        <div>vforunity.be</div>
+        <div class="cover-badge">Visie · Pijlers · Toon</div>
+      </div>
+    </section>
+  
+    <section class="toc">
+      <div class="toc-eyebrow">Inhoud</div>
+      <h1 class="toc-title">Wat zit erin</h1>
+      <ul class="toc-list">
+      <li>
+        <a href="#sec-wat-is-v4u">
+          <span class="toc-num">00</span>
+          <span class="toc-title">Wat is V4U?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">V4U in één zin, in drie regels en in drie principes — plus wat het uitdrukkelijk niet is.</p>
+      </li>
+      <li>
+        <a href="#sec-filosofie">
+          <span class="toc-num">01</span>
+          <span class="toc-title">De V4U-filosofie</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Eenheid van leefstijl, curatie boven assortiment, editorial transparantie — en de toets die bij elke beslissing gesteld wordt.</p>
+      </li>
+      <li>
+        <a href="#sec-pijlers">
+          <span class="toc-num">02</span>
+          <span class="toc-title">De zes pijlers en hun onderlinge relatie</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Coaching, shop, lidmaatschap, partners, events, tools — niet als losse onderdelen, wel als kringloop met onderlinge versterking.</p>
+      </li>
+      <li>
+        <a href="#sec-merk-en-toon">
+          <span class="toc-num">03</span>
+          <span class="toc-title">Merk en toon: hoe V4U klinkt en oogt</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Het editorial-register, de visuele identiteit, voorbeeldteksten en wat in elke uiting expliciet moet.</p>
+      </li>
+      <li>
+        <a href="#sec-wie-en-niet-wie">
+          <span class="toc-num">04</span>
+          <span class="toc-title">Voor wie V4U is (en voor wie niet)</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Doelgroep-profiel, anti-doelgroep en de leesbare toets bij twijfel — als operationeel filter, niet als marketing-oefening.</p>
+      </li></ul>
+    </section>
+  
+    <section class="chapter" id="sec-wat-is-v4u">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 00 — V4U Fundament & Visie</div>
+        <h1 class="chapter-title">Wat is V4U?</h1>
+        <p class="chapter-intro">V4U in één zin, in drie regels en in drie principes — plus wat het uitdrukkelijk niet is.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>V4U / V for Unity</strong> is een Belgisch lifestyle-platform dat <strong>mentaal, fysiek, voedings- en sociaal welzijn</strong> als één samenhangend systeem benadert in plaats van als losse domeinen.</p>
+<p>Het begint bij <strong>1-op-1 lifestyle-coaching</strong> en groeit uit naar een ecosysteem van zes onderling verbonden pijlers: coaching, webshop, lidmaatschap, partners, events en tools. Elke pijler versterkt de andere; geen enkele staat op zichzelf.</p>
+<hr>
+<h2>In één zin</h2>
+<p>V4U is een ankerpunt voor mensen die hun leefstijl niet als checklist willen optimaliseren, maar als geheel willen heroriënteren — en die daar professionele begeleiding, betrouwbare producten en een betrokken gemeenschap voor zoeken.</p>
+<h2>In drie regels</h2>
+<ul>
+<li>Voor <strong>wie</strong>: mensen tussen 25 en 55, professioneel actief, klaar voor verandering die verder gaat dan een dieet of een gym-abonnement.</li>
+<li><strong>Wat</strong>: een coachende dienst + een curated product- en kennis-omgeving + een gemeenschap die hetzelfde nastreeft.</li>
+<li><strong>Waarom</strong>: omdat losse oplossingen (alleen een coach, alleen een supplement, alleen een sport-bond) zelden duurzaam zijn.</li>
+</ul>
+<hr>
+<h2>Wat V4U <strong>niet</strong> is</h2>
+<p>Even belangrijk:</p>
+<ul>
+<li><strong>Geen wellness-brand</strong> in de Instagram-zin. Geen &quot;morning routines&quot;, geen &quot;manifestation&quot;. Editorial, nuchter, professioneel.</li>
+<li><strong>Geen medisch platform</strong>. V4U vervangt geen huisarts, geen psycholoog, geen diëtist. Het werkt met hen samen waar nodig.</li>
+<li><strong>Geen quick-fix-aanbod</strong>. Geen 30-dagen-challenges, geen detox-kits, geen &quot;transformaties&quot;.</li>
+<li><strong>Geen exclusieve elite-club</strong>. Wel een platform met een editorial-stijl die zelfselectie bevordert — wie aansluit bij de toon, voelt zich thuis.</li>
+<li><strong>Geen platform voor passieve content-consumptie</strong>. Members worden gevraagd actief deel te nemen, niet enkel te scrollen.</li>
+</ul>
+<hr>
+<h2>De drie principes die alles dragen</h2>
+<h3>1. Eenheid van leefstijl</h3>
+<p>Mentaal, fysiek, sociaal, voeding en slaap zijn één systeem. Coaching, producten, gemeenschap en kennis worden in die volgorde aangeboden — niet als kanalen die onafhankelijk zijn, maar als onderdelen die in elkaar grijpen.</p>
+<h3>2. Curatie boven assortiment</h3>
+<p>V4U streeft niet naar het grootste aanbod. Eerder naar het <strong>best gekozen</strong> aanbod. Minder producten, minder coaches, minder partners — maar elk van hen draagt het merk.</p>
+<h3>3. Editorial transparantie</h3>
+<p>De stem van V4U is die van een vakblad: helder, onderbouwd, zonder superlatieven. Prijzen, cashback-cijfers, herkomst-info, traject-duur — alles wordt expliciet gemaakt. Wat niet kan, wordt eerlijk gezegd.</p>
+<hr>
+<h2>Het editorial-DNA in de praktijk</h2>
+<p>De huidige website draagt deze principes al door:</p>
+<ul>
+<li>Instrument Serif als display-font (klassieke magazine-typografie)</li>
+<li>Brand-paletten in Bone, Ink, Sage, Tangerine — bedoeld om te ouderen, niet om te schreeuwen</li>
+<li>Lange, leesbare alinea&#39;s; geen pop-ups; geen &quot;limited time&quot;-druk</li>
+<li>Eén CTA per sectie, niet drie</li>
+</ul>
+<p>Dit is geen visuele keuze die los staat van het bedrijfsmodel — het <strong>is</strong> het bedrijfsmodel. Een lifestyle-platform dat zichzelf positioneert als gemeenschap kan zich geen feeds-aestethic veroorloven.</p>
+<hr>
+<h2>Wat V4U wil bereiken (3-5 jaar)</h2>
+<p>In meetbare termen:</p>
+<ul>
+<li><strong>Een coaching-praktijk</strong> die de Belgische markt bedient en als hub fungeert voor alle andere pijlers</li>
+<li><strong>Een curated webshop</strong> met EU-leveranciers, BE-juridisch waterdicht, met members-prijzen</li>
+<li><strong>Een lidmaatschapsbasis</strong> van enkele honderden tot duizenden engaged members (cashback, voorrang op events, gemeenschap)</li>
+<li><strong>Een partner-netwerk</strong> van KBO, traiteur, sportcoaches en aanverwante specialisten die complementair werken</li>
+<li><strong>Een eigen events- en tools-aanbod</strong> dat het platform inhoudelijk voedt</li>
+</ul>
+<p>In niet-meetbare termen: een merk dat klanten <strong>als referentie</strong> delen wanneer ze gevraagd worden naar &quot;waar ben je nu mee bezig&quot;.</p>
+<hr>
+<h2>Wat dit document doet in deze kit</h2>
+<p>Dit fundament-document is de <strong>lens</strong> waardoor de andere documenten in de kit gelezen moeten worden. Het verklaart waarom de keuzes in de andere rapporten (coaching-format, shop-curatie, members-archetype, cashback-mechaniek) eruit zien zoals ze eruit zien. Zonder dit fundament voelen die keuzes willekeurig; mét dit fundament zijn ze logisch en intern consistent.</p>
+<p>Wie deze kit doorbladert kan dit document overslaan <strong>als</strong> het V4U-verhaal al ingelezen is. Wie nieuw is in V4U — of wie als externe partner gevraagd wordt mee te denken — leest dit eerst.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-filosofie">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 01 — V4U Fundament & Visie</div>
+        <h1 class="chapter-title">De V4U-filosofie</h1>
+        <p class="chapter-intro">Eenheid van leefstijl, curatie boven assortiment, editorial transparantie — en de toets die bij elke beslissing gesteld wordt.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Dit hoofdstuk werkt de drie principes uit hoofdstuk 00 dieper uit en verbindt ze met praktische gevolgen voor het platform.</p>
+<hr>
+<h2>Principe 1 — Eenheid van leefstijl</h2>
+<blockquote>
+<p>Mentaal, fysiek, sociaal, voedings- en slaap-welzijn zijn geen aparte domeinen. Wie één ervan probeert te veranderen zonder de andere mee te bewegen, valt terug.</p>
+</blockquote>
+<h3>Waar dit vandaan komt</h3>
+<p>De gangbare wellness-industrie deelt het lichaam op in <strong>kanalen</strong>: voeding (apps, supplementen), sport (gyms, programma&#39;s), mentaal (apps, therapie), slaap (trackers, gadgets). Elk kanaal biedt zijn eigen oplossing en zijn eigen retentie-mechanisme. Het resultaat: een consument met vijf abonnementen, weinig samenhang, en hoge afhakers-cijfers.</p>
+<p>V4U vertrekt vanuit de tegenovergestelde aanname: één samenhangende dienst is duurzamer dan vijf goede losse diensten. Niet omdat één dienst beter is, maar omdat <strong>integratie het houdvast geeft</strong> dat losse diensten missen.</p>
+<h3>Praktische gevolgen</h3>
+<ul>
+<li>Coaching is <strong>breed</strong> (intake kijkt naar alle vijf de domeinen), niet smal (geen &quot;voedingscoach&quot;, geen &quot;slaapcoach&quot;).</li>
+<li>Producten in de webshop dragen bij aan meerdere domeinen tegelijk (kwaliteitsvol voedsel = voeding + sociaal, beweegmateriaal = fysiek + slaap).</li>
+<li>Tools (later) meten leefstijl als geheel, niet als losse metrics.</li>
+<li>Partners worden gekozen op hun bereidheid om binnen dit geïntegreerde frame te werken.</li>
+</ul>
+<h3>Wat dit niet betekent</h3>
+<p>Het betekent <strong>niet</strong> dat V4U specialist is in alles. Het betekent dat V4U de <strong>integratie organiseert</strong> en specialisten (huisarts, diëtist, kine, psycholoog) als externe collega&#39;s beschouwt waar relevant.</p>
+<hr>
+<h2>Principe 2 — Curatie boven assortiment</h2>
+<blockquote>
+<p>Minder producten, minder coaches, minder partners — maar elk gekozen op kwaliteit en pasvorm met het merk.</p>
+</blockquote>
+<h3>Waar dit vandaan komt</h3>
+<p>E-commerce drijft op assortiment-volume; lifestyle-merken drijven op <strong>selectiviteit</strong>. Een platform dat alles aanbiedt verliest zijn identiteit. Een platform dat één coach, twintig producten en drie partners heeft, communiceert iets specifieks. Eens die positie verworven is, kan voorzichtig uitgebreid worden — nooit andersom.</p>
+<h3>Praktische gevolgen</h3>
+<ul>
+<li><strong>Webshop</strong>: launch met 10-25 SKU&#39;s, niet 200. Elke SKU heeft een eigen verhaal en pas in het V4U-systeem.</li>
+<li><strong>Coaches</strong>: launch met één coach. Tweede coach pas wanneer eerste een wachtlijst heeft.</li>
+<li><strong>Partners</strong>: launch met 0-3 strategische partners (KBO, traiteur, sportcoach), niet met een directory van vijftig namen.</li>
+<li><strong>Content</strong>: eerder één doordachte editorial-rubriek dan een blog met dagelijkse posts.</li>
+</ul>
+<h3>Wat dit niet betekent</h3>
+<p>Het betekent <strong>niet</strong> dat V4U klein moet blijven. Het betekent dat groei <strong>organisch en gericht</strong> verloopt — niet via assortiment-uitbreiding maar via <strong>diepte per onderdeel</strong>.</p>
+<hr>
+<h2>Principe 3 — Editorial transparantie</h2>
+<blockquote>
+<p>De stem van V4U is die van een vakblad. Onderbouwd, helder, zonder superlatieven. Wat niet kan, wordt eerlijk gezegd.</p>
+</blockquote>
+<h3>Waar dit vandaan komt</h3>
+<p>Wellness-marketing is doortrokken van overstatement, schaarste-tactieken en mystieke claims (&quot;transformeer je leven&quot;). Het werkt op korte termijn, het haakt op lange termijn — en het past niet bij een Belgische, zakelijk-volwassen doelgroep tussen 25 en 55.</p>
+<p>V4U kiest voor <strong>editorial register</strong> — de toon van een goed magazine of een onderbouwd consumenten-rapport. Geen schreeuwen. Geen schaarste-bedrog. Wel verifieerbare informatie, expliciete prijzen, herkomst-info bij producten en eerlijke aanduidingen van wat nog in ontwikkeling is.</p>
+<h3>Praktische gevolgen</h3>
+<ul>
+<li>Op de website: lange zinnen, leesbare typografie, geen pop-ups, geen &quot;limited time&quot;-druk.</li>
+<li>In commerciële communicatie: prijzen voluit, cashback in euro&#39;s (niet in punten), traject-duur expliciet.</li>
+<li>In product-pagina&#39;s: herkomst, certificering, ingrediënten — net zoals een goede natuur- of vakbron zou doen.</li>
+<li>In members-communicatie: maandelijkse editorial nieuwsbrief, geen frequente &quot;kortings-actie&quot;-mails.</li>
+<li>In coaching-communicatie: realistische beloften, expliciete grenzen (&quot;hier verwijzen we door naar een specialist&quot;).</li>
+</ul>
+<h3>Wat dit niet betekent</h3>
+<p>Het betekent <strong>niet</strong> dat V4U saai is of statig. Editorial kan vrolijk, eigenzinnig, en menselijk zijn. Het betekent dat we <strong>niet liegen, niet schreeuwen en niet pushen</strong>.</p>
+<hr>
+<h2>Hoe deze drie principes samenwerken</h2>
+<p>Eenheid (1), curatie (2) en editorial (3) zijn <strong>niet drie losse waarden</strong>. Ze versterken elkaar:</p>
+<ul>
+<li><strong>Eenheid + curatie</strong> = geen breed maar generiek aanbod, eerder een nauwgezet samenhangend pakket dat over alle domeinen gaat.</li>
+<li><strong>Curatie + editorial</strong> = elke gekozen partner, coach of SKU verdient zijn eigen onderbouwde verhaal, niet enkel een naam in een lijst.</li>
+<li><strong>Eenheid + editorial</strong> = onderbouwd uitleggen waarom mentaal-fysiek-sociaal samenhangen, in plaats van het te beweren.</li>
+</ul>
+<p>Wie één van de drie laat vallen, verliest <strong>alle drie</strong>. Een editorial merk dat geen curatie doet wordt geloofwaardig maar dun. Een geïntegreerd merk zonder editorial-toon klinkt als elke andere wellness-aanbieder. Een gecureerd merk zonder eenheid-principe wordt een retailer.</p>
+<hr>
+<h2>De toets bij elke beslissing</h2>
+<p>Voor elk nieuw initiatief — een coach toevoegen, een SKU opnemen, een partner aanvaarden, een feature bouwen — wordt expliciet aan drie vragen getoetst:</p>
+<ol>
+<li><strong>Past het binnen het geïntegreerde frame?</strong> (Of is het een geïsoleerd kanaal-aanbod?)</li>
+<li><strong>Doorstaat het de curatie-test?</strong> (Of is het een opvulling om volume te halen?)</li>
+<li><strong>Kunnen we het eerlijk en helder uitleggen?</strong> (Of moet er marketing-trucage aan te pas komen om het te verkopen?)</li>
+</ol>
+<p>Drie keer ja = doorgaan. Eén keer nee = niet doen.</p>
+<p>Deze drie vragen worden in de andere documenten van deze kit telkens impliciet gesteld. Daarom landen ze allemaal op <strong>vergelijkbare aanbevelingen</strong>: niet de breedste optie, niet de schreeuwerigste optie, maar de optie die past bij wie V4U wil zijn.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-pijlers">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 02 — V4U Fundament & Visie</div>
+        <h1 class="chapter-title">De zes pijlers en hun onderlinge relatie</h1>
+        <p class="chapter-intro">Coaching, shop, lidmaatschap, partners, events, tools — niet als losse onderdelen, wel als kringloop met onderlinge versterking.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>V4U bestaat uit zes pijlers. Dit hoofdstuk beschrijft elk afzonderlijk én — belangrijker — hoe ze samen één systeem vormen.</p>
+<hr>
+<h2>Pijler 01 — Lifestyle Coaching</h2>
+<p><strong>De motor.</strong> Eén persoon, één-op-één, met een geïntegreerde blik op mentaal-fysiek-voedings-sociaal-slaap.</p>
+<h3>Wat het is</h3>
+<ul>
+<li>Intake-gesprek (~60-90 min) waarin de coach het complete leefstijl-beeld van de cliënt in kaart brengt.</li>
+<li>Optionele vervolgsessies in traject-vorm (kort, doorlopend, of intake-only).</li>
+<li>Geen medische diagnose; wel een <strong>kompas-functie</strong> die specialistische hulp inschakelt waar nodig.</li>
+</ul>
+<h3>Waarom dit de motor is</h3>
+<p>Coaching is het enige onderdeel dat <strong>vertrouwen op persoonlijk niveau</strong> opbouwt. Alle andere pijlers (shop, members, partners) bouwen op dat vertrouwen voort. Een cliënt die een goede ervaring heeft met de coach is bereid om producten te kopen, lid te worden, partner-diensten te overwegen.</p>
+<p>→ Diepe verkenning: zie kit-doc 01 (Coaching-pijler).</p>
+<hr>
+<h2>Pijler 02 — Webshop</h2>
+<p><strong>De stoffelijke uiting.</strong> Curated assortiment van producten die past bij het V4U-leefstijl-model.</p>
+<h3>Wat het is</h3>
+<ul>
+<li>10-25 SKU&#39;s bij launch, gericht uitgebreid op vraag.</li>
+<li>EU-leveranciers waar mogelijk; transparante herkomst.</li>
+<li>Members-prijzen wanneer pijler 03 actief is.</li>
+</ul>
+<h3>Hoe het verbonden is</h3>
+<ul>
+<li><strong>Coaching → shop</strong>: tijdens intake/sessies kunnen producten aanbevolen worden die bij het traject horen.</li>
+<li><strong>Shop → members</strong>: vaste klanten worden zachte kandidaten voor lidmaatschap.</li>
+<li><strong>Shop → partners</strong>: KBO-leveranciers, traiteur en lokale ambachtelijke producenten kunnen via de shop verkopen.</li>
+</ul>
+<p>→ Diepe verkenning: zie kit-doc 02 (Dropshipping-rapport).</p>
+<hr>
+<h2>Pijler 03 — Lidmaatschap</h2>
+<p><strong>De gemeenschap én het commitment-signaal.</strong> Niet een transactioneel abonnement, maar toetreden tot een leefstijl-gemeenschap.</p>
+<h3>Wat het is</h3>
+<ul>
+<li>Launch via <strong>Founder&#39;s Circle</strong> (250 leden, lifetime prijsgarantie, €149/jr) — zie kit-doc 03.</li>
+<li>Doorgroei naar open Premium-laag (€99/jr).</li>
+<li>Voordelen: cashback in euro&#39;s, voorrang op events, members-only content, voorrang bij coaching-agenda.</li>
+</ul>
+<h3>Hoe het verbonden is</h3>
+<ul>
+<li><strong>Coaching → members</strong>: cliënten die meer dan één traject volgen worden organisch members.</li>
+<li><strong>Shop → members</strong>: members krijgen members-prijzen + cashback op aankopen.</li>
+<li><strong>Members → events</strong>: voorrang en korting op events.</li>
+<li><strong>Members → partners</strong>: members krijgen toegang tot partner-aanbod dat niet-leden niet hebben.</li>
+</ul>
+<p>→ Diepe verkenning: zie kit-doc 03 (Membership &amp; cashback).</p>
+<hr>
+<h2>Pijler 04 — Partners</h2>
+<p><strong>Het complementaire netwerk.</strong> Selectie van zorg-, voedings-, sport- en aanverwante professionals die de V4U-coach niet zelf kan/wil leveren.</p>
+<h3>Wat het is</h3>
+<ul>
+<li>3-7 strategische partners bij launch (denkbaar: KBO/huisarts, kinesitherapeut, diëtist, sport-coach, traiteur, slaap-specialist).</li>
+<li>Niet een directory, wel een gekozen netwerk waar V4U-coach naar doorverwijst en waar partners cliënten ontvangen die &quot;klaar&quot; zijn (intake voorbij).</li>
+<li>Eventuele cashback-stacking of members-only condities.</li>
+</ul>
+<h3>Hoe het verbonden is</h3>
+<ul>
+<li><strong>Coaching → partners</strong>: de coach is het toegangspunt; partners krijgen warme leads.</li>
+<li><strong>Members → partners</strong>: members krijgen voorrang of korting bij partner-diensten.</li>
+<li><strong>Partners → V4U-merk</strong>: elke partner is ambassadeur; selectie is dus belangrijker dan grootte van het netwerk.</li>
+</ul>
+<hr>
+<h2>Pijler 05 — Events</h2>
+<p><strong>De ankerpunten in tijd.</strong> Periodieke samenkomsten — fysiek of digitaal — waar de gemeenschap zichtbaar wordt.</p>
+<h3>Wat het is</h3>
+<ul>
+<li>Klein-schalige events (10-30 deelnemers): masterclasses, workshops, gespreksavonden, leefstijl-retraites.</li>
+<li>Members-voorrang en members-korting.</li>
+<li>Soms in samenwerking met partners (bv. een avond rond voeding met de aangesloten diëtist).</li>
+</ul>
+<h3>Hoe het verbonden is</h3>
+<ul>
+<li><strong>Members → events</strong>: events zijn een belangrijke retentie-driver voor lidmaatschap.</li>
+<li><strong>Coaching → events</strong>: cliënten ontmoeten op events andere mensen in hetzelfde traject — gemeenschap ontstaat.</li>
+<li><strong>Partners → events</strong>: partners kunnen hun expertise tonen.</li>
+<li><strong>Events → shop</strong>: na een event over voeding bv. is er natuurlijke vraag naar de bijhorende producten.</li>
+</ul>
+<hr>
+<h2>Pijler 06 — Tools</h2>
+<p><strong>De zelf-meet-laag.</strong> Digitale of fysieke instrumenten waarmee leden hun leefstijl kunnen volgen of evalueren.</p>
+<h3>Wat het is</h3>
+<ul>
+<li>Niet vooraf gefixeerd. Kandidaten: leefstijl-zelftest, slaap-journal, voeding-tracker, longevity-meting in samenwerking met een lab-partner.</li>
+<li>Begint klein (één goede tool) en groeit op vraag.</li>
+</ul>
+<h3>Hoe het verbonden is</h3>
+<ul>
+<li><strong>Coaching → tools</strong>: de coach gebruikt tools als referentie tijdens intakes.</li>
+<li><strong>Tools → members</strong>: de meest waardevolle tools zijn members-only.</li>
+<li><strong>Tools → partners</strong>: lab-metingen of biomarker-tests in samenwerking met partners.</li>
+</ul>
+<hr>
+<h2>Het systeem als geheel</h2>
+<p>De zes pijlers vormen samen een <strong>kringloop</strong>, niet een lineair menu:</p>
+<pre><code>        Coaching (motor)
+           ↓ ↑
+   Shop  ←→  Members  ←→  Events
+           ↑ ↓
+        Partners
+           ↑ ↓
+         Tools
+</code></pre>
+<p>Elke pijler genereert vraag naar de andere. Coaching brengt cliënten binnen → cliënten worden klanten in de shop → klanten worden members → members nemen deel aan events → events brengen nieuwe cliënten binnen voor coaching. Partners en tools voeden dit systeem als zijwaartse versterkers.</p>
+<p>Eén pijler missen breekt de kringloop niet, maar <strong>verzwakt hem</strong>. Daarom is de fase-volgorde uit kit-doc 99 belangrijk: bouw de motor (coaching) eerst, voeg dan de pijler toe die de motor het meeste versterkt (shop), daarna die de retentie sluit (members), pas dan de versterkers (partners, events, tools).</p>
+<hr>
+<h2>Wat dit hoofdstuk <strong>niet</strong> zegt</h2>
+<p>Niet elke pijler hoeft op elk moment maximaal te draaien. V4U is geen wedstrijd in pijler-volume. Een gezonde V4U met sterke coaching + curated shop + actief members-cohort, met <strong>bescheiden</strong> events en partners en (nog) geen tools, is succesvoller dan een V4U dat alle zes de pijlers oppervlakkig levert.</p>
+<p>De fase-volgorde uit kit-doc 99 reflecteert deze prioriteit.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-merk-en-toon">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 03 — V4U Fundament & Visie</div>
+        <h1 class="chapter-title">Merk en toon: hoe V4U klinkt en oogt</h1>
+        <p class="chapter-intro">Het editorial-register, de visuele identiteit, voorbeeldteksten en wat in elke uiting expliciet moet.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Het V4U-merk is niet een set kleuren en een logo. Het is een <strong>toonzetting</strong> die zich consequent uitspreekt over alle uitingen: website, e-mail, productpagina, intake-formulier, coach-gesprek, social, kit-documenten.</p>
+<hr>
+<h2>Het editorial-register</h2>
+<p>V4U communiceert als een <strong>vakblad voor leefstijl-georiënteerde volwassenen</strong>. Niet als een influencer, niet als een fitness-coach, niet als een retailer.</p>
+<h3>Stilistische eigenschappen</h3>
+<ul>
+<li><strong>Zinnen mogen lang zijn</strong> als ze logisch zijn. Geen verplichte SEO-staccato.</li>
+<li><strong>Voornaamwoord</strong>: &quot;we&quot; (V4U) of &quot;je&quot; (lezer); nooit &quot;jij/u&quot; gemengd op één pagina.</li>
+<li><strong>Geen superlatieven</strong> zonder onderbouwing. &quot;Het beste programma&quot; verschijnt nergens. &quot;Een doordacht programma met X, Y en Z&quot; verschijnt overal.</li>
+<li><strong>Geen schaarste-tactieken</strong>. Geen &quot;nog 3 plekken vrij&quot;, geen &quot;deze week 20 % korting&quot;. Wél: &quot;Founder&#39;s Circle gesloten bij 250 leden&quot; — feit, niet pressie.</li>
+<li><strong>Geen jargon</strong> uit wellness-marketing: &quot;manifestation&quot;, &quot;biohacking&quot;, &quot;alignment&quot;, &quot;frequency&quot;. Wel: helder Nederlands of, waar nodig, vakterm met uitleg.</li>
+<li><strong>Cijfers expliciet</strong>: prijzen voluit, cashback in euro&#39;s, trajectduur in weken.</li>
+</ul>
+<h3>Voorbeelden</h3>
+<table>
+<thead>
+<tr>
+<th>Niet schrijven</th>
+<th>Wel schrijven</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Transformeer je leven in 90 dagen&quot;</td>
+<td>&quot;Een traject van twaalf weken waarin we leefstijl in kaart brengen en bijsturen.&quot;</td>
+</tr>
+<tr>
+<td>&quot;Onze exclusieve coach-formule&quot;</td>
+<td>&quot;Eén-op-één coaching, intake van 90 minuten en optionele opvolging.&quot;</td>
+</tr>
+<tr>
+<td>&quot;Sluit je nu aan en bespaar 30 %&quot;</td>
+<td>&quot;Founder&#39;s Circle: €149/jaar voor lifetime prijsgarantie; cap op 250 plekken.&quot;</td>
+</tr>
+<tr>
+<td>&quot;Het beste cashback-programma&quot;</td>
+<td>&quot;Acht procent cashback op shop-aankopen, vijf procent op coaching-uren, gecapped op €500/jaar.&quot;</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Visuele identiteit</h2>
+<h3>Kleuren</h3>
+<ul>
+<li><strong>Bone</strong> (<code>#F6F1E8</code>) — primaire achtergrond, warm-cream</li>
+<li><strong>Ink</strong> (<code>#0E1014</code>) — primaire tekst, bijna-zwart</li>
+<li><strong>Sage</strong> (<code>#3F5E50</code>) — secundaire kleur, kalm-groen</li>
+<li><strong>Tangerine</strong> (<code>#E8763C</code>) — accent voor calls-to-action</li>
+<li><strong>Cobalt</strong> (<code>#2E5BE6</code>) — editorial italic-accent (één sleutelwoord per kop)</li>
+</ul>
+<p>Het paletje is bewust <strong>ouderend</strong> — kleuren die in vijf jaar nog niet uit de tijd zijn. Geen TikTok-roze, geen neon, geen gradient-overload behalve de subtiele Aurora-wash op de achtergrond.</p>
+<h3>Typografie</h3>
+<ul>
+<li><strong>Instrument Serif</strong> voor display (titels, masterheads) — magazine-klassiek</li>
+<li><strong>Inter</strong> of <strong>Geist</strong> voor body (leesbaarheid in lange teksten)</li>
+<li><strong>JetBrains Mono</strong> voor eyebrows en meta-informatie (editorie 01, datums, kleine masthead-elementen)</li>
+</ul>
+<h3>Lay-out-principes</h3>
+<ul>
+<li><strong>Generous whitespace</strong>: 120-160px verticale padding per sectie.</li>
+<li><strong>Asymmetrische grids</strong> waar relevant (12-koloms, niet alles gecentreerd).</li>
+<li><strong>Eén CTA per sectie</strong>, niet drie.</li>
+<li><strong>Foto&#39;s</strong>: rustig, niet over-bewerkt; warm-natuurlijk licht.</li>
+</ul>
+<hr>
+<h2>Tone-of-voice scenarios</h2>
+<h3>Hoe V4U een nieuwe cliënt verwelkomt (e-mail na intake-aanvraag)</h3>
+<blockquote>
+<p>Hallo [naam],</p>
+<p>Bedankt voor je intake-aanvraag. We hebben hem ontvangen en nemen binnen twee werkdagen contact op om een afspraak in te plannen.</p>
+<p>Wat je in een eerste gesprek mag verwachten: een rustig gesprek van zo&#39;n 90 minuten waarin we breed kijken naar je huidige leefstijl — slaap, voeding, beweging, mentaal welzijn, sociaal leven — zonder je in een keurslijf te dwingen. Daarna spreken we samen af of (en hoe) een vervolgtraject zinvol is.</p>
+<p>Tot binnenkort,
+[coach-naam] · V4U</p>
+</blockquote>
+<p>Geen uitroeptekens. Geen &quot;fantastisch dat je deze stap zet!&quot;. Wel: rustig respectvol professioneel.</p>
+<h3>Hoe V4U een product beschrijft (shop)</h3>
+<blockquote>
+<p><strong>Olijfolie, 500 ml — Selectie 2026</strong></p>
+<p>Eerste persing, koud geperst, geleverd door [producent] uit [streek]. Geoogst in november 2025, gebotteld binnen veertien dagen. Smaakprofiel: medium-intens, lichte peper-finish.</p>
+<p>Waarom in onze selectie: kleine bottelaar, eerlijke prijsstelling per liter, transparante herkomst. Past in voedingstrajecten waar vetzuren een rol spelen.</p>
+<p><strong>€18 / fles</strong> · Members: €16</p>
+</blockquote>
+<p>Geen &quot;best in class&quot;. Wel: feiten, herkomst, motivatie van curatie.</p>
+<h3>Hoe V4U een founders-cohort uitnodigt</h3>
+<blockquote>
+<p><strong>V4U Founder&#39;s Circle — 250 plekken</strong></p>
+<p>Een lidmaatschap voor wie aan het begin van dit verhaal wil staan. €149 per jaar, met lifetime prijsgarantie. Acht procent cashback op de webshop, vijf procent op coaching-uren. Voorrang op events. Mee-besluitvorming over de eerste partner-keuzes.</p>
+<p>Niet voor wie korting zoekt. Wel voor wie aan een gemeenschap wil bijdragen.</p>
+</blockquote>
+<p>Geen &quot;exclusief, dit moet je niet missen&quot;. Wel: directe nuchtere uitnodiging die mensen die er niet bij horen, ook geen probleem maakt.</p>
+<hr>
+<h2>Wat in elke uiting expliciet moet</h2>
+<p>Drie elementen die het V4U-merk in elke commerciële uiting onderscheiden:</p>
+<ol>
+<li><strong>Concreetheid</strong>: prijzen voluit, voorwaarden expliciet, geen &quot;vanaf €X&quot;.</li>
+<li><strong>Onderbouwing</strong>: waarom dit product, waarom dit traject, waarom deze partner — kort maar inhoudelijk.</li>
+<li><strong>Rust</strong>: één duidelijke vraag aan de lezer, niet drie. Geen pop-ups. Geen knipperende elementen.</li>
+</ol>
+<hr>
+<h2>Wie deze toon bewaakt</h2>
+<p>Op termijn: een <strong>stijlgids</strong> (eigenlijk een uitgebreide versie van dit document) die door iedereen die voor V4U schrijft of vormgeeft, gevolgd wordt. Op korte termijn: de oprichter zelf, ondersteund door de digitale partner.</p>
+<p>Eén persoon moet eindverantwoordelijk zijn voor &quot;klinkt dit als V4U?&quot;. Anders verwatert de toon binnen zes maanden tot wellness-generiek.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wie-en-niet-wie">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 04 — V4U Fundament & Visie</div>
+        <h1 class="chapter-title">Voor wie V4U is (en voor wie niet)</h1>
+        <p class="chapter-intro">Doelgroep-profiel, anti-doelgroep en de leesbare toets bij twijfel — als operationeel filter, niet als marketing-oefening.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>V4U positioneert zich expliciet. Wie aansluit bij het profiel hieronder zal zich thuis voelen; wie het niet doet zal zich er niet thuis voelen — en dat is een feature, geen bug.</p>
+<hr>
+<h2>Doelgroep-profiel</h2>
+<h3>Leeftijd: 25-55</h3>
+<ul>
+<li><strong>25-35</strong>: jong-professioneel, vaak op een keerpunt — eerste serieuze loopbaan, eerste relatie-engagement of gezin, eerste leeftijdsbewuste gezondheidsvragen.</li>
+<li><strong>35-50</strong>: gevestigd-professioneel, vaak met zorg-druk (gezin én ouders), zoekt herbalancering en doorlooptijd-lange leefstijl-aanpassingen.</li>
+<li><strong>50-55</strong>: midlife herijking, vaak met meer tijd of meer urgentie, klaar om in zichzelf te investeren zonder schroom.</li>
+</ul>
+<h3>Sociaal-economisch</h3>
+<ul>
+<li><strong>Inkomen</strong>: midden tot hoger midden. Lifestyle-coaching à €X per sessie, lidmaatschap van €99-149/jr en members-prijzen veronderstellen dat dit geen prijs-pijn oplevert.</li>
+<li><strong>Opleidingsniveau</strong>: meestal hoger onderwijs, maar geen vereiste; eerder een <strong>gemoedstoestand</strong> dan een diploma — bereid om te lezen, te nuanceren, en zich niet door reclame te laten leiden.</li>
+<li><strong>Geografisch</strong>: bij start regio rond de coach (BE NL-talig). Later mogelijk breder Vlaanderen + Brussel + grensgebied.</li>
+</ul>
+<h3>Psychografisch (belangrijker dan demografisch)</h3>
+<ul>
+<li>Mensen die wellness-clichés <strong>moe</strong> zijn maar wél hun leefstijl willen verbeteren.</li>
+<li>Lezers van bv. <em>Eos</em>, <em>De Standaard Weekend</em>, <em>Knack</em>, kwaliteits-podcasts; geen TikTok-leefstijl-influencer-volgers.</li>
+<li>Zoekers van <strong>lange-termijn-aanpak</strong> — geen 30-dagen-challenges, geen quick fixes.</li>
+<li>Bereid om voor kwaliteit en samenhang te betalen, mits eerlijk uitgelegd.</li>
+</ul>
+<hr>
+<h2>Anti-doelgroep (expliciet)</h2>
+<h3>Mensen die in V4U niet thuis horen</h3>
+<ul>
+<li><strong>Zoekers van quick fixes</strong>. Iemand die 5 kg in 2 weken wil verliezen vindt hier geen oplossing — en V4U zal er ook geen aanbieden.</li>
+<li><strong>Optimisatie-fanaten</strong> die elke parameter willen tracken, biohacken, supplementen-stapelen. V4U is geen Bryan-Johnson-platform.</li>
+<li><strong>Wellness-spiritualisten</strong> die op zoek zijn naar chakra-uitlijning, manifestation, frequency-healing. V4U is seculier-zakelijk.</li>
+<li><strong>Discount-jagers</strong>. Wie zoekt naar &quot;goedkoopste coach&quot;, &quot;actie-aanbieding&quot; of &quot;gratis proefweek&quot; hoort hier niet — en zal zich aan de prijsstelling storen.</li>
+<li><strong>Mensen in acute medische of psychische nood</strong>. V4U is geen huisarts en geen psycholoog; verwijst door waar nodig en is daar transparant over.</li>
+</ul>
+<h3>Waarom dit expliciet maken</h3>
+<p>Een platform dat probeert iedereen aan te spreken, spreekt niemand specifiek aan. Door de anti-doelgroep te benoemen, wordt het profiel van de <strong>echte</strong> doelgroep scherper — en bouwt het merk geloofwaardigheid op bij wie wél past.</p>
+<hr>
+<h2>Hoe V4U deze positionering uitdraagt</h2>
+<h3>In de communicatie</h3>
+<ul>
+<li>Geen &quot;voor iedereen die wil veranderen&quot; — wel &quot;voor wie kiest voor een geïntegreerde aanpak en bereid is daar tijd in te investeren&quot;.</li>
+<li>Geen stockfoto&#39;s van bizarre poses — wel rustige, professionele beelden die mensen tussen 30 en 50 herkennen.</li>
+<li>Geen <em>transformation pictures</em> — wel verhalen van trajecten en wat ze opleverden in termen van rust, energie, regelmaat.</li>
+</ul>
+<h3>In de productkeuze</h3>
+<ul>
+<li>Producten in de shop horen bij een leefstijl van wie hierboven beschreven is.</li>
+<li>Geen impuls-producten, geen gimmicks, geen modepieken.</li>
+</ul>
+<h3>In de coach-keuze (later)</h3>
+<ul>
+<li>Wanneer een tweede coach toetreedt, moet die expliciet bij dit profiel passen — niet enkel kwalitatief, maar <strong>stilistisch</strong>.</li>
+</ul>
+<h3>In de partner-keuze</h3>
+<ul>
+<li>Een partner-KBO die met &quot;fast fix&quot;-protocollen werkt, past niet.</li>
+<li>Een traiteur die op industriële volumes draait, past niet.</li>
+<li>Een sport-coach die met intensiteits-cultus werkt, past niet.</li>
+</ul>
+<hr>
+<h2>De toets bij twijfel</h2>
+<p>Voor elke beslissing waar twijfel ontstaat over &quot;past dit bij V4U&quot; is de leesbare toets:</p>
+<blockquote>
+<p>Zou deze beslissing onze ideale lezer — een 40-jarige professional die <em>Eos</em> leest, drie keer per week sport zonder fanatisme, en zoekt naar coherentie in plaats van prestatie — <strong>bevestigen</strong> in zijn keuze voor V4U?</p>
+</blockquote>
+<p>Drie keer ja = doorgaan. Eén keer aarzeling = heroverwegen.</p>
+<hr>
+<h2>Wat dit hoofdstuk eigenlijk doet</h2>
+<p>Doelgroep-definities lijken altijd marketing-oefeningen. In het geval van V4U zijn ze <strong>operationele filters</strong>: ze bepalen welke producten in de shop komen, welke partners aanvaard worden, welke events georganiseerd worden, welke toon op de website gehanteerd wordt.</p>
+<p>Wie dit document afsluit moet kunnen zeggen: &quot;Ja, ik weet voor wie V4U is — en ik weet voor wie niet.&quot; Daarmee zijn alle andere documenten in deze kit beter leesbaar.</p>
+</div>
+    </section>
+</body>
+</html>

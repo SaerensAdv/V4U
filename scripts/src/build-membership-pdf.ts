@@ -464,7 +464,7 @@ async function main() {
   });
   try {
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle0', timeout: 60_000 });
+    await page.setContent(html, { waitUntil: 'load', timeout: 60_000 });
     await page.evaluateHandle('document.fonts.ready');
     console.log('Rendering PDF\u2026');
     await page.pdf({
