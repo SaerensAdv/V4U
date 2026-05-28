@@ -131,3 +131,9 @@ id = "-Ns8tLuW2vYN29cjHSxxN"
 uri = "file://attached_assets/V4U-Dropshipping-Verkenning-2026.pdf"
 type = "pdf"
 title = "V4U — Dropshipping-verkenning 2026 (v2, met executive summary)"
+
+[[outputs]]
+id = "bSx4ieeHD0Cyp786CJ0Tj"
+uri = "file://attached_assets/V4U-Lidmaatschap-en-Cashback-2026.pdf"
+type = "pdf"
+title = "V4U — Lidmaatschap & Cashback (definitieve versie)"

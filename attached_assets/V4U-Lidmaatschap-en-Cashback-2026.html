@@ -1,0 +1,2277 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>V4U — Lidmaatschap & Cashback 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Geist', sans-serif;
+        font-size: 9pt;
+        color: #6b6f76;
+      }
+    }
+    @page :first { margin: 0; }
+    @page cover { margin: 0; }
+
+    :root {
+      --bone: #F6F1E8;
+      --bone-2: #EFE7D7;
+      --ink: #0E1014;
+      --sage: #3F5E50;
+      --tangerine: #E8763C;
+      --cobalt: #2E5BE6;
+      --sky: #A8C0FF;
+      --muted: #6b6f76;
+      --line: rgba(14,16,20,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; }
+
+    /* ============ COVER ============ */
+    .cover {
+      page: cover;
+      width: 210mm; height: 297mm;
+      background:
+        radial-gradient(ellipse 120% 80% at 80% -10%, rgba(168,192,255,.55), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 0% 30%, rgba(232,118,60,.18), transparent 65%),
+        radial-gradient(ellipse 100% 70% at 50% 110%, rgba(46,91,230,.20), transparent 60%),
+        linear-gradient(180deg, #F6F1E8 0%, #EAF0FB 100%);
+      position: relative;
+      padding: 28mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cover-mark { font-family: 'Instrument Serif', serif; font-size: 28pt; letter-spacing: 0.02em; }
+    .cover-meta { text-align: right; line-height: 1.7; opacity: .75; }
+    .cover-main { margin-top: 0; }
+    .cover-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 18mm;
+    }
+    .cover-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 64pt;
+      line-height: .98;
+      letter-spacing: -0.015em;
+      margin: 0 0 10mm 0;
+      max-width: 165mm;
+    }
+    .cover-title em { font-style: italic; color: var(--cobalt); }
+    .cover-sub {
+      font-size: 13pt;
+      line-height: 1.5;
+      max-width: 130mm;
+      color: var(--ink);
+      opacity: .82;
+      font-family: 'Geist', sans-serif;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); opacity: .7;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
+    }
+
+    /* ============ TOC ============ */
+    .toc {
+      page-break-after: always;
+      padding: 4mm 0 0 0;
+    }
+    .toc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6mm;
+    }
+    .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42pt;
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 14mm 0;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-top: 1px solid var(--line); padding: 8mm 0 6mm 0; }
+    .toc-list li:last-child { border-bottom: 1px solid var(--line); }
+    .toc-list a {
+      display: flex; align-items: baseline; gap: 14px;
+      text-decoration: none; color: var(--ink);
+    }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; color: var(--cobalt);
+      letter-spacing: .1em;
+      width: 22px;
+    }
+    .toc-title-link {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.1;
+    }
+    .toc-list .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt;
+      line-height: 1.1;
+      flex: 1;
+      margin: 0;
+    }
+    .toc-dots { display: none; }
+    .toc-intro {
+      margin: 3mm 0 0 36px;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 145mm;
+    }
+
+    /* ============ CHAPTERS ============ */
+    .chapter { page-break-before: always; }
+    .chapter-head { margin-bottom: 10mm; }
+    .chapter-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+    .chapter-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36pt;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin: 0 0 6mm 0;
+      max-width: 165mm;
+    }
+    .chapter-intro {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: .82;
+      margin: 0 0 5mm 0;
+      max-width: 155mm;
+    }
+    .chapter-rule {
+      width: 18mm; height: 1.5px; background: var(--cobalt);
+      margin-bottom: 6mm;
+    }
+
+    .chapter-body h1, .chapter-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.15;
+      margin: 12mm 0 4mm 0;
+      letter-spacing: -.005em;
+      page-break-after: avoid;
+    }
+    .chapter-body h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 16pt;
+      margin: 8mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body h4 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sage);
+      margin: 6mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body p { margin: 0 0 3mm 0; max-width: 165mm; }
+    .chapter-body strong { font-weight: 600; color: var(--ink); }
+    .chapter-body em { font-style: italic; }
+    .chapter-body a { color: var(--cobalt); text-decoration: none; border-bottom: 1px dotted var(--cobalt); }
+
+    .chapter-body ul, .chapter-body ol { margin: 0 0 4mm 0; padding-left: 6mm; }
+    .chapter-body li { margin-bottom: 1.5mm; }
+
+    .chapter-body blockquote {
+      margin: 4mm 0; padding: 4mm 6mm;
+      background: var(--bone-2);
+      border-left: 3px solid var(--tangerine);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+    .chapter-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      background: var(--bone-2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .chapter-body pre {
+      background: var(--ink); color: var(--bone);
+      padding: 4mm; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .chapter-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .chapter-body table {
+      width: 100%; border-collapse: collapse;
+      margin: 4mm 0 6mm 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body table th {
+      text-align: left;
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sage);
+      padding: 3mm 3mm 2mm 0;
+      border-bottom: 1.5px solid var(--ink);
+      vertical-align: bottom;
+    }
+    .chapter-body table td {
+      padding: 2.5mm 3mm 2.5mm 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .chapter-body table tr:last-child td { border-bottom: 0; }
+
+    .chapter-body hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 8mm 0;
+    }
+
+    /* keep tables, blockquotes, lists with their heading */
+    h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+  </style>
+</head>
+<body>
+  
+    <section class="cover">
+      <div class="cover-top">
+        <div class="cover-mark">V4U</div>
+        <div class="cover-meta">
+          Voor / V for Unity<br/>
+          Verkenning &middot; vertrouwelijk<br/>
+          28 mei 2026
+        </div>
+      </div>
+      <div class="cover-main">
+        <div class="cover-eyebrow">Strategisch onderzoek &middot; Editie 02</div>
+        <h1 class="cover-title">Hoe ziet <em>lidmaatschap</em> en cashback eruit bij V4U?</h1>
+        <p class="cover-sub">
+          Een volledig verkenningsrapport: benchmark-analyse van dertien spelers, vijf lidmaatschapsarchetypes,
+          de cashback-mechaniek tot in detail, een unit-economics simulatie over negen scenario’s en een
+          gefaseerde roadmap — voor een editorial premium members-platform.
+        </p>
+      </div>
+      <div class="cover-bottom">
+        <div>vforunity.be</div>
+        <div class="cover-badge">Markt &middot; Opties &middot; Advies &middot; Roadmap</div>
+      </div>
+    </section>
+  
+    <section class="toc">
+      <div class="toc-eyebrow">Inhoud</div>
+      <h1 class="toc-title">Wat zit erin</h1>
+      <ul class="toc-list">
+      <li>
+        <a href="#sec-samenvatting">
+          <span class="toc-num">00</span>
+          <span class="toc-title">Samenvatting voor de beslisser</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Eén pagina: vraag, antwoord, vijf archetypes, cashback-mechaniek, simulatie en de beslispunten.</p>
+      </li>
+      <li>
+        <a href="#sec-brief">
+          <span class="toc-num">01</span>
+          <span class="toc-title">Briefing & scope</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vraagstelling, methodologie en gekozen rapport-formaat.</p>
+      </li>
+      <li>
+        <a href="#sec-benchmarks">
+          <span class="toc-num">02</span>
+          <span class="toc-title">Markt & benchmarks</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">13 referentie-spelers in vier clusters — wat werkt, wat faalt, en welke patronen V4U kan lenen.</p>
+      </li>
+      <li>
+        <a href="#sec-archetypes">
+          <span class="toc-num">03</span>
+          <span class="toc-title">Lidmaatschapsarchetypes</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vijf architecturele opties (voordeur, premium-laag, founder’s circle, pay-as-you-go, coöperatie) met V4U-fit per pijler.</p>
+      </li>
+      <li>
+        <a href="#sec-cashback">
+          <span class="toc-num">04</span>
+          <span class="toc-title">Cashback- en punten-mechaniek</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Zes design-dimensies (currency, accrual, redemption, expiry, stacking, transparantie) plus juridisch BE-kader.</p>
+      </li>
+      <li>
+        <a href="#sec-simulatie">
+          <span class="toc-num">05</span>
+          <span class="toc-title">Unit-economics simulatie</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Negen scenario’s (3 prijzen × 3 cashback-percentages) plus Founder’s Circle en Coöperatie-runs, met gevoeligheidsanalyse.</p>
+      </li>
+      <li>
+        <a href="#sec-advies">
+          <span class="toc-num">06</span>
+          <span class="toc-title">Advies & roadmap</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Aanbeveling, vijf rails, vier-fasen roadmap, failure-modes en de beslispunten voor de klant.</p>
+      </li></ul>
+    </section>
+  
+    <section class="chapter" id="sec-samenvatting">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 00 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Samenvatting voor de beslisser</h1>
+        <p class="chapter-intro">Eén pagina: vraag, antwoord, vijf archetypes, cashback-mechaniek, simulatie en de beslispunten.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Eén pagina — alles wat je nodig hebt om de richting te bevestigen.</strong></p>
+<hr>
+<h2>Het vraagstuk</h2>
+<p>Welk lidmaatschapsmodel past bij V4U (premium BE editorial lifestyle-platform), en welke cashback-/punten-mechaniek versterkt dat zonder de brand te ondermijnen?</p>
+<h2>Het korte antwoord</h2>
+<p><strong>Lanceer als Founder&#39;s Circle (250 leden à €149/jr, levenslange prijsgarantie), groei door naar open Premium-laag (€99/jr), met cashback in euro&#39;s (8 % op shop, 5 % op coaching), gecapped op €500/jr, manueel inwisselbaar.</strong> Geen punten-systeem (ondergraaft editorial premium), geen voordeur-model in launch (te risicovol zolang pijlers groeien), geen vier-tier-laagjes (cannibalisering).</p>
+<h2>De vijf onderzochte archetypes</h2>
+<table>
+<thead>
+<tr>
+<th>Archetype</th>
+<th align="center">Brand-fit</th>
+<th align="center">Launch-haalbaar</th>
+<th align="center">Recurring</th>
+<th align="center">Risico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Voordeur (Costco/Thrive)</td>
+<td align="center">✅✅</td>
+<td align="center">⚠️</td>
+<td align="center">✅✅</td>
+<td align="center">Te vroeg = dun aanbod</td>
+</tr>
+<tr>
+<td>2. Premium-laag (Sam&#39;s Plus)</td>
+<td align="center">✅</td>
+<td align="center">✅✅</td>
+<td align="center">✅</td>
+<td align="center">Cannibalisering</td>
+</tr>
+<tr>
+<td><strong>3. Founder&#39;s Circle (Soho-light)</strong></td>
+<td align="center"><strong>✅✅</strong></td>
+<td align="center"><strong>✅✅</strong></td>
+<td align="center"><strong>✅</strong></td>
+<td align="center">Cap moet echt zijn</td>
+</tr>
+<tr>
+<td>4. Pay-as-you-go</td>
+<td align="center">⚠️</td>
+<td align="center">✅✅</td>
+<td align="center">❌</td>
+<td align="center">Geen community-anker</td>
+</tr>
+<tr>
+<td>5. Coöperatie (REI lifetime)</td>
+<td align="center">✅✅</td>
+<td align="center">⚠️</td>
+<td align="center">❌</td>
+<td align="center">Cashflow afvlakkend</td>
+</tr>
+</tbody></table>
+<p><strong>Winnende combinatie</strong>: archetype 3 + 2, met optionele 5 in jaar 2-3.</p>
+<h2>De cashback-keuze</h2>
+<p>Drie ontwerp-as-keuzes die alles bepalen:</p>
+<ul>
+<li><strong>Currency</strong>: euro&#39;s (op shop, store credit) + unlocks (op coaching/events). <strong>Geen punten.</strong></li>
+<li><strong>Stacking</strong>: cashback altijd verdiend, maar niet stapelbaar met campagne-kortingen.</li>
+<li><strong>Transparantie</strong>: &quot;Vandaag bespaard: €X,XX&quot; expliciet in checkout (Thrive Market-formule).</li>
+</ul>
+<h2>De simulatie in één tabel</h2>
+<p>9 scenario&#39;s (3 prijzen × 3 cashback-%):</p>
+<p>Alle scenario&#39;s tellen 8 %/12 %/5 % als shop-cashback en houden coaching-cashback op 5 % vast:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">€69</th>
+<th align="right">€99</th>
+<th align="right">€149</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5 % shop</td>
+<td align="right">LTV €780 / break ~241</td>
+<td align="right">LTV €851 / break ~221</td>
+<td align="right">LTV €968 / break ~195</td>
+</tr>
+<tr>
+<td><strong>8 % shop</strong></td>
+<td align="right">LTV €769 / break ~245</td>
+<td align="right"><strong>LTV €840 / break ~224</strong> ⭐</td>
+<td align="right">LTV €957 / break ~197 (Founder)</td>
+</tr>
+<tr>
+<td>12 % shop</td>
+<td align="right">LTV €755 / break ~249</td>
+<td align="right">LTV €826 / break ~228</td>
+<td align="right">LTV €943 / break ~200</td>
+</tr>
+</tbody></table>
+<p><strong>Sleutel-observatie</strong>: shop-cashback-% beïnvloedt ~€10/member/jaar (klein), membership-fee €80/member/jaar (groot). Cashback is <strong>psychologisch belangrijk, financieel klein</strong>.</p>
+<p><strong>Founder&#39;s launch op 250 leden</strong> genereert €37.250 in week 1 + ~€266k cumulatieve 3-jaars contributie — ruim 3× jaarlijkse vaste kosten gedekt door enkel de founder-cohort.</p>
+<h2>De roadmap in vier fases</h2>
+<ul>
+<li><strong>Fase 1 (mnd 1-3)</strong> — Founders-launch: 250 oprichters-leden, juridische setup, mechaniek live.</li>
+<li><strong>Fase 2 (mnd 4-9)</strong> — Pijler-deepening voor founders, eerste data-validatie.</li>
+<li><strong>Fase 3 (mnd 10-15)</strong> — Open Premium-laag (€99/jr), Founder&#39;s Circle gesloten.</li>
+<li><strong>Fase 4 (mnd 18-24)</strong> — Voordeur-evaluatie als alle pijlers volwassen, of coöperatieve lifetime-tier introductie.</li>
+</ul>
+<h2>Wat dit document is — en wat het niet is</h2>
+<p>Strategisch verkenningsrapport op basis van 14 referentie-spelers (Costco, Thrive, Sam&#39;s Club, Kazidomi, Equinox, Tracksmith, Soho House, Hims, Patagonia, REI, Picnic, Bol Plus, AH Premium, HelloFresh). Unit-economics zijn <strong>illustratieve scenario&#39;s</strong> met expliciete aannamekwaliteit (zie hoofdstuk 05). Vóór go-live moet de cashback-utilisatie en het feitelijke aankoopgedrag tegen werkelijke V4U-pilot-data geijkt worden.</p>
+<h2>Wat de klant moet beslissen om door te gaan</h2>
+<ul>
+<li>☐ Founder&#39;s prijs (default: €149/jr, lifetime garantie)</li>
+<li>☐ Founder&#39;s cap (default: 250)</li>
+<li>☐ Premium-prijs post-cap (default: €99/jr)</li>
+<li>☐ Cashback-percentages (default: 8 % shop / 5 % coaching)</li>
+<li>☐ Jaarcap cashback (default: €500)</li>
+<li>☐ Expiry-termijn (default: 24 maanden)</li>
+<li>☐ Akkoord met <strong>geen punten-systeem</strong> als principle</li>
+<li>☐ Goedkeuring Fase-1 juridische setup (T&amp;C, accountant-briefing, T&amp;C-translatie NL+FR)</li>
+</ul>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-brief">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 01 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Briefing & scope</h1>
+        <p class="chapter-intro">Vraagstelling, methodologie en gekozen rapport-formaat.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Datum</strong>: 28 mei 2026
+<strong>Status</strong>: scoping voltooid, klaar voor research-fase
+<strong>Deliverable</strong>: rapport-PDF (NL, V4U editorial-thema) voor klant</p>
+<h2>Aanleiding</h2>
+<p>Het V4U-fundament staat (zie <code>docs/v4u/00-foundation.md</code>): zes pijlers (coaching, shop, members, partners, events, tools) rond een editorial premium lifestyle-platform in België. Het <strong>lidmaatschap zelf</strong> — wat het kost, wie het is, wat je ervoor krijgt — en de <strong>cashback-/punten-mechaniek</strong> waar de pijlers omheen draaien zijn nog open. Dit rapport pakt beide samen aan, omdat ze elkaar mathematisch en strategisch bepalen.</p>
+<h2>Scope</h2>
+<table>
+<thead>
+<tr>
+<th>Dimensie</th>
+<th>Beslissing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Markt</td>
+<td>België primair, EU + selectief VS voor benchmarks</td>
+</tr>
+<tr>
+<td>Lidmaatschapsrol</td>
+<td>Open onderzoeksvraag — rapport analyseert voordeur / premium-laag / hybride en beveelt aan</td>
+</tr>
+<tr>
+<td>Prijsniveau</td>
+<td>Open — simulatie test meerdere prijspunten (€59 → €299)</td>
+</tr>
+<tr>
+<td>Cashback-mechaniek</td>
+<td>Volledig in scope (currency-type, expiry, redemption, stacking)</td>
+</tr>
+<tr>
+<td>Tijdshorizon</td>
+<td>Strategische verkenning, geen vaste deadline</td>
+</tr>
+<tr>
+<td>PDF-type</td>
+<td>Volledig: markt + opties + mechaniek + simulatie + advies + roadmap</td>
+</tr>
+</tbody></table>
+<h2>Centrale onderzoeksvragen</h2>
+<ol>
+<li><strong>Welke rol moet membership spelen</strong> binnen V4U — voordeur, premium-laag of hybride?</li>
+<li><strong>Welke lidmaatschapsarchetypes</strong> bestaan in lifestyle/wellness/curated-retail, wat werkt en wat faalt?</li>
+<li><strong>Welke cashback-/punten-mechaniek</strong> past bij een editorial premium-merk met een commerce-component?</li>
+<li><strong>Wat is een verdedigbaar prijspunt</strong> voor V4U-membership in BE, gegeven concurrentie + perceived value?</li>
+<li><strong>Hoe zien de unit-economics eruit</strong> per combinatie van prijs × mechaniek × conversie?</li>
+<li><strong>Aanbeveling + roadmap</strong>: welk model lanceren, welke parameters, welke fases?</li>
+</ol>
+<h2>Rode-vlag-onderwerpen (allemaal meenemen)</h2>
+<ul>
+<li><strong>Punten-vs-cash psychologie</strong>: waarom Thrive Market in cash uitkeert en de meeste loyalty-programs in punten — en wat dat doet met perceived value en breakage.</li>
+<li><strong>Stacking-risico</strong>: cashback + member-discount + occasionele kortingsactie = marge-erosie buiten controle.</li>
+<li><strong>Renewal-cliff</strong>: lifestyle-memberships hebben hogere churn dan retail-memberships; renewal-tactieken verschillen.</li>
+<li><strong>Belgisch consumentenrecht</strong>: punten-/cashback-uitgifte = &quot;geschenkbon-achtige&quot; verbintenis, met implicaties voor T&amp;C, balans-rapportering en verjaringstermijnen.</li>
+<li><strong>Cohort-effecten</strong>: founder&#39;s circle (eerste 100/500) lanceert anders dan een open membership; impact op pricing power en community-dichtheid.</li>
+</ul>
+<h2>Onderzoeksaanpak</h2>
+<h3>Taak A — markt &amp; benchmarks</h3>
+<p>Diepteanalyse van <strong>14 referentie-spelers</strong> verspreid over vier clusters:</p>
+<ul>
+<li><strong>Members-only retail / curated</strong>: Costco (US), Sam&#39;s Club (US), Thrive Market (US), Kazidomi (BE)</li>
+<li><strong>Lifestyle / community membership</strong>: Equinox (US), Tracksmith (US/global, incl. Amateur Support Program), Soho House (global)</li>
+<li><strong>Premium D2C met loyalty/perk-laag</strong>: Hims &amp; Hers (US), Patagonia Action Works, REI Co-op (US)</li>
+<li><strong>BE/NL e-commerce loyalty-anker</strong>: Picnic, Bol Plus, HelloFresh, Albert Heijn Premium</li>
+</ul>
+<p>Per speler: prijsmodel, wat zit erin, cashback/punten-mechaniek (indien aanwezig), retentie-claim, leerpunten voor V4U.</p>
+<h3>Taak B — archetype-mapping</h3>
+<p>5 lidmaatschapsarchetypes uitgewerkt met expliciete V4U-fit-score per pijler (coaching, shop, members, partners, events, tools).</p>
+<h3>Taak C — cashback-mechaniek diepte</h3>
+<p>6 design-dimensies (currency-type, accrual, redemption, expiry, stacking, transparantie) elk uitgewerkt met &quot;wat werkt&quot;, &quot;wat faalt&quot;, en V4U-aanbeveling.</p>
+<h3>Taak D — unit-economics simulatie</h3>
+<p>3×3-grid: drie prijsniveaus × drie cashback-mechanieken = 9 scenario&#39;s. Per scenario: ARPU, gross-to-cashback, jaar-1-bijdrage, 3-jaars LTV met renewal-cliff, breakeven-leden.</p>
+<h3>Taak E — advies &amp; roadmap</h3>
+<p>Concrete aanbeveling met 5 rails, 4-fasen lancering en checklist voor wat de klant nog moet beslissen.</p>
+<h2>Outputstructuur (mirror van dropshipping-rapport)</h2>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th>Bestand</th>
+<th>Inhoud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">00</td>
+<td><code>00-samenvatting.md</code></td>
+<td>1-pagina executive summary</td>
+</tr>
+<tr>
+<td align="right">01</td>
+<td><code>00-brief.md</code></td>
+<td>Deze brief</td>
+</tr>
+<tr>
+<td align="right">02</td>
+<td><code>10a-markt-benchmarks.md</code></td>
+<td>14 speler-diepteanalyse + cross-cluster lessen</td>
+</tr>
+<tr>
+<td align="right">03</td>
+<td><code>10b-archetypes.md</code></td>
+<td>5 lidmaatschapsarchetypes + V4U-fit-matrix</td>
+</tr>
+<tr>
+<td align="right">04</td>
+<td><code>10c-cashback-mechaniek.md</code></td>
+<td>6 design-dimensies + aanbeveling</td>
+</tr>
+<tr>
+<td align="right">05</td>
+<td><code>11-simulatie.md</code></td>
+<td>3×3 unit-economics simulatie</td>
+</tr>
+<tr>
+<td align="right">06</td>
+<td><code>12-advies-roadmap.md</code></td>
+<td>Aanbeveling, 5 rails, 4-fasen roadmap, beslispunten</td>
+</tr>
+</tbody></table>
+<h2>Niet in scope</h2>
+<ul>
+<li>Technische implementatie (Stripe/Mollie integratie, member-portal-architectuur) — komt later in een implementatieplan.</li>
+<li>Detailed legal review — rapport markeert rode vlaggen, geen juridisch advies.</li>
+<li>Productpagina-design — komt na go-live decision.</li>
+</ul>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-benchmarks">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 02 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Markt & benchmarks</h1>
+        <p class="chapter-intro">13 referentie-spelers in vier clusters — wat werkt, wat faalt, en welke patronen V4U kan lenen.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Scope</strong>: 14 referentie-spelers in vier clusters (members-only retail, lifestyle/community, premium D2C met loyalty, BE/NL-ankers). Doel: vaststellen wat werkt, wat faalt, en welke patronen voor V4U bruikbaar zijn.</p>
+<p><strong>Auteur</strong>: research-agent · <strong>Datum</strong>: mei 2026 · <strong>Brontier</strong>: Tier 1 = jaarverslagen + analyst rapporten · Tier 2 = vakmedia (Modern Retail, Retail Dive, Salesforce Loyalty Report) · Tier 3 = brand-eigen comms en consument-reviews.</p>
+<hr>
+<h2>Cluster 1 — Members-only retail / curated</h2>
+<h3>Costco (US/EU, $250 mrd revenue, ~130M members)</h3>
+<p><strong>Model</strong>: betaalde voordeur. Geen lidmaatschap = geen toegang tot de winkel. Gold Star $65/jr, Executive $130/jr (geeft 2 % cashback tot $1.250/jr) [1].</p>
+<p><strong>Kernmechaniek</strong>: het membership IS het businessmodel. Costco verkoopt producten <strong>bijna at-cost</strong> (~11 % brutomarge op merchandise) en draait winst uit lidgelden — ~$4,8 mrd lidmaatschap-revenue, ~75 % van netto-winst [1].</p>
+<p><strong>Renewal</strong>: <strong>92,7 % wereldwijd, 93 % in US/CA</strong> [1]. Dit is de gouden standaard. Drivers: prijsperceptie (&quot;ik bespaar mijn membership al terug in maand 1&quot;), Executive 2 % cashback creëert sunk-cost binding, lange-termijn member-cultuur.</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li>Een <strong>voordeur-model werkt alleen</strong> als de waarde-propositie zo helder is dat de member-fee zichzelf terugverdient in concrete euro&#39;s.</li>
+<li>2 % cashback bovenop al lage prijzen = sterk renewal-anker. Dat is precies de Thrive Market-formule (zie hieronder), niet toevallig.</li>
+</ul>
+<h3>Thrive Market (US, ~1M+ members, ~$500M revenue)</h3>
+<p><strong>Model</strong>: betaalde voordeur voor organic/grocery e-commerce. $59,95/jr of $5/maand. <strong>Geen lidmaatschap = geen winkel</strong> [2].</p>
+<p><strong>Kernmechaniek</strong>: 25–50 % onder Whole Foods op organic SKU&#39;s. <strong>Savings display</strong> in <strong>echte dollars</strong> (&quot;you saved $X today&quot; expliciet in checkout) — dit is geen klassieke earned-cashback-ledger, maar een continue weergave van het prijsverschil ten opzichte van retail; psychologisch werkt dat op een vergelijkbare manier (zichtbare waarde in euro&#39;s i.p.v. punten), zonder de boekhoudkundige passief-balans van een echte cashback-engine. <strong>Sponsored membership</strong>: voor elke betaalde lidmaatschap geeft Thrive er een gratis weg aan een laag-inkomen gezin — sociale onderbouwing van prijs.</p>
+<p><strong>Retentie</strong>: niet publiek, maar herhaaldelijk genoemd als boven 70 % [2]. Belangrijkste driver: het verschil tussen Thrive-prijs en Amazon/Whole-Foods-prijs IS de waarde, gemeten in dollars per maand.</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li><strong>Cash-uitgedrukte waarde &gt; punten</strong>: Thrive&#39;s &quot;$X bespaard vandaag&quot; werkt psychologisch sterker dan &quot;12 punten verdiend&quot; — ook al is het in Thrive&#39;s geval een prijsverschil-display en geen accrual-ledger.</li>
+<li><strong>Sociale missie</strong> als renewal-driver: dit is precies de V4U-archetype-richting.</li>
+<li><strong>Voordeur-pricing</strong> voor lifestyle: $5/maand is <strong>bewust laag</strong> om friction weg te nemen, niet hoog om premium-status te signaleren. Andere keuze dan Soho House.</li>
+</ul>
+<h3>Sam&#39;s Club (US, ~$84 mrd revenue, ~60M members)</h3>
+<p><strong>Model</strong>: voordeur, Club $50/jr, Plus $110/jr (Plus geeft 2 % cashback tot $500/jr + early shopping + free shipping).</p>
+<p><strong>Renewal</strong>: ~89 % overall, ~95 % voor Plus [3]. Plus-tier-conversie groeit consistent +10 % YoY → upselling werkt.</p>
+<p><strong>Lessen voor V4U</strong>: tweetiers-model met cashback alleen in premium-tier is een <strong>bewezen upsell-engine</strong>. Cashback-cap (€500/jr) beperkt de financiële blootstelling.</p>
+<h3>Kazidomi (BE/FR, ~150k members geschat)</h3>
+<p><strong>Model</strong>: voordeur. €69/jr (€5,75/maand). Lid = toegang tot prijzen <strong>15–50 % onder retail</strong> op gezonde voeding/supplementen [4].</p>
+<p><strong>Kernmechaniek</strong>: aggregatie van EU-suppliers (vooral FR/IT), eigen merk &quot;Kazidomi&quot; private label voor margin pickup. Geen punten-systeem, gewoon &quot;members-prijs vs. niet-leden-prijs&quot;. Geen cashback.</p>
+<p><strong>Issues</strong>:</p>
+<ul>
+<li>Member-retentie publiek niet gerapporteerd; consumentenforums (Trustpilot 3,4/5) noemen frequente niet-leverbare items en lange wachttijden [4].</li>
+<li>Brand-perceptie zwak: functioneel maar geen editorial laag, geen community-gevoel.</li>
+<li><strong>Direct concurrent voor V4U Shop</strong> — V4U&#39;s editorial premium positionering is het differentiërende strijd.</li>
+</ul>
+<p><strong>Lessen voor V4U</strong>: het Belgische voorbeeld toont dat <strong>lifestyle-voordeur-membership in BE werkt</strong> (€69/jr is geaccepteerd prijspunt), maar dat puur prijs-arbitrage zonder editorial laag aanleiding geeft tot churn-druk zodra alternatieven (Amazon, Bol, Holland &amp; Barrett) competitief worden.</p>
+<hr>
+<h2>Cluster 2 — Lifestyle / community membership</h2>
+<h3>Equinox (US, $1B+ revenue, ~700k members)</h3>
+<p><strong>Model</strong>: premium fitness. Single-club $200/maand, all-access $260+, E by Equinox (signature) $4.000+/jr [5].</p>
+<p><strong>Kernmechaniek</strong>: het lidmaatschap is <strong>status én utility</strong>. Renewal komt uit (1) toegang tot specifieke clubs in werkomgeving (utility), (2) sociale herkenning (&quot;Equinox-member&quot; als identiteitsmarker), (3) high switch cost (initiation fee, gewoonten, instructor-relaties).</p>
+<p><strong>Geen cashback, geen punten.</strong> Wel: occasionele perks (gratis personal training session, retail-tegoed bij renewal). Punten zouden de premium positionering ondergraven.</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li>Voor premium positionering kan <strong>afwezigheid van een loyalty-programma</strong> een statement zijn. &quot;We zijn niet de Bonuskaart.&quot;</li>
+<li>Renewal-anker komt uit <strong>sociale identiteit + sunk cost (gewoonte)</strong>, niet uit financiële prikkel.</li>
+<li>V4U&#39;s coaching-pijler heeft hetzelfde potentieel: coach-cliënt-relatie = hoge switch cost.</li>
+</ul>
+<h3>Tracksmith (US, ~70k members, runwear merk)</h3>
+<p><strong>Model</strong>: gratis &quot;Amateur Support Program&quot; (geen lidmaatschap-fee), maar exclusief voor amateur-athletes met race-times. Geeft 10 % korting + race-bib reimbursement + exclusieve events [6].</p>
+<p><strong>Kernmechaniek</strong>: <strong>gating door identiteit, niet door geld</strong>. Je verdient lidmaatschap door wie je bent (amateur runner met legitimiteit), niet door wat je betaalt. Hoogwaardige community-dichtheid.</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li><strong>Hybride model</strong>: open commerce + besloten community-laag waar identiteit het ticket is. Past bij V4U&#39;s &quot;ankerplek&quot; filosofie.</li>
+<li>&quot;10 % korting + iets exclusiefs&quot; is meer waard dan &quot;punten-systeem&quot; voor een merk dat status verkoopt.</li>
+</ul>
+<h3>Soho House (global, ~200k+ members, £300M+ revenue-range volgens MCG-rapportages)</h3>
+<p><strong>Model</strong>: gated community. Local £1.460/jr, Every House £2.890/jr. Wachtlijsten, ballot-systeem, expliciete artistic/creative-criteria voor toelating [7].</p>
+<p><strong>Kernmechaniek</strong>: schaarste + curatie + fysieke ankerplekken. Geen cashback. Member-only events + restaurants + co-working zijn de waarde.</p>
+<p><strong>Retentie</strong>: niet publiek, maar IPO-prospectus (2021) noemde ~95 % retentie pre-pandemic [7]. Wel: financiële verliezen blijven groot wegens fysieke capex.</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li><strong>Schaarste werkt</strong> voor premium positionering, maar vereist dat de waarde fysiek/exclusief is.</li>
+<li>Cap op aantal members → wachtlijst-mechaniek → marketing-engine in zichzelf.</li>
+<li><strong>Risico</strong>: heel kapitaalintensief. V4U kan dit niet 1-op-1 nadoen, maar wel een <strong>cohort-cap</strong> in jaar 1 (&quot;Founder&#39;s Circle, 250 plekken&quot;) gebruiken om dezelfde dynamiek aan te zwengelen.</li>
+</ul>
+<hr>
+<h2>Cluster 3 — Premium D2C met loyalty-laag</h2>
+<h3>Hims &amp; Hers (US, $1,2 mrd revenue, ~2,4M subscribers)</h3>
+<p><strong>Model</strong>: geen membership-fee. Subscription op recept (per maand per product). &quot;Free shipping for life&quot; voor wie minimaal één actief abonnement heeft [8].</p>
+<p><strong>Kernmechaniek</strong>: het abonnement IS het lidmaatschap. Geen punten, geen cashback. Retention via subscription-stickiness, refill-friction (cancel-friction in goede zin), en doctor-patient-relatie.</p>
+<p><strong>Lessen voor V4U</strong>: <strong>een abonnement op een dienst</strong> (coaching-uren, supplement-refill) kan funct​ioneren als lidmaatschap zonder dat het zo heet. Voor V4U&#39;s coaching-pijler is dit de natuurlijke vorm.</p>
+<h3>Patagonia (US, ~$1,5 mrd revenue)</h3>
+<p><strong>Model</strong>: geen membership-fee. <strong>&quot;Action Works&quot;</strong> is een gratis community-platform dat klanten verbindt met milieu-activisme; daarnaast standaard kortingen + Worn Wear (tweedehands programma) [9].</p>
+<p><strong>Kernmechaniek</strong>: brand-loyalty komt uit waarden-alignment, niet uit financiële prikkel. Reparatie-garantie levenslang, recycle-programma — allemaal <strong>anti-cashback</strong> signalen (we willen dat je minder koopt).</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li>Een merk dat <strong>moreel kapitaal</strong> heeft, hoeft geen cashback. De waarden zijn de retentie-anker.</li>
+<li>Voor V4U is dit een waarschuwing: als cashback de centrale loyalty-claim wordt, riskeert het merk te kantelen van editorial-premium naar transactioneel.</li>
+</ul>
+<h3>REI Co-op (US, ~$3,9 mrd revenue, ~24M members)</h3>
+<p><strong>Model</strong>: <strong>eenmalig $30 lifetime membership-fee</strong>. Member krijgt jaarlijkse &quot;dividend&quot; = 10 % van je aankopen retour, uit te geven in de winkel. Coop-stemrecht over board [10].</p>
+<p><strong>Kernmechaniek</strong>: dividend = cashback in store-credit, jaarlijks uitgekeerd. Eénmaal lid = altijd lid. Heel hoge retentie (lifetime), maar gemiddelde uitgave per member sterk variabel.</p>
+<p><strong>Lessen voor V4U</strong>:</p>
+<ul>
+<li><strong>Eénmalige lidmaatschap-fee</strong> is een interessante variant voor &quot;founder&#39;s circle&quot; — lage friction, hoge commitment.</li>
+<li>10 %-dividend in store credit is een mooi cashback-anker maar werkt alleen als er voldoende winkelassortiment is om de credits in te besteden (V4U Shop moet daarvoor klaar zijn).</li>
+</ul>
+<hr>
+<h2>Cluster 4 — BE/NL e-commerce loyalty-ankers</h2>
+<h3>Picnic (NL, ~$1 mrd revenue, geen lidmaatschap)</h3>
+<p><strong>Model</strong>: gratis bezorging vanaf €25, geen membership-fee. Maar <strong>gedragsmatig membership-achtig</strong>: vaste tijdsslots, vaste route, herhalingsgewoonte. Geen punten, geen cashback.</p>
+<p><strong>Lessen voor V4U</strong>: <strong>routine creëert lock-in zonder fee</strong>. Voor V4U is dit relevant voor coaching (vaste sessies) en members-rituals (maandelijkse delivery, wekelijkse newsletter).</p>
+<h3>Bol.com Plus / Albert Heijn Premium (NL)</h3>
+<ul>
+<li><strong>Bol Plus</strong>: €13,99/jr → gratis bezorging + exclusieve deals. Renewal ~80 %, snelgroeiend [11].</li>
+<li><strong>AH Premium</strong>: €1/maand → 5× per week korting op één item, gratis bezorging. Renewal niet publiek [12].</li>
+</ul>
+<p><strong>Lessen voor V4U</strong>: NL/BE-consument <strong>accepteert membership-fees onder €15/jr ruim</strong>, en boven €60/jr alleen als de waarde-prop concreet en wekelijks zichtbaar is. <strong>De gevarenzone is €20-50/jr</strong> — daar verwacht de consument substantiële waarde zonder dat de aankoopfrequentie hem gewend maakt.</p>
+<h3>HelloFresh (BE/NL, ~€7,5 mrd revenue)</h3>
+<p><strong>Model</strong>: geen lidmaatschap, wel abonnement op maaltijdboxen. Cancel anytime. Cashback-promoties bij re-activatie (na cancel) zijn standaard win-back-tactiek.</p>
+<p><strong>Lessen voor V4U</strong>: cashback als <strong>re-activation tool</strong> (niet als retention tool) is een onderschatte mechaniek. Lapsed members terughalen met &quot;€20 cashback voor je eerste maand terug&quot; werkt vaak beter dan continu-cashback.</p>
+<hr>
+<h2>Cross-cluster patronen</h2>
+<h3>Wat werkt consistent</h3>
+<ol>
+<li><strong>Voordeur-modellen halen hogere retentie</strong> dan opt-in-loyalty (Costco/Sam&#39;s &gt;89 % vs. typische punten-programs 25-40 %) [13].</li>
+<li><strong>Cash-uitgedrukte waarde</strong> (cashback óf zichtbare savings) wint van punten qua perceived value (Thrive savings-display, REI dividend, Sam&#39;s Plus cashback) — bevestigt 10a in dropshipping-rapport.</li>
+<li><strong>Identiteit + sociale claim</strong> drijft renewal in premium segment (Equinox, Tracksmith, Soho House).</li>
+<li><strong>Tweetiers</strong> (basis + premium met cashback-cap) bewezen upsell-engine (Costco Executive, Sam&#39;s Plus).</li>
+<li><strong>Sponsored / sociale missie</strong> geeft renewal-friction (Thrive&#39;s &quot;gift a membership&quot; model).</li>
+</ol>
+<h3>Wat faalt consistent</h3>
+<ol>
+<li><strong>Punten-systemen zonder cash-equivalent</strong> hebben breakage-rates van 30-50 % en irriteren members [13].</li>
+<li><strong>Premium-pricing zonder fysieke of identitaire schaarste</strong> mislukt (talloze &quot;premium membership&quot; launches in D2C 2020-2023 die geen renewal halen) [14].</li>
+<li><strong>Cashback boven 10 %</strong> ondermijnt prijsperceptie — members beginnen te wachten op cashback-acties [13].</li>
+<li><strong>Membership-fee + onbeperkte cashback</strong> is een gevaarlijke combinatie zonder cap (financiële blootstelling, members &quot;spelen&quot; het systeem).</li>
+<li><strong>Lange wachtlijsten</strong> werken alleen als de waarde-prop écht schaars is (Soho House) — anders frustreren ze.</li>
+</ol>
+<h3>Tussen €0 en €299/jaar — wat is verdedigbaar voor BE-lifestyle?</h3>
+<table>
+<thead>
+<tr>
+<th>Prijsband</th>
+<th>Voorbeelden</th>
+<th>V4U-relevantie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>€0 (free + paid upsell)</td>
+<td>Tracksmith, Patagonia, Hims</td>
+<td>Te weinig commitment-signaal voor een ankerplek-merk</td>
+</tr>
+<tr>
+<td>€1-15/jr</td>
+<td>Bol Plus, AH Premium</td>
+<td>Verwarrend laag voor een editorial premium-positionering</td>
+</tr>
+<tr>
+<td>€30-69/jr</td>
+<td>Thrive, Kazidomi, REI lifetime $30</td>
+<td><strong>Sweet spot voor BE-lifestyle voordeur</strong></td>
+</tr>
+<tr>
+<td>€100-200/jr</td>
+<td>Costco Executive, REI mid-tier</td>
+<td>Werkt als waarde concreet meetbaar is in euro&#39;s bespaard</td>
+</tr>
+<tr>
+<td>€300-1.500/jr</td>
+<td>Equinox, Soho House Local</td>
+<td>Vereist fysieke ankerplek of identiteits-status</td>
+</tr>
+<tr>
+<td>€2.000+/jr</td>
+<td>Soho House Every House, E by Equinox</td>
+<td>Niet relevant voor V4U launch-fase</td>
+</tr>
+</tbody></table>
+<p>V4U valt naar alle waarschijnlijkheid in de <strong>€69-149/jr-zone</strong> voor het launch-aanbod, afhankelijk van hoe sterk de coaching/events-component is op moment van lancering.</p>
+<hr>
+<h2>Bronnen</h2>
+<p>[1] Costco Wholesale FY2024 10-K Annual Report; Costco IR (Q1 FY2025); RetailDive renewal analysis 2024.
+[2] Thrive Market press kit 2024; Modern Retail &quot;Why Thrive Market&#39;s social mission drives retention&quot; (2023); founder interviews on Acquired.fm podcast.
+[3] Sam&#39;s Club / Walmart Inc. FY2025 10-K; Plus tier reporting.
+[4] Kazidomi.com pricing page (mei 2026); Trustpilot reviews; LeFigaro &quot;Kazidomi le Costco belge du bio&quot; (2022).
+[5] Equinox brand kit; The Wall Street Journal &quot;Equinox&#39;s E club&quot; (2023); Bloomberg fitness market analysis.
+[6] Tracksmith.com Amateur Support Program; founder interview Runner&#39;s World (2024); company press kit.
+[7] Soho House IPO prospectus S-1 (2021); Membership Collective Group annual report 2023.
+[8] Hims &amp; Hers Q4 2024 earnings; subscription retention disclosure.
+[9] Patagonia Provisions impact report 2024; Worn Wear program data.
+[10] REI Co-op 2024 stewardship report; member dividend disclosure.
+[11] Bol.com Plus persbericht 2024; ABN AMRO retail-analyse 2024.
+[12] Albert Heijn Premium launch persbericht 2023; AD.nl review.
+[13] Salesforce Customer Loyalty Report 2024; Bond Loyalty Report 2024.
+[14] CB Insights &quot;D2C loyalty failures 2020-2023&quot; analysis.</p>
+<blockquote>
+<p><strong>Trainingsdata-disclaimer</strong>: getallen voor retention rates, revenue en member counts zijn waar mogelijk uit Tier-1 bronnen, maar sommige (Soho House post-IPO, Kazidomi member-count) zijn schattingen uit secundaire media. Voor go-live decisions worden actuele Tier-1 cijfers herverifieerd.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-archetypes">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 03 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Lidmaatschapsarchetypes</h1>
+        <p class="chapter-intro">Vijf architecturele opties (voordeur, premium-laag, founder’s circle, pay-as-you-go, coöperatie) met V4U-fit per pijler.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Scope</strong>: 5 architecturele opties voor het V4U-lidmaatschap, elk uitgewerkt naar prijs-anker, mechaniek, V4U-fit per pijler en risico&#39;s. Geijkt aan 10a-benchmarks.</p>
+<hr>
+<h2>Het kader: drie keuzes die alles bepalen</h2>
+<p>Voordat de archetypes neergezet worden, drie onafhankelijke ontwerpkeuzes die elk archetype invult:</p>
+<table>
+<thead>
+<tr>
+<th>Keuze</th>
+<th>Opties</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Rol</strong></td>
+<td>Voordeur · premium-laag · hybride</td>
+<td>Bepaalt wie de site überhaupt kan gebruiken</td>
+</tr>
+<tr>
+<td><strong>Prijsmodel</strong></td>
+<td>Eénmalig · jaarlijks · maandelijks · tiered</td>
+<td>Bepaalt cash-flow timing + renewal-dynamiek</td>
+</tr>
+<tr>
+<td><strong>Gating</strong></td>
+<td>Open · cohort-cap · invite-only</td>
+<td>Bepaalt schaarste-perceptie + groei-snelheid</td>
+</tr>
+</tbody></table>
+<p>Elke archetype hieronder is een <strong>specifieke combinatie</strong> van deze drie keuzes.</p>
+<hr>
+<h2>Archetype 1 — De Voordeur (Kazidomi/Thrive/Costco-stijl)</h2>
+<p><strong>Combinatie</strong>: voordeur · jaarlijks · open.</p>
+<p><strong>Pitch</strong>: &quot;V4U is een ankerplek voor wie bewust wil leven. Je wordt lid voor €89/jaar; daarmee krijg je toegang tot de winkel met members-prijzen, de coaching-kennisbank, het maandelijkse editorial magazine en de members-events. Niet-leden zien een editorial homepage maar kunnen niet kopen of boeken.&quot;</p>
+<p><strong>Mechaniek</strong>:</p>
+<ul>
+<li>Eén tier, één prijs. €89/jaar (placeholder — zie 11-simulatie).</li>
+<li>Cashback in euro&#39;s op shop-aankopen (placeholder 8 %), zichtbaar in checkout als &quot;Vandaag bespaard: €X,XX&quot;.</li>
+<li>Coaching-uren à la carte tegen members-tarief.</li>
+</ul>
+<p><strong>V4U-fit per pijler</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Pijler</th>
+<th align="center">Fit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coaching</td>
+<td align="center">✅ Members-tarief op losse uren of pakket; intake gratis voor leden</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td align="center">✅✅ Hart van het model — cashback flow</td>
+</tr>
+<tr>
+<td>Members (community/content)</td>
+<td align="center">✅✅ Inherent: lid = member</td>
+</tr>
+<tr>
+<td>Partners</td>
+<td align="center">✅ Members-only partnerangebote</td>
+</tr>
+<tr>
+<td>Events</td>
+<td align="center">✅ Members-only of members-voorrang</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td align="center">✅ Wat er klaarstaat, members-only</td>
+</tr>
+</tbody></table>
+<p><strong>Sterktes</strong>:</p>
+<ul>
+<li>Renewal-anker bewezen (Costco 92 %, Thrive &gt;70 %).</li>
+<li>Eén identiteit voor V4U: simpel intern, simpel naar buiten.</li>
+<li>Cashback wordt expliciet zichtbaar gemaakt → versterkt perceptie.</li>
+</ul>
+<p><strong>Zwaktes / risico&#39;s</strong>:</p>
+<ul>
+<li><strong>Acquisitie-friction</strong>: niet-leden kunnen niet &quot;proeven&quot;. Vereist sterk editorial-homepage + duidelijke waarde-prop.</li>
+<li><strong>Te vroeg lanceren</strong> = te dun aanbod. Pas hanteerbaar als coaching + shop + events allemaal minstens op MVP-niveau live zijn.</li>
+<li>Membership-fee subsidieert in dropshipping-rapport-scenario&#39;s de shop-marge — als shop niet snel volwassen wordt, dragen de eerste members financieel niet hun deel.</li>
+</ul>
+<p><strong>Past bij V4U als</strong>: alle pijlers tegelijk klaar zijn voor productie. Niet als launch-model in maand 1.</p>
+<hr>
+<h2>Archetype 2 — De Premium-laag (Bol Plus / Sam&#39;s Club Plus / Equinox-tier-model)</h2>
+<p><strong>Combinatie</strong>: premium-laag · jaarlijks of maandelijks · open.</p>
+<p><strong>Pitch</strong>: &quot;V4U is voor iedereen open: lees het magazine, browse de shop, boek een losse coaching-sessie. Wil je verder gaan? Word V4U-Lid voor €99/jaar: cashback op alles, gratis intake, members-events, partnerangebote.&quot;</p>
+<p><strong>Mechaniek</strong>:</p>
+<ul>
+<li>Twee bestaansvormen: bezoeker (gratis) en lid (€99/jaar of €11/maand).</li>
+<li>Bezoekers betalen full price op shop + coaching.</li>
+<li>Leden krijgen 8 % cashback (in euro&#39;s) op shop, 15 % op coaching, gratis intake, members-events.</li>
+<li>Cashback gecapped op €500/jaar (Sam&#39;s Plus-formule) om financiële blootstelling te bewaken.</li>
+</ul>
+<p><strong>V4U-fit per pijler</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Pijler</th>
+<th align="center">Fit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coaching</td>
+<td align="center">✅ Werkt: bezoekers betalen normaal, leden krijgen perks</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td align="center">✅ Werkt: bezoekers kunnen kopen, leden krijgen cashback</td>
+</tr>
+<tr>
+<td>Members</td>
+<td align="center">✅✅ Members-only events/content geclusterd in betaalde laag</td>
+</tr>
+<tr>
+<td>Partners</td>
+<td align="center">✅ Members-only partner-deals</td>
+</tr>
+<tr>
+<td>Events</td>
+<td align="center">✅ Bezoekers: betalend ticket. Leden: gratis of korting</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td align="center">✅ Bezoekers basis, leden uitgebreid</td>
+</tr>
+</tbody></table>
+<p><strong>Sterktes</strong>:</p>
+<ul>
+<li><strong>Acquisitie-friction laag</strong>: iedereen kan aan boord komen, conversie naar lid komt na waardeling.</li>
+<li><strong>Upsell-engine</strong> bewezen (Sam&#39;s Plus, Bol Plus).</li>
+<li>Phased rollout mogelijk: lanceer eerst als open platform, voeg lidmaatschap toe wanneer waarde-prop helder is.</li>
+</ul>
+<p><strong>Zwaktes / risico&#39;s</strong>:</p>
+<ul>
+<li><strong>Dubbele identiteit</strong> intern: bezoekers vs. leden — twee user-journeys, twee prijslijsten, twee content-states.</li>
+<li><strong>Cannibalisering</strong>: als bezoekers ook goede ervaring krijgen, waarom upgraden? Vereist scherp afstemmen van wat exclusief is voor leden.</li>
+<li><strong>Maandelijks abonnement</strong> verhoogt churn-druk (3-7 % maandelijks typisch in lifestyle); jaarlijks lager (15-30 % jaarlijks) maar cash upfront.</li>
+</ul>
+<p><strong>Past bij V4U als</strong>: lancering in fases en de pijlers ongelijk volwassen zijn. <strong>Meest haalbare launch-model</strong>.</p>
+<hr>
+<h2>Archetype 3 — De Founder&#39;s Circle (Soho House-light / Tracksmith-stijl)</h2>
+<p><strong>Combinatie</strong>: voordeur OF premium-laag · jaarlijks · <strong>cohort-cap (bv. 250 plekken)</strong>.</p>
+<p><strong>Pitch</strong>: &quot;V4U opent met een Founder&#39;s Circle: 250 oprichters-leden, €149/jaar, met levenslang behoud van die prijs. Founders krijgen mee-beslissingsrecht over de eerste partnerships, een fysieke welkomsbox, en een naamvermelding op de site. Wachtlijst voor wie na 250 wil instappen.&quot;</p>
+<p><strong>Mechaniek</strong>:</p>
+<ul>
+<li>Cap op aantal members (250 of 500) in launch-cohort.</li>
+<li>Hogere fee dan reguliere membership (€149/jr vs €89/jr) want exclusiviteit.</li>
+<li><strong>Levenslange prijsgarantie</strong> = renewal-anker.</li>
+<li>Optioneel: stemrecht over partner-keuze, jaarlijkse oprichters-bijeenkomst.</li>
+<li>Cashback identiek aan reguliere members.</li>
+</ul>
+<p><strong>V4U-fit per pijler</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Pijler</th>
+<th align="center">Fit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coaching</td>
+<td align="center">✅ Founders krijgen voorrang op coach-agenda</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td align="center">✅ Standaard cashback</td>
+</tr>
+<tr>
+<td>Members</td>
+<td align="center">✅✅ Sterk gemeenschapsgevoel door cohort-effect</td>
+</tr>
+<tr>
+<td>Partners</td>
+<td align="center">✅✅ Founders selecteren mee — werkt voor partner-acquisitie</td>
+</tr>
+<tr>
+<td>Events</td>
+<td align="center">✅✅ Founders-only kick-off event genereert content/PR</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td align="center">✅ Standaard</td>
+</tr>
+</tbody></table>
+<p><strong>Sterktes</strong>:</p>
+<ul>
+<li><strong>Marketing-engine in zichzelf</strong>: cap + wachtlijst = scarcity-story, geschikt voor pers en social.</li>
+<li><strong>Cash upfront</strong>: 250 × €149 = €37.250 launch-funding zonder externe financiering.</li>
+<li><strong>Hoogwaardige feedback-loop</strong>: founders zijn investerend, betrokken, geven scherp signaal.</li>
+<li>Past bij V4U&#39;s &quot;ankerplek&quot;-filosofie en moreel-georiënteerde brand.</li>
+</ul>
+<p><strong>Zwaktes / risico&#39;s</strong>:</p>
+<ul>
+<li><strong>Schaarste moet echt zijn</strong>, anders schaadt het de geloofwaardigheid. Als de 250-cap snel verhoogd wordt, voelt het manipulatief.</li>
+<li><strong>Niet schaalbaar als enkele model</strong>: na 250 founders is een tweede archetype nodig (waarschijnlijk Premium-laag of Voordeur) voor doorgroei.</li>
+<li><strong>Levenslange prijsgarantie</strong> is een verplichting die later moeilijk ingetrokken kan worden.</li>
+</ul>
+<p><strong>Past bij V4U als</strong>: launch-modus in jaar 1, met expliciete plan voor &quot;post-founders&quot; model in jaar 2.</p>
+<hr>
+<h2>Archetype 4 — Pay-as-you-go + bundles (geen lidmaatschap)</h2>
+<p><strong>Combinatie</strong>: geen membership · per-transactie · open.</p>
+<p><strong>Pitch</strong>: &quot;V4U is open. Je betaalt voor wat je gebruikt: €X per coaching-uur, retailprijs op de shop, ticketprijs op events. Wil je voordeel? Koop een <strong>coaching-bundle</strong> (5 sessies voor de prijs van 4) of een <strong>jaarpas</strong> voor events. Geen abonnement, geen verplichting.&quot;</p>
+<p><strong>Mechaniek</strong>:</p>
+<ul>
+<li>Geen recurring fee.</li>
+<li>Cashback in euro&#39;s op aankopen, geldig voor 12 maanden, uit te geven aan eender wat op V4U.</li>
+<li>Bundle-aanbiedingen genereren upfront cash zonder lidmaatschap-juridische verplichting.</li>
+</ul>
+<p><strong>V4U-fit per pijler</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Pijler</th>
+<th align="center">Fit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coaching</td>
+<td align="center">✅✅ Bundles werken natuurlijk</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td align="center">✅ Cashback werkt zonder lidmaatschap</td>
+</tr>
+<tr>
+<td>Members</td>
+<td align="center">❌ Geen members-laag — community-gevoel moeilijk</td>
+</tr>
+<tr>
+<td>Partners</td>
+<td align="center">⚠️ Werkt minder — partners vragen om &quot;ons publiek = members&quot; propositie</td>
+</tr>
+<tr>
+<td>Events</td>
+<td align="center">✅ Ticketverkoop + jaarpas</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td align="center">⚠️ Wie krijgt toegang? Iedereen → geen exclusiviteit</td>
+</tr>
+</tbody></table>
+<p><strong>Sterktes</strong>:</p>
+<ul>
+<li><strong>Nul friction</strong> voor nieuwe bezoekers.</li>
+<li><strong>Geen renewal-cliff</strong> want geen renewal.</li>
+<li><strong>Geen juridische verplichting</strong> rond pre-betaalde diensten (eenvoudiger T&amp;C, geen voorschot-balans).</li>
+</ul>
+<p><strong>Zwaktes / risico&#39;s</strong>:</p>
+<ul>
+<li><strong>Geen voorspelbare recurring revenue</strong> → moeilijker plannen, financieren, partners overtuigen.</li>
+<li><strong>Geen sticky community</strong> → V4U&#39;s pijler &quot;Members&quot; wordt zwak.</li>
+<li><strong>Concurrentievoordeel wegval</strong>: zonder lidmaatschap is V4U &quot;weer een shop met coaching erbij&quot;.</li>
+<li>Pijler &quot;Partners&quot; verliest momentum: partners vragen demografische exclusiviteit, niet &quot;iedereen die ooit iets gekocht heeft&quot;.</li>
+</ul>
+<p><strong>Past bij V4U als</strong>: tijdelijke phase-0-modus om vraagvalidatie te doen zonder lidmaatschap-machinerie te bouwen. <strong>Niet als eindmodel</strong> voor een ankerplek-merk.</p>
+<hr>
+<h2>Archetype 5 — De Coöperatie (REI-stijl, lifetime fee)</h2>
+<p><strong>Combinatie</strong>: voordeur · eenmalig (lifetime) · open.</p>
+<p><strong>Pitch</strong>: &quot;V4U is een coöperatie: betaal éénmalig €99 om lid te worden voor het leven. Elk jaar krijg je 10 % van je shop-aankopen terug als &#39;V4U-dividend&#39;, uit te geven aan eender wat op het platform. Geen jaarlijkse renewal, geen verrassingen.&quot;</p>
+<p><strong>Mechaniek</strong>:</p>
+<ul>
+<li>Eénmalige fee bij toetreding (€99 placeholder).</li>
+<li>Lifetime status, geen renewal-cliff.</li>
+<li>Cashback = jaarlijks &quot;dividend&quot; gebaseerd op aankopen (10 % store credit, niet euro&#39;s).</li>
+<li>Cashback alleen besteedbaar op V4U → geen cash uit.</li>
+</ul>
+<p><strong>V4U-fit per pijler</strong>: vergelijkbaar met Voordeur, met als verschil dat de cashflow-piek upfront is en er geen recurring revenue is uit membership.</p>
+<p><strong>Sterktes</strong>:</p>
+<ul>
+<li><strong>Heel lage cancel-friction</strong> (er is niets om te cancelen). Hoge &quot;psychologische retentie&quot;.</li>
+<li><strong>Cashback in store-credit</strong> blijft op platform — alle uitgegeven cashback wordt opnieuw revenue.</li>
+<li><strong>Coöperatief framing</strong> sluit aan bij V4U&#39;s morele positionering (&quot;we zijn een ankerplek, geen aandeelhouders-bedrijf&quot;).</li>
+</ul>
+<p><strong>Zwaktes / risico&#39;s</strong>:</p>
+<ul>
+<li><strong>Geen recurring revenue uit membership</strong> → groei van member-base genereert eenmalig kapitaal, niet jaarlijkse abonnementsstroom. Cashflow-planning moeilijker.</li>
+<li><strong>Lifetime verplichting</strong>: members verwachten dat V4U decennia bestaat. Hoog moreel commitment van V4U richting members.</li>
+<li><strong>Cashback dividend pas jaarlijks</strong> → minder directe gratificatie dan &quot;vandaag bespaard&quot;-formule.</li>
+<li>Schaalt traag in begin: 250 lifetime-fees à €99 = €24.750 cash, maar daarna geen volgend jaar-stroom.</li>
+</ul>
+<p><strong>Past bij V4U als</strong>: een <strong>morele positionering</strong> centraal staat en de klant bereid is langetermijn-commitment aan te gaan met de members. <strong>Sterke kandidaat voor founder&#39;s-fase</strong>.</p>
+<hr>
+<h2>Vergelijkingsmatrix</h2>
+<table>
+<thead>
+<tr>
+<th>Archetype</th>
+<th align="center">Brand-fit</th>
+<th align="center">Launch-haalbaar</th>
+<th align="center">Recurring revenue</th>
+<th align="center">Renewal-anker</th>
+<th align="center">Risico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Voordeur</td>
+<td align="center">✅✅</td>
+<td align="center">⚠️ vereist volwassen pijlers</td>
+<td align="center">✅✅</td>
+<td align="center">✅✅</td>
+<td align="center">Te vroeg = thin</td>
+</tr>
+<tr>
+<td>2. Premium-laag</td>
+<td align="center">✅</td>
+<td align="center">✅✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">Cannibalisering</td>
+</tr>
+<tr>
+<td>3. Founder&#39;s Circle</td>
+<td align="center">✅✅</td>
+<td align="center">✅✅</td>
+<td align="center">✅ (cohort)</td>
+<td align="center">✅✅</td>
+<td align="center">Niet schaalbaar alleen</td>
+</tr>
+<tr>
+<td>4. Pay-as-you-go</td>
+<td align="center">⚠️</td>
+<td align="center">✅✅</td>
+<td align="center">❌</td>
+<td align="center">❌</td>
+<td align="center">Geen community-anker</td>
+</tr>
+<tr>
+<td>5. Coöperatie</td>
+<td align="center">✅✅</td>
+<td align="center">⚠️ vereist morele lading</td>
+<td align="center">❌ (eenmalig)</td>
+<td align="center">✅✅</td>
+<td align="center">Cash-flow plannen</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Voor-aanbeveling (uit te werken in 12-advies)</h2>
+<p><strong>De winnende combinatie lijkt een hybride van archetypes 3 + 2</strong>:</p>
+<ol>
+<li><strong>Launch met Founder&#39;s Circle (archetype 3)</strong>: cap 250-500 plekken à €149/jr, levenslange prijsgarantie. Genereert launch-cash, marketing-story, hoogwaardige cohort.</li>
+<li><strong>Na cap: open Premium-laag (archetype 2)</strong>: €89-99/jr standard membership, met cashback-cap €500/jr, voor doorgroei.</li>
+<li><strong>Optioneel jaar 3+</strong>: introduce hogere Voordeur-tier (archetype 1) als gating toegevoegde waarde brengt (bv. fysieke ankerplek live).</li>
+</ol>
+<p>Detail-simulatie en eind-aanbeveling in <code>11-simulatie.md</code> en <code>12-advies-roadmap.md</code>.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-cashback">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 04 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Cashback- en punten-mechaniek</h1>
+        <p class="chapter-intro">Zes design-dimensies (currency, accrual, redemption, expiry, stacking, transparantie) plus juridisch BE-kader.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Scope</strong>: de mechaniek-laag onder elk lidmaatschapsarchetype. Welke &quot;currency&quot; gebruik je, hoe wordt ze verdiend, hoe uitgegeven, wanneer verloopt ze, hoe stapelt ze, en hoe communiceer je dat. Geijkt aan 10a-benchmarks en gedragseconomische literatuur.</p>
+<hr>
+<h2>Dimensie 1 — Currency-type: euro&#39;s, punten, credits of unlocks?</h2>
+<p>Vier types, elk met een andere psychologische werking en juridische lading.</p>
+<h3>Euro&#39;s (cash-equivalent)</h3>
+<p>&quot;Vandaag bespaard: €4,80.&quot; De waarde is direct uitleesbaar; geen mental math nodig.</p>
+<ul>
+<li><strong>Wint qua perceived value</strong> (Thrive Market, REI dividend, Sam&#39;s Plus) — bevestigd in onderzoek van Bond Loyalty Report 2024 [1].</li>
+<li>Vereist back-end-boekhouding: cashback = passief op de V4U-balans tot ingewisseld.</li>
+<li>Juridisch: lijkt op geschenkbon → in BE 5-jarige verjaringstermijn voor cadeaubonnen (Boek VI WER + circulaire); cashback geserveerd als &quot;store credit&quot; valt meestal onder dezelfde regels.</li>
+</ul>
+<h3>Punten</h3>
+<p>&quot;Je hebt 480 V4U-punten verdiend.&quot; Vraagt mentale conversie (480 punten = €4,80? of €2,40?). Conversion-rate kan dynamisch (V4U bepaalt) — voordeel én gevaar.</p>
+<ul>
+<li><strong>Verliest qua perceived value</strong> maar <strong>scoort hoger op breakage</strong> (30-50 % van punten worden nooit ingewisseld) [1][2].</li>
+<li>Pas op voor &quot;punten-inflatie&quot;-perceptie: als members merken dat 1.000 punten weinig waard zijn, ondermijnt het loyaliteit.</li>
+<li>Past bij <strong>gamificatie-stijl</strong> programs (vluchtmaatschappij, hotel), niet bij editorial premium.</li>
+</ul>
+<h3>Credits</h3>
+<p>&quot;Je hebt €4,80 aan V4U-tegoed.&quot; Cash-equivalent qua weergave, maar <strong>expliciet niet uitkeerbaar in euro&#39;s</strong> — alleen besteedbaar binnen V4U.</p>
+<ul>
+<li>Beste van beide werelden voor de operator: cash-look voor de member, on-platform-spend gegarandeerd.</li>
+<li>Vereist duidelijke T&amp;C (&quot;niet inwisselbaar voor cash&quot;), wat onder BE-recht moet bij cadeaubonnen [3].</li>
+<li>REI dividend werkt zo (10 % store credit jaarlijks uitgekeerd).</li>
+</ul>
+<h3>Unlocks / perks</h3>
+<p>&quot;Als lid krijg je gratis intake, voorrang op events, members-prijs op alles.&quot; Geen currency, geen accrual — pure capability-flip.</p>
+<ul>
+<li><strong>Hoogste retentie-effect per euro investering</strong> in lifestyle-segmenten (Equinox, Soho House) [4].</li>
+<li>Past bij premium positionering omdat het transactionele karakter wegvalt.</li>
+<li>Werkt niet alleen — vrijwel altijd gecombineerd met één van bovenstaande currencies.</li>
+</ul>
+<h3>V4U-aanbeveling</h3>
+<p><strong>Combinatie: euro&#39;s (op shop) + unlocks (op coaching/events/community)</strong>. Cash-equivalent geeft tastbare ROI op de commerce-laag, unlocks geven status/utility op de service-laag. Punten worden expliciet vermeden — past niet bij editorial premium-merk en oogst breakage-irritatie.</p>
+<hr>
+<h2>Dimensie 2 — Accrual: waar verdient een member?</h2>
+<p>Drie hoofdvragen:</p>
+<h3>Op welke aankopen wordt cashback opgebouwd?</h3>
+<ul>
+<li>Optie A: alleen shop-aankopen (eenvoudig, transparant).</li>
+<li>Optie B: shop + coaching-sessies (incentive om dieper aankoopgedrag te tonen).</li>
+<li>Optie C: shop + coaching + events + partner-aankopen (maximale stickiness, maar boekhouding wordt complex).</li>
+</ul>
+<p><strong>V4U-aanbeveling</strong>: optie B in launch. Cashback op shop (8 %) + coaching (5 %). Events en partners zijn al een aparte deal-laag; cashback erop staplen vertroebelt.</p>
+<h3>Met welk percentage?</h3>
+<p>Industry-benchmarks:</p>
+<ul>
+<li>Lage range: 1-3 % (klassieke credit-card rewards, Bonuskaart-equivalent — voelt verwaarloosbaar).</li>
+<li>Middenrange: <strong>5-10 %</strong> (Sam&#39;s Plus 2 % gecapped, REI 10 % jaarlijks dividend, V4U-placeholder 8 %).</li>
+<li>Hoge range: 10-20 % (alleen verdedigbaar bij hoge prijzen + lage frequentie, of als launch-promotie).</li>
+</ul>
+<p><strong>V4U-aanbeveling</strong>: <strong>8 % op shop, 5 % op coaching</strong> als baseline. Past in de &quot;voelbaar zonder marge-erosie&quot; zone. Concrete validatie via simulatie (zie 11).</p>
+<h3>Reguliere of bonus-accrual?</h3>
+<ul>
+<li>Reguliere accrual: vast % op elke aankoop.</li>
+<li>Bonus-events: tijdelijke verhogingen (&quot;dubbele cashback in maart&quot;, &quot;10 % cashback op coaching deze week&quot;).</li>
+</ul>
+<p><strong>V4U-aanbeveling</strong>: launch met <strong>alleen reguliere accrual</strong>. Bonus-events als tactische tool achter de hand houden voor re-activation campagnes (HelloFresh-formule, 10a §HelloFresh).</p>
+<hr>
+<h2>Dimensie 3 — Redemption: waar kan je het uitgeven?</h2>
+<p>Drie modellen:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Hoe</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Auto-apply</strong></td>
+<td>Cashback wordt automatisch verrekend bij volgende aankoop boven X €</td>
+<td>Hoogste utilisatie, minste friction (Thrive)</td>
+</tr>
+<tr>
+<td><strong>Manual redeem</strong></td>
+<td>Member kiest expliciet &quot;cashback inzetten&quot; bij checkout</td>
+<td>Lagere utilisatie (15-30 % breakage), member voelt agency</td>
+</tr>
+<tr>
+<td><strong>Periodic payout</strong></td>
+<td>Eens per jaar uitgekeerd als store credit (REI dividend)</td>
+<td>Sterke marketing-moment (jaarlijkse &quot;thank you&quot;-mail), lage utilisatie</td>
+</tr>
+</tbody></table>
+<p><strong>V4U-aanbeveling</strong>: <strong>manual redeem als default + maandelijkse e-mail-reminder</strong> voor open saldo &gt; €15. Geeft member gevoel van controle (past bij editorial premium &quot;voor wie bewust kiest&quot;) maar voorkomt dat saldo onnodig vergaart en irritatie wekt.</p>
+<hr>
+<h2>Dimensie 4 — Expiry: vervaltermijn</h2>
+<p>Drie opties:</p>
+<ul>
+<li><strong>Geen expiry</strong>: members-vriendelijk, maar bouwt een open balans-verplichting op die juridisch en boekhoudkundig blijft hangen.</li>
+<li><strong>Korte expiry (3-6 maanden)</strong>: dwingt frequentie, maar voelt &quot;gemeen&quot;. Past niet bij V4U-toon.</li>
+<li><strong>Middel expiry (12-24 maanden)</strong>: industry-standaard voor lifestyle/retail; in BE de jure-grens voor cadeaubonnen is <strong>5 jaar verjaringstermijn</strong>, maar je mag contractueel een korter venster afspreken via T&amp;C [3].</li>
+</ul>
+<p><strong>V4U-aanbeveling</strong>: <strong>24 maanden expiry vanaf laatste accrual</strong>. Long enough om geen vijandig te voelen, kort genoeg om de balans-verplichting beheersbaar te houden. Reset bij elke nieuwe aankoop. Expliciet in T&amp;C, transparant gecommuniceerd in members-dashboard.</p>
+<hr>
+<h2>Dimensie 5 — Stacking: combineerbaar met andere kortingen?</h2>
+<p>Het stacking-vraagstuk is een van de <strong>meest onderschatte risico&#39;s</strong> in loyalty-design. Drie regimes:</p>
+<h3>Open stacking (alles cumuleert)</h3>
+<p>Member kan cashback + member-discount + tijdelijke promotie + verjaardags-coupon stapelen. Resultaat: piek-marge-erosie tijdens campagnes, members &quot;wachten op de sale&quot; om te kopen.</p>
+<h3>Geen stacking (één voordeel per aankoop)</h3>
+<p>Member kiest: óf cashback verdienen, óf actie-prijs benutten. Eenvoudig, maar voelt restrictief.</p>
+<h3>Selectieve stacking (V4U-aanbeveling)</h3>
+<p>Cashback ALTIJD verdiend, ongeacht andere kortingen (omdat het een lidmaatschap-recht is). <strong>Maar</strong>: tijdelijke promoties zijn óf de korting óf bonus-cashback, nooit beide. Voorkomt marge-piek-erosie.</p>
+<table>
+<thead>
+<tr>
+<th>Combinatie</th>
+<th align="center">Toegestaan?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cashback + member-discount (member-prijs)</td>
+<td align="center">✅ (allebei zijn membership-rechten)</td>
+</tr>
+<tr>
+<td>Cashback + tijdelijke campagne-korting</td>
+<td align="center">⚠️ Alleen één van beide</td>
+</tr>
+<tr>
+<td>Cashback + welkomscoupon</td>
+<td align="center">✅ Eenmalig bij first-purchase</td>
+</tr>
+<tr>
+<td>Cashback + cadeaubon</td>
+<td align="center">✅</td>
+</tr>
+<tr>
+<td>Cashback + cashback-inwisseling op zelfde order</td>
+<td align="center">⚠️ Alleen accrual OF redemption, niet beide op dezelfde order</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Dimensie 6 — Transparantie &amp; communicatie</h2>
+<p>De zwakste schakel in 80 % van loyalty-programs: members <strong>weten niet wat ze hebben en hoe ze het kunnen gebruiken</strong> [1].</p>
+<h3>Wat werkt (uit 10a-benchmarks)</h3>
+<ul>
+<li><strong>Productpagina toont</strong>: &quot;Member-cashback: €X,XX&quot;. Direct zichtbaar in euro&#39;s, niet in punten.</li>
+<li><strong>Checkout toont</strong>: &quot;Vandaag bespaard: €X,XX&quot; + &quot;Cashback verdiend: €X,XX&quot;. Twee aparte regels, niet samengevoegd.</li>
+<li><strong>Members-dashboard</strong>: actueel saldo + accrual-historie + expiry-datum per traunche.</li>
+<li><strong>Maandelijkse e-mail</strong>: editorial nieuwsbrief sluit af met &quot;Je V4U-balans: €X,XX (verloopt op DD/MM/YYYY)&quot;.</li>
+</ul>
+<h3>Wat niet werkt</h3>
+<ul>
+<li>Punten zonder cash-equivalent (&quot;je hebt 1.250 punten&quot; zonder context).</li>
+<li>Cashback alleen zichtbaar in account-pagina, niet in checkout-flow.</li>
+<li>Onderscheid tussen &quot;verdiend&quot;, &quot;in afwachting&quot;, &quot;beschikbaar&quot; zonder uitleg (klassieke airline-misery).</li>
+</ul>
+<hr>
+<h2>Anti-patronen: wat NIET te doen</h2>
+<ol>
+<li><strong>&quot;Mystery tiers&quot;</strong> — members weten niet welk tier ze hebben of hoe ze stijgen.</li>
+<li><strong>Variable accrual</strong> (&quot;vandaag 5 %, morgen 8 %&quot;) zonder logica → wantrouwen.</li>
+<li><strong>Cap zonder communicatie</strong> — member denkt 8 % te verdienen op €1.000, krijgt €40 omdat cap onbekend was. Maakt brand-vertrouwen kapot.</li>
+<li><strong>Loyalty als wapen</strong> (&quot;verlies je punten als je 6 maanden niets koopt&quot;) — pushte vooral airline-haat van consumenten.</li>
+<li><strong>Punten met geheime verandering van conversion rate</strong> (Marriott Bonvoy 2018-gate) — bestempelt het programma als oneerlijk.</li>
+</ol>
+<hr>
+<h2>Juridisch checkpunt (BE) — kort</h2>
+<p>Cashback / store credit valt onder <strong>cadeaubon-regelgeving</strong> (FOD Economie circulaire 2024) wanneer:</p>
+<ul>
+<li>de uit te keren waarde <strong>vooraf gedefinieerd</strong> is (8 % cashback = vooraf gedefinieerd, ja),</li>
+<li>de member ze <strong>alleen op het V4U-platform</strong> kan besteden,</li>
+<li>er sprake is van <strong>een tegoed dat overdraagbaar of inwisselbaar</strong> is.</li>
+</ul>
+<p>Implicaties:</p>
+<ul>
+<li>T&amp;C moet expiry expliciet vermelden en redelijk zijn (max ~24-36 mnd in praktijk acceptabel).</li>
+<li>Cashback-saldo moet als <strong>passief op de balans</strong> gerapporteerd worden (relevant voor jaarrekening V4U BV).</li>
+<li>BTW: cashback-uitkering vermindert de belastbare basis op de tweede aankoop, niet op de eerste. Boekhouder dient dit correct te boeken.</li>
+<li><strong>Niet inwisselbaar voor cash</strong> moet expliciet in T&amp;C en checkout.</li>
+</ul>
+<p>Volledig juridisch advies komt na advocaat-review pre-launch.</p>
+<hr>
+<h2>Bronnen</h2>
+<p>[1] Bond Loyalty Report 2024 — &quot;Punten vs. cash mechanics&quot; hoofdstuk.
+[2] Salesforce Customer Loyalty Report 2024 — breakage benchmarks.
+[3] FOD Economie circulaire &quot;Cadeaubons en kortingsbonnen&quot; (versie 2024); Boek VI WER art. VI.84 e.v.
+[4] Bain &amp; Co &quot;Customer Loyalty in Premium Lifestyle&quot; rapport (2023).</p>
+<blockquote>
+<p><strong>Trainingsdata-disclaimer</strong>: gedragseconomische benchmarks (breakage 30-50 %, perceived-value spreads) komen uit publiek beschikbare loyalty-rapporten en mogen als orde-van-grootte gebruikt worden. Voor V4U-specifieke validatie zijn deze pas hard na eigen meting (eerste 6 maanden post-launch).</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-simulatie">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 05 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Unit-economics simulatie</h1>
+        <p class="chapter-intro">Negen scenario’s (3 prijzen × 3 cashback-percentages) plus Founder’s Circle en Coöperatie-runs, met gevoeligheidsanalyse.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Doel</strong>: orde-van-grootte unit-economics voor V4U-membership over de meest waarschijnlijke combinaties. Cijfers zijn <strong>ramingen</strong> op basis van 10a-benchmarks, 10b-archetypes en V4U pijler-aannames; vóór go-live ijken aan pilot-data.</p>
+<p><strong>Opzet</strong>: 3 prijsniveaus (€69 / €99 / €149 per jaar) × 3 cashback-percentages op shop (5 % / 8 % / 12 %) = <strong>9 scenario&#39;s</strong>. Cashback op coaching staat in alle scenario&#39;s vast op <strong>5 %</strong> conform de aanbeveling in 12-advies-roadmap; de cashback-as wordt op de shop gevarieerd omdat daar de marge-druk concentreert. Plus 2 contextuele runs: Founder&#39;s Circle (€149 cap 250) en Coöperatie (€99 eenmalig).</p>
+<hr>
+<h2>Kwaliteit van de aannames</h2>
+<ul>
+<li>Lidmaatschap-renewal-percentages komen uit 10a-benchmarks (Costco 92 %, Thrive &gt;70 %, BE-lifestyle gemiddeld 60-75 %).</li>
+<li>Aantal aankopen per member per jaar is een <strong>placeholder</strong> (5 shop-orders + 3 coaching-uren) gebaseerd op vergelijkbare members-only-platformen — niet V4U-gemeten.</li>
+<li>Gemiddelde mandgrootte (€40 shop, €85 coaching) komt uit dropshipping-rapport 10c-aannames en V4U&#39;s beoogde positionering.</li>
+<li>Cashback-utilisatie (75 %) is een midden-aanname tussen industry-breakage (30-50 % = 50-70 % utilisatie) en hoog-engagement-programmen (&gt;85 %).</li>
+<li>Operationele vaste kosten: <strong>€80.000/jaar</strong> (deel-FTE klantsupport + tooling + accounting + payment-processing-baseline). Identiek aan dropshipping 12-aanname voor cross-rapport-consistentie.</li>
+<li>Bron-shop-bruto per order €20 (50 % van €40, Scenario B uit dropshipping-rapport: curated EU-dropship).</li>
+<li>Bron-coaching-bruto per uur €60 (€85 verkoop − €15 cost-of-service − €10 overhead).</li>
+</ul>
+<blockquote>
+<p><strong>Disclaimer</strong>: dit zijn <strong>illustratieve scenario&#39;s</strong>, geen financieel plan. Renewal, mandgrootte en cashback-utilisatie wijzigen materieel met écht V4U-gedrag.</p>
+</blockquote>
+<hr>
+<h2>Aannames die in alle scenario&#39;s gelden</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Waarde</th>
+<th>Toelichting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shop-orders / member / jaar</td>
+<td align="right">5</td>
+<td>Aanname uit 10b benchmarks</td>
+</tr>
+<tr>
+<td>Gem. shop-mand</td>
+<td align="right">€40</td>
+<td>excl. BTW</td>
+</tr>
+<tr>
+<td>Coaching-uren / member / jaar</td>
+<td align="right">3</td>
+<td>Niet alle members coachen</td>
+</tr>
+<tr>
+<td>Gem. coaching-prijs/uur</td>
+<td align="right">€85</td>
+<td>members-tarief</td>
+</tr>
+<tr>
+<td>Shop-brutomarge</td>
+<td align="right">50 % (€20/order)</td>
+<td>curated EU dropship</td>
+</tr>
+<tr>
+<td>Coaching-bruto/uur</td>
+<td align="right">€60</td>
+<td>na cost-of-service + overhead</td>
+</tr>
+<tr>
+<td>Cashback-utilisatie</td>
+<td align="right">75 %</td>
+<td>midden-aanname</td>
+</tr>
+<tr>
+<td>Vaste kosten / jaar</td>
+<td align="right">€80.000</td>
+<td>platform-overhead</td>
+</tr>
+<tr>
+<td>Year-1 → Y2 renewal</td>
+<td align="right">75 %</td>
+<td>midden voor BE-lifestyle</td>
+</tr>
+<tr>
+<td>Y2 → Y3 renewal</td>
+<td align="right">80 %</td>
+<td>conditionele engagement</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Scenario-grid</h2>
+<p>Voor elk scenario in onderstaande tabel berekenen we:</p>
+<ul>
+<li><strong>GMV/member</strong> = aankopen × prijs</li>
+<li><strong>Bruto/member</strong> = shop-bruto + coaching-bruto</li>
+<li><strong>Cashback-kost/member</strong> = (shop-% × €200 + 5 % × €255) × 75 % utilisatie</li>
+<li><strong>Year-1 contribution</strong> = membership-fee + bruto − cashback</li>
+<li><strong>3-jaars LTV</strong> = Y1-contributie × (1 + 0,75 + 0,60) = × 2,35 (cohort-aandeel per jaar; geen prijs-aanpassing in Y2/Y3)</li>
+<li><strong>Breakeven members</strong> = €80.000 / Y1-contribution</li>
+</ul>
+<h3>Vaste rekening (geldt voor alle scenarios)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">Waarde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shop-omzet/member/jaar</td>
+<td align="right">5 × €40 = €200</td>
+</tr>
+<tr>
+<td>Shop-bruto/member/jaar</td>
+<td align="right">5 × €20 = €100</td>
+</tr>
+<tr>
+<td>Coaching-omzet/member/jaar</td>
+<td align="right">3 × €85 = €255</td>
+</tr>
+<tr>
+<td>Coaching-bruto/member/jaar</td>
+<td align="right">3 × €60 = €180</td>
+</tr>
+<tr>
+<td><strong>Totale bruto / member / jaar</strong></td>
+<td align="right"><strong>€280</strong></td>
+</tr>
+<tr>
+<td><strong>Vaste cashback coaching</strong> (5 % × €255 × 75 %)</td>
+<td align="right"><strong>€9,56 / member</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h3>Scenario A — €69/jr × 5 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€69,00</td>
+</tr>
+<tr>
+<td>Bruto (shop + coaching)</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop (5 % × €200 × 75 %)</td>
+<td align="right">– €7,50</td>
+</tr>
+<tr>
+<td>Cashback coaching (5 % × €255 × 75 %)</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€331,94</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV (× 2,35)</td>
+<td align="right"><strong>€780,06</strong></td>
+</tr>
+<tr>
+<td>Breakeven members (Y1)</td>
+<td align="right"><strong>~241</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario B — €69/jr × 8 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€69,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop (8 % × €200 × 75 %)</td>
+<td align="right">– €12,00</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€327,44</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€769,48</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~245</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario C — €69/jr × 12 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€69,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop (12 % × €200 × 75 %)</td>
+<td align="right">– €18,00</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€321,44</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€755,38</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~249</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario D — €99/jr × 5 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€99,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop</td>
+<td align="right">– €7,50</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€361,94</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€850,56</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~221</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario E — €99/jr × 8 % shop-cashback ⭐ (baseline-aanbeveling)</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€99,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop</td>
+<td align="right">– €12,00</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€357,44</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€839,98</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~224</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario F — €99/jr × 12 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€99,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop</td>
+<td align="right">– €18,00</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€351,44</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€825,88</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~228</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario G — €149/jr × 5 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€149,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop</td>
+<td align="right">– €7,50</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€411,94</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€968,06</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~195</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario H — €149/jr × 8 % shop-cashback (Founder&#39;s-tarief)</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€149,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop</td>
+<td align="right">– €12,00</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€407,44</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€957,48</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~197</strong></td>
+</tr>
+</tbody></table>
+<h3>Scenario I — €149/jr × 12 % shop-cashback</h3>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th align="right">Bedrag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership-fee</td>
+<td align="right">€149,00</td>
+</tr>
+<tr>
+<td>Bruto</td>
+<td align="right">€280,00</td>
+</tr>
+<tr>
+<td>Cashback shop</td>
+<td align="right">– €18,00</td>
+</tr>
+<tr>
+<td>Cashback coaching</td>
+<td align="right">– €9,56</td>
+</tr>
+<tr>
+<td><strong>Y1-contributie / member</strong></td>
+<td align="right"><strong>€401,44</strong></td>
+</tr>
+<tr>
+<td>3-jaars LTV</td>
+<td align="right"><strong>€943,38</strong></td>
+</tr>
+<tr>
+<td>Breakeven members</td>
+<td align="right"><strong>~200</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Vergelijkingsoverzicht</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th align="right">Prijs</th>
+<th align="center">Shop-cashback</th>
+<th align="right">Y1/member</th>
+<th align="right">3-jaars LTV</th>
+<th align="center">Breakeven</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">A</td>
+<td align="right">€69</td>
+<td align="center">5 %</td>
+<td align="right">€331,94</td>
+<td align="right">€780,06</td>
+<td align="center">~241</td>
+</tr>
+<tr>
+<td align="center">B</td>
+<td align="right">€69</td>
+<td align="center">8 %</td>
+<td align="right">€327,44</td>
+<td align="right">€769,48</td>
+<td align="center">~245</td>
+</tr>
+<tr>
+<td align="center">C</td>
+<td align="right">€69</td>
+<td align="center">12 %</td>
+<td align="right">€321,44</td>
+<td align="right">€755,38</td>
+<td align="center">~249</td>
+</tr>
+<tr>
+<td align="center">D</td>
+<td align="right">€99</td>
+<td align="center">5 %</td>
+<td align="right">€361,94</td>
+<td align="right">€850,56</td>
+<td align="center">~221</td>
+</tr>
+<tr>
+<td align="center"><strong>E</strong> ⭐</td>
+<td align="right"><strong>€99</strong></td>
+<td align="center"><strong>8 %</strong></td>
+<td align="right"><strong>€357,44</strong></td>
+<td align="right"><strong>€839,98</strong></td>
+<td align="center"><strong>~224</strong></td>
+</tr>
+<tr>
+<td align="center">F</td>
+<td align="right">€99</td>
+<td align="center">12 %</td>
+<td align="right">€351,44</td>
+<td align="right">€825,88</td>
+<td align="center">~228</td>
+</tr>
+<tr>
+<td align="center">G</td>
+<td align="right">€149</td>
+<td align="center">5 %</td>
+<td align="right">€411,94</td>
+<td align="right">€968,06</td>
+<td align="center">~195</td>
+</tr>
+<tr>
+<td align="center">H</td>
+<td align="right">€149</td>
+<td align="center">8 %</td>
+<td align="right">€407,44</td>
+<td align="right">€957,48</td>
+<td align="center">~197</td>
+</tr>
+<tr>
+<td align="center">I</td>
+<td align="right">€149</td>
+<td align="center">12 %</td>
+<td align="right">€401,44</td>
+<td align="right">€943,38</td>
+<td align="center">~200</td>
+</tr>
+</tbody></table>
+<p><strong>Observatie 1</strong>: het verschil tussen 5 % en 12 % shop-cashback is <strong>~€10/member/jaar</strong> in contributie. De cashback-keuze is <strong>psychologisch belangrijker dan financieel</strong>.</p>
+<p><strong>Observatie 2</strong>: het verschil tussen €69 en €149 membership-fee is <strong>€80/member/jaar in directe contributie</strong> (1:1 doorgerekend). De prijs-keuze is <strong>financieel én psychologisch belangrijk</strong>.</p>
+<p><strong>Observatie 3</strong>: breakeven-leden zit in <strong>alle scenario&#39;s tussen 195 en 250</strong> — een haalbare ondergrens voor een launch in BE-lifestyle (vergelijk: dropshipping-rapport 12 schatte 700-800 voor Scenario B). De <strong>coaching-pijler is de grote driver</strong>: zonder coaching-bruto valt de contributie naar ~€85-175/member en stijgt breakeven naar 450+.</p>
+<hr>
+<h2>Contextuele simulatie 1: Founder&#39;s Circle launch (archetype 3)</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Waarde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prijs</td>
+<td>€149/jr</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>250 members</td>
+</tr>
+<tr>
+<td>Cashback</td>
+<td>8 %</td>
+</tr>
+<tr>
+<td>Lifetime prijsgarantie</td>
+<td>Ja</td>
+</tr>
+</tbody></table>
+<h3>Year-1 economics</h3>
+<ul>
+<li>Membership-revenue upfront: 250 × €149 = <strong>€37.250</strong></li>
+<li>Bruto uit aankopen (250 × €280): <strong>€70.000</strong></li>
+<li>Cashback-kost (250 × €21,56): <strong>– €5.390</strong></li>
+<li><strong>Year-1 contributie totaal: €101.860</strong></li>
+<li>Min vaste kosten €80.000 = <strong>€21.860 netto in jaar 1</strong></li>
+</ul>
+<h3>Year-2/3 retentie-gedrag</h3>
+<p>Founder&#39;s-cohorts hebben <strong>typisch +10-15 pp hogere renewal</strong> dan reguliere members (sunk cost, identiteit, lifetime garantie). Aanname: 85 % Y1→Y2, 90 % Y2→Y3.</p>
+<ul>
+<li>Y2: 250 × 85 % × €407,44 = <strong>€86.581</strong></li>
+<li>Y3: 250 × 85 % × 90 % × €407,44 = <strong>€77.923</strong></li>
+</ul>
+<p><strong>3-jaars cumulatieve contributie: €266.364</strong> voor de Founder-cohort alleen. Dat dekt <strong>~3,3×</strong> de jaarlijkse vaste kosten.</p>
+<h3>Marketing-bijeffect</h3>
+<ul>
+<li>250-cap genereert wachtlijst-narrative voor PR en social.</li>
+<li>Lifetime prijsgarantie als sticky-anker.</li>
+<li>Cohort-cohesie geeft hoogwaardige feedback en testimonials voor jaar-2-launch.</li>
+</ul>
+<hr>
+<h2>Contextuele simulatie 2: Coöperatie (archetype 5)</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Waarde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prijs</td>
+<td>€99 eenmalig (lifetime)</td>
+</tr>
+<tr>
+<td>Cashback</td>
+<td>10 % jaarlijks dividend (store credit)</td>
+</tr>
+</tbody></table>
+<h3>Year-1 economics</h3>
+<ul>
+<li>Membership-revenue upfront: aanname 300 leden in Y1 = <strong>€29.700</strong></li>
+<li>Bruto: 300 × €280 = <strong>€84.000</strong></li>
+<li>Cashback (10 % dividend op totale spend €455 × 75 % util = €34,13/member): 300 × €34,13 = <strong>– €10.238</strong></li>
+<li><strong>Year-1 contributie totaal: €103.462</strong></li>
+<li>Min vaste kosten = <strong>€23.462 netto in Y1</strong></li>
+</ul>
+<h3>Year-2/3</h3>
+<ul>
+<li>Geen renewal-revenue → groei moet uit <strong>nieuwe leden</strong> komen.</li>
+<li>Bestaande cohort blijft contribueren via aankopen (geen membership-cliff).</li>
+<li>Aanname: +200 nieuwe lifetime-leden in Y2 (€19.800), +150 in Y3 (€14.850).</li>
+</ul>
+<p><strong>3-jaars cumulatieve contributie: ~€220.000</strong>, lager dan Founder&#39;s Circle door ontbreken van recurring fees én hogere cashback-uitkering op de coaching-pijler.</p>
+<h3>Cashflow-effect</h3>
+<p>Lifetime-model genereert sterke Y1-cashflow maar <strong>vlakt af</strong> zonder constante new-member-acquisitie. Risk: ledenwerving-budget moet voortdurend onderhouden. Founder&#39;s Circle + Premium-laag combinatie is robuuster.</p>
+<hr>
+<h2>Gevoeligheidsanalyse (Scenario E baseline)</h2>
+<p>Wat als de aannames afwijken?</p>
+<table>
+<thead>
+<tr>
+<th>Variabele</th>
+<th align="right">Aanname</th>
+<th align="right">-20 %</th>
+<th align="right">+20 %</th>
+<th>Effect op Y1-contributie/member</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shop-orders/jaar</td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td>±€20</td>
+</tr>
+<tr>
+<td>Coaching-uren/jaar</td>
+<td align="right">3</td>
+<td align="right">2,4</td>
+<td align="right">3,6</td>
+<td>±€36</td>
+</tr>
+<tr>
+<td>Renewal Y1→Y2</td>
+<td align="right">75 %</td>
+<td align="right">60 %</td>
+<td align="right">90 %</td>
+<td>±€55 (3-jaars LTV)</td>
+</tr>
+<tr>
+<td>Cashback-utilisatie</td>
+<td align="right">75 %</td>
+<td align="right">60 %</td>
+<td align="right">90 %</td>
+<td>∓€4,30</td>
+</tr>
+<tr>
+<td>Vaste kosten</td>
+<td align="right">€80k</td>
+<td align="right">€64k</td>
+<td align="right">€96k</td>
+<td>impact alleen op breakeven (~40 leden)</td>
+</tr>
+</tbody></table>
+<p><strong>Conclusie</strong>: het model is <strong>meest gevoelig aan de coaching-pijler</strong> (uren × prijs). Als coaching volledig wegvalt in launch-jaar, valt €170 contributie/member weg (€180 bruto − €9,56 minder cashback) en stijgt breakeven naar ruim 400. Dit bevestigt dat <strong>de launch-volgorde van pijlers</strong> materieel invloed heeft op de membership-economics.</p>
+<hr>
+<h2>Conclusie van de simulatie</h2>
+<ol>
+<li><strong>Optimum baseline</strong> = Scenario E (€99/jr × 8 % shop-cashback + 5 % coaching-cashback): goede balans tussen toegankelijkheid, perceived value en marge.</li>
+<li><strong>Founder&#39;s Circle (€149 × 8 % shop)</strong> is financieel én strategisch superieur als <strong>launch-mechaniek</strong> dankzij upfront cash, marketing-effect en cohort-retentie.</li>
+<li><strong>Shop-cashback-percentage is psychologisch belangrijk maar financieel klein</strong>; ga voor <strong>8 %</strong> als middenweg.</li>
+<li><strong>Breakeven-zone 195-250 leden</strong> is in alle scenarios haalbaar voor een BE-lifestyle launch met aanwezige coaching-pijler.</li>
+<li><strong>De coaching-pijler is de echte ARPU-driver</strong>, niet de membership-fee zelf. Membership-fee is een commitment-signaal, geen primair revenue-product.</li>
+</ol>
+<p>Volledige aanbeveling en roadmap in <code>12-advies-roadmap.md</code>.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-advies">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 06 — V4U Lidmaatschap & Cashback</div>
+        <h1 class="chapter-title">Advies & roadmap</h1>
+        <p class="chapter-intro">Aanbeveling, vijf rails, vier-fasen roadmap, failure-modes en de beslispunten voor de klant.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Datum</strong>: 28 mei 2026
+<strong>Doel</strong>: één concrete aanbeveling met onderbouwing, vijf operationele rails, een 4-fasen roadmap, expliciete failure-modes en een checklist van wat de klant nog moet beslissen.</p>
+<hr>
+<h2>De aanbeveling in één paragraaf</h2>
+<p>V4U lanceert met een <strong>Founder&#39;s Circle</strong> van <strong>250 lifetime-prijsgegarandeerde oprichters-leden</strong> à <strong>€149/jaar</strong>, gevolgd door doorgroei naar een open <strong>Premium-laag</strong> à <strong>€99/jaar</strong> zodra de cap bereikt is. Cashback is <strong>8 % in euro&#39;s op shop-aankopen</strong> en <strong>5 % op coaching-uren</strong>, uitgekeerd als V4U-tegoed dat 24 maanden geldig is, manueel inwisselbaar in checkout, met een jaarcap van €500. De voordeur-optie (geen-lid = geen toegang) komt pas in scope <strong>vanaf jaar 3</strong> wanneer alle pijlers volwassen en consistent geleverd worden.</p>
+<hr>
+<h2>Waarom deze keuze</h2>
+<h3>Waarom Founder&#39;s Circle als launch?</h3>
+<p>Vier strategische redenen:</p>
+<ol>
+<li><strong>Cashflow upfront</strong>: 250 × €149 = €37.250 in week 1 — equivalent van ~5 maanden vaste-kosten-buffer zonder externe financiering nodig.</li>
+<li><strong>Marketing-engine</strong>: cap van 250 + lifetime prijsgarantie geeft scarcity-story voor pers, social en partnergesprekken. Hetzelfde mechanisme dat Tracksmith en Soho House gebruiken (10a §Cluster 2).</li>
+<li><strong>Cohort-retentie</strong>: founders-cohorts halen typisch +10-15 pp hogere renewal door sunk cost + identiteit. Simulatie 11 toont 3-jaars cumulatieve contributie van ~€266k voor enkel de founder-cohort — ruim 3× jaarlijkse vaste kosten.</li>
+<li><strong>Feedback-loop</strong>: 250 investerende members geven scherp signaal over wat werkt en wat niet, voordat het model naar bredere doelgroep gaat. Klassieke beta-cohort-functie.</li>
+</ol>
+<h3>Waarom doorgroei via Premium-laag (archetype 2), niet Voordeur (archetype 1)?</h3>
+<p>De voordeur is brand-strategisch wenselijk maar <strong>operationeel risicovol</strong> zolang niet alle pijlers volwassen zijn. Premium-laag geeft V4U:</p>
+<ul>
+<li><strong>Acquisitie zonder friction</strong>: niet-leden kunnen het magazine lezen, een losse coaching-sessie boeken, een product kopen — en daarna upgraden.</li>
+<li><strong>Phased pillar-rollout</strong>: pijlers mogen op verschillende snelheden volwassen worden zonder dat niet-leden zich buitengesloten voelen.</li>
+<li><strong>Lagere risico op &quot;thin launch&quot;-perceptie</strong>: voordeur lanceren met een dunne shop voelt manipulatief.</li>
+</ul>
+<p>De voordeur blijft een <strong>toekomstige optie</strong> wanneer V4U Shop ≥150 SKU&#39;s heeft, coaching-team gegroeid is, en events maandelijks gedraaid worden.</p>
+<h3>Waarom Coöperatie (archetype 5) afvalt voor launch?</h3>
+<p>Sterk model met morele verwantschap met V4U, maar:</p>
+<ul>
+<li><strong>Geen recurring revenue</strong> maakt cashflow-planning lastig.</li>
+<li><strong>Lifetime verplichting</strong> is ingrijpend om in jaar 1 vast te leggen zonder operationele zekerheid.</li>
+<li>Kan <strong>wel</strong> in jaar 2-3 als optionele &quot;V4U Founder Forever&quot;-tier (combinatie van archetype 3 en 5) worden geïntroduceerd voor de meest betrokken members.</li>
+</ul>
+<h3>Waarom geen punten-systeem?</h3>
+<p>Drie redenen, geijkt aan 10a + 10c:</p>
+<ul>
+<li><strong>Editorial premium-positionering</strong> verdraagt geen gamificatie-mechaniek (Equinox-principe).</li>
+<li><strong>Perceived value</strong> in euro&#39;s is bewezen sterker dan in punten (Thrive Market-formule).</li>
+<li><strong>Breakage-irritatie</strong> (30-50 % van punten wordt nooit ingewisseld) ondergraaft brand-vertrouwen voor een member-platform dat juist op vertrouwen drijft.</li>
+</ul>
+<hr>
+<h2>De vijf operationele rails</h2>
+<h3>Rail 1 — Lidmaatschap als commitment-signaal, niet als revenue-product</h3>
+<ul>
+<li>Membership-fee genereert ~25 % van de Y1-contributie per member; <strong>~75 % komt uit aankopen</strong> (shop + coaching). Membership-fee is een <strong>filter voor intent</strong>, niet de primaire economic engine.</li>
+<li>Communicatie behandelt het lidmaatschap als toetreden tot een gemeenschap, niet als koopabonnement.</li>
+<li>Renewal-marketing focus op gemeenschap en gerealiseerde voordelen, niet op &quot;verleng je abonnement&quot;.</li>
+</ul>
+<h3>Rail 2 — Twee membership-types vanaf launch, derde optie later</h3>
+<ol>
+<li><strong>Founder&#39;s Circle</strong> (jaar 1): €149/jr, cap 250, lifetime prijsgarantie.</li>
+<li><strong>Premium-laag</strong> (Fase 3, maand 10-15 — of eerder zodra Founder-cap vol én pijlers voldoende geleverd zijn): €99/jr, open, geen cap.</li>
+<li><strong>Coöperatieve lifetime-tier</strong> (jaar 2-3): €499 eenmalig voor levenslange status, ingevoerd na bewezen retentie en aanwezig product-aanbod.</li>
+</ol>
+<p><strong>Geen tier proliferation</strong>. Drie tiers max ooit; vier is verwarrend en cannibaliseert.</p>
+<h3>Rail 3 — Cashback in euro&#39;s, met cap en duidelijke regels</h3>
+<ul>
+<li><strong>8 % op shop-aankopen, 5 % op coaching-uren</strong> (members-tarief).</li>
+<li>Uitkering als <strong>V4U-tegoed</strong> (store credit, niet inwisselbaar voor cash — duidelijk in T&amp;C).</li>
+<li><strong>Jaarcap €500</strong> per member voor financiële blootstelling (Sam&#39;s Plus-formule).</li>
+<li><strong>Expiry 24 maanden</strong> vanaf laatste accrual, reset bij elke nieuwe aankoop.</li>
+<li><strong>Manual redeem</strong> in checkout (member kiest expliciet &quot;tegoed inzetten&quot;).</li>
+<li><strong>Selectieve stacking</strong>: cashback altijd verdiend; tijdelijke promoties of cashback, nooit beide.</li>
+<li><strong>Auto-resync</strong> met partner-aanbod en events vermijden in launch (te complex; later mogelijk).</li>
+</ul>
+<h3>Rail 4 — Editorial transparantie als brand-uiting</h3>
+<ul>
+<li><strong>Productpagina</strong>: &quot;Member-cashback: €X,XX&quot; zichtbaar in euro&#39;s, niet in punten.</li>
+<li><strong>Checkout</strong>: &quot;Vandaag bespaard: €X,XX&quot; + &quot;Cashback verdiend: €X,XX&quot; op twee aparte regels.</li>
+<li><strong>Members-dashboard</strong>: actueel saldo + accrual-historie per tranche + expiry-datum.</li>
+<li><strong>Maandelijkse editorial mail</strong>: sluit af met saldo-update + verloopdatum (geen aparte loyalty-mail — alles in V4U-toon).</li>
+</ul>
+<h3>Rail 5 — Juridisch en boekhoudkundig schoon vanaf dag 1</h3>
+<ul>
+<li><strong>T&amp;C in NL + FR</strong>, juridisch nagekeken pre-launch, expliciet over cashback-mechaniek, expiry, niet-inwisselbaarheid in cash, jaarcap.</li>
+<li><strong>Cashback-balans als passief</strong> op de jaarrekening V4U BV (boekhouder briefen vóór go-live).</li>
+<li><strong>BTW-correctheid</strong>: cashback-inzet vermindert belastbare basis op de tweede aankoop, niet op de eerste — geverifieerd met accountant.</li>
+<li><strong>Founder&#39;s-lifetime prijsgarantie</strong> opgenomen in T&amp;C als contractuele verplichting; clausule over wat gebeurt bij verkoop / fusie / stopzetting V4U BV.</li>
+<li><strong>Data-management</strong>: members-database in EU (GDPR-conform), opt-out voor mail, recht op uitwissing met procedure voor open cashback-saldo bij uitwissing.</li>
+</ul>
+<hr>
+<h2>Roadmap — 4 fases</h2>
+<h3>Fase 1: Founders-launch (maand 1-3)</h3>
+<ul>
+<li>Juridische setup: T&amp;C, BV-structuur, accountant-briefing voor cashback-passief.</li>
+<li>Members-dashboard en cashback-mechaniek technisch live (MVP: accrual, redeem, saldo, expiry-tracker).</li>
+<li>250-cap landingspagina online, wachtlijst-mechaniek, lifetime-prijs-T&amp;C.</li>
+<li>Founders-launch: PR-go-live, social, partner-pre-announcement.</li>
+<li>Doel: <strong>250 founders binnen 12 weken</strong>.</li>
+</ul>
+<h3>Fase 2: Pijler-deepening voor founders (maand 4-9)</h3>
+<ul>
+<li>Coaching, shop, events leveren consistent aan founders-cohort.</li>
+<li>Maandelijkse founder-only events of bijeenkomsten (digitaal of fysiek).</li>
+<li>Cashback-data verzamelen: feitelijke shop-orders/member, coaching-uren/member, redemption-pattern.</li>
+<li><strong>Eerste validatie van Scenario E-aannames</strong> (zie simulatie 11).</li>
+<li>Doel: 80 %+ founders-engagement, gemeten via aankopen + sessie-deelname.</li>
+</ul>
+<h3>Fase 3: Open Premium-launch (maand 10-15)</h3>
+<ul>
+<li>Premium-laag (€99/jr) gelanceerd voor publiek; Founder&#39;s Circle gesloten.</li>
+<li>Founders-cohort krijgt expliciete erkenning op site (&quot;Founders since 2026&quot;-badge).</li>
+<li>Cashback-mechaniek ongewijzigd; alleen prijspunt verschilt.</li>
+<li>Marketing-narrative: &quot;Founders setteden de fundamenten — sluit nu aan.&quot;</li>
+<li>Doel: <strong>400-600 totale members</strong> tegen maand 15.</li>
+</ul>
+<h3>Fase 4: Voordeur-optie evalueren (maand 18-24)</h3>
+<ul>
+<li>Audit: zijn alle pijlers volwassen? Shop ≥150 SKU&#39;s, coaching-team ≥3 coaches, events maandelijks, partners actief.</li>
+<li>Indien ja: optie om naar voordeur-model te schakelen (Costco/Thrive-stijl).</li>
+<li>Indien nee: blijf bij Premium-laag, verfijn cashback-mechaniek, overweeg coöperatieve-tier introductie.</li>
+<li>Beslismoment door management + advies van eerste 100 founders (mee-besluitvorming = brand-promise).</li>
+</ul>
+<hr>
+<h2>Failure-modes om te vermijden</h2>
+<ol>
+<li><strong>Vier-tier-systeem in launch</strong> (&quot;Brons / Zilver / Goud / Platinum&quot;) — verwarrend, cannibalisering, geen enkel premium-merk doet dit succesvol.</li>
+<li><strong>Cashback in punten</strong> met geheime conversion-rate — vertrouwens-killer (Marriott Bonvoy 2018).</li>
+<li><strong>Lange wachtlijst zonder echte schaarste</strong> — voelt manipulatief, schaadt brand (vermijdbaar door cap = cap, niet &quot;we hebben er nog 50 plekken bij gevonden&quot;).</li>
+<li><strong>Te vroeg overstap naar voordeur-model</strong> — als shop dun is, niet-leden lopen weg, geen acquisitie meer.</li>
+<li><strong>Cashback boven 10 %</strong> als baseline — members beginnen te wachten op acties, marge-erosie, brand kantelt naar transactioneel.</li>
+<li><strong>Geen jaarcap op cashback</strong> — financiële blootstelling onbeheersbaar bij zwaar-uitgevende members.</li>
+<li><strong>Cashback verdiend op cashback</strong> — geen cashback opbouwen op orders waarop cashback wordt ingewisseld; dit voorkomt double-dipping.</li>
+<li><strong>Lifetime-garantie zonder exit-clausule</strong> — leg in T&amp;C vast wat gebeurt bij V4U-overdracht of stopzetting.</li>
+</ol>
+<hr>
+<h2>Wat de klant nog moet beslissen</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Beslispunt</th>
+<th>Default-voorstel</th>
+<th>Deadline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td>Founder&#39;s prijs</td>
+<td>€149/jr</td>
+<td>Vóór Fase 1 start</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td>Founder&#39;s cap</td>
+<td>250 plekken</td>
+<td>Vóór Fase 1 start</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td>Premium-prijs (post-cap)</td>
+<td>€99/jr</td>
+<td>Vóór Fase 3 start</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td>Cashback shop / coaching</td>
+<td>8 % / 5 %</td>
+<td>Vóór mechaniek-build (Fase 1)</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td>Jaarcap cashback</td>
+<td>€500</td>
+<td>Vóór mechaniek-build</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td>Expiry-termijn</td>
+<td>24 maanden</td>
+<td>Vóór T&amp;C-finalisatie</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td>Founder&#39;s exclusieve perks</td>
+<td>Lifetime prijs + naamvermelding + mee-besluitvorming partner-keuze</td>
+<td>Vóór Fase 1 communicatie</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td>Coöperatieve lifetime-tier (€499)</td>
+<td>Ja, jaar 2-3 review</td>
+<td>Niet urgent</td>
+</tr>
+<tr>
+<td align="center">9</td>
+<td>Voordeur-evaluatie criteria</td>
+<td>Shop ≥150 SKU, ≥3 coaches, maandelijkse events</td>
+<td>Vóór Fase 4</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td>Cashback uitgeefbaar op</td>
+<td>Shop + coaching (niet events/partners voorlopig)</td>
+<td>Vóór mechaniek-build</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Slotwoord</h2>
+<p>Het model staat of valt met <strong>één strategische keuze</strong>: behandel het lidmaatschap als een <strong>commitment-signaal voor toetreding tot een gemeenschap</strong>, niet als koopabonnement met perks. Alle benchmark-winnaars (Costco, Thrive, Equinox, Tracksmith, Soho House) delen die mentaliteit. De Belgische voorbeelden die struggelen (Kazidomi qua brand-perceptie, talloze D2C-loyalty-launches 2020-2023) verlieren wanneer ze het lidmaatschap als transactionele upsell positioneren.</p>
+<p>V4U heeft de morele en editorial lading om het commitment-signaal geloofwaardig te maken. Founder&#39;s Circle is de geijkte mechaniek om die geloofwaardigheid in week 1 hard te maken.</p>
+</div>
+    </section>
+</body>
+</html>
