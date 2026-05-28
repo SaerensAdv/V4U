@@ -161,3 +161,21 @@ id = "DGlHAfeP2yfycNjd4Qql4"
 uri = "file://attached_assets/V4U-Lidmaatschap-Concept-2026.pdf"
 type = "pdf"
 title = "V4U Lidmaatschap-concept — wat zit er binnen?"
+
+[[outputs]]
+id = "8cksrcru28HWTqWqHp-cK"
+uri = "file://attached_assets/V4U-Netwerk-en-Partners-2026.pdf"
+type = "pdf"
+title = "V4U Netwerk & Partners — verkenning"
+
+[[outputs]]
+id = "KgtOXsUiFF9y2D5UJQRSN"
+uri = "file://attached_assets/V4U-Events-2026.pdf"
+type = "pdf"
+title = "V4U Events — verkenning"
+
+[[outputs]]
+id = "FkA6vmqOM-P71Dj6vZTup"
+uri = "file://attached_assets/V4U-Tools-2026.pdf"
+type = "pdf"
+title = "V4U Tools — verkenning"

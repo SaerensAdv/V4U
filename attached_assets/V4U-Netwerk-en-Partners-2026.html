@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>V4U — Netwerk & Partners 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Geist', sans-serif;
+        font-size: 9pt;
+        color: #6b6f76;
+      }
+    }
+    @page :first { margin: 0; }
+    @page cover { margin: 0; }
+
+    :root {
+      --bone: #F6F1E8;
+      --bone-2: #EFE7D7;
+      --ink: #0E1014;
+      --sage: #3F5E50;
+      --tangerine: #E8763C;
+      --cobalt: #2E5BE6;
+      --sky: #A8C0FF;
+      --muted: #6b6f76;
+      --line: rgba(14,16,20,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; }
+
+    .cover {
+      page: cover;
+      width: 210mm; height: 297mm;
+      background:
+        radial-gradient(ellipse 120% 80% at 80% -10%, rgba(168,192,255,.55), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 0% 30%, rgba(232,118,60,.18), transparent 65%),
+        radial-gradient(ellipse 100% 70% at 50% 110%, rgba(46,91,230,.20), transparent 60%),
+        linear-gradient(180deg, #F6F1E8 0%, #EAF0FB 100%);
+      position: relative;
+      padding: 28mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cover-mark { font-family: 'Instrument Serif', serif; font-size: 28pt; letter-spacing: 0.02em; }
+    .cover-meta { text-align: right; line-height: 1.7; opacity: .75; }
+    .cover-main { margin-top: 0; }
+    .cover-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 18mm;
+    }
+    .cover-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 64pt;
+      line-height: .98;
+      letter-spacing: -0.015em;
+      margin: 0 0 10mm 0;
+      max-width: 165mm;
+    }
+    .cover-title em { font-style: italic; color: var(--cobalt); }
+    .cover-sub {
+      font-size: 13pt;
+      line-height: 1.5;
+      max-width: 130mm;
+      color: var(--ink);
+      opacity: .82;
+      font-family: 'Geist', sans-serif;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); opacity: .7;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
+    }
+
+    .toc { page-break-after: always; padding: 4mm 0 0 0; }
+    .toc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6mm;
+    }
+    .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42pt;
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 14mm 0;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-top: 1px solid var(--line); padding: 8mm 0 6mm 0; }
+    .toc-list li:last-child { border-bottom: 1px solid var(--line); }
+    .toc-list a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--ink); }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; color: var(--cobalt);
+      letter-spacing: .1em;
+      width: 22px;
+    }
+    .toc-list .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt;
+      line-height: 1.1;
+      flex: 1;
+      margin: 0;
+    }
+    .toc-dots { display: none; }
+    .toc-intro {
+      margin: 3mm 0 0 36px;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 145mm;
+    }
+
+    .chapter { page-break-before: always; }
+    .chapter-head { margin-bottom: 10mm; }
+    .chapter-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+    .chapter-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36pt;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin: 0 0 6mm 0;
+      max-width: 165mm;
+    }
+    .chapter-intro {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: .82;
+      margin: 0 0 5mm 0;
+      max-width: 155mm;
+    }
+    .chapter-rule { width: 18mm; height: 1.5px; background: var(--cobalt); margin-bottom: 6mm; }
+
+    .chapter-body h1, .chapter-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.15;
+      margin: 12mm 0 4mm 0;
+      letter-spacing: -.005em;
+      page-break-after: avoid;
+    }
+    .chapter-body h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 16pt;
+      margin: 8mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body h4 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sage);
+      margin: 6mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body p { margin: 0 0 3mm 0; max-width: 165mm; }
+    .chapter-body strong { font-weight: 600; color: var(--ink); }
+    .chapter-body em { font-style: italic; }
+    .chapter-body a { color: var(--cobalt); text-decoration: none; border-bottom: 1px dotted var(--cobalt); }
+
+    .chapter-body ul, .chapter-body ol { margin: 0 0 4mm 0; padding-left: 6mm; }
+    .chapter-body li { margin-bottom: 1.5mm; }
+
+    .chapter-body blockquote {
+      margin: 4mm 0; padding: 4mm 6mm;
+      background: var(--bone-2);
+      border-left: 3px solid var(--tangerine);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+    .chapter-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      background: var(--bone-2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .chapter-body pre {
+      background: var(--ink); color: var(--bone);
+      padding: 4mm; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .chapter-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .chapter-body table {
+      width: 100%; border-collapse: collapse;
+      margin: 4mm 0 6mm 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body table th {
+      text-align: left;
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sage);
+      padding: 3mm 3mm 2mm 0;
+      border-bottom: 1.5px solid var(--ink);
+      vertical-align: bottom;
+    }
+    .chapter-body table td {
+      padding: 2.5mm 3mm 2.5mm 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .chapter-body table tr:last-child td { border-bottom: 0; }
+
+    .chapter-body hr { border: 0; border-top: 1px solid var(--line); margin: 8mm 0; }
+
+    h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+  </style>
+</head>
+<body>
+  
+    <section class="cover">
+      <div class="cover-top">
+        <div class="cover-mark">V4U</div>
+        <div class="cover-meta">Voor / V for Unity<br/>Verkenning · vertrouwelijk<br/>28 mei 2026</div>
+      </div>
+      <div class="cover-main">
+        <div class="cover-eyebrow">Verkenning · Editie 04</div>
+        <h1 class="cover-title">Hoe wordt het <em>partner-netwerk</em> van V4U?</h1>
+        <p class="cover-sub">Een verkenning van de partner-pijler: netwerk in plaats van directory, welke types partners passen, hoe de samenwerking relationeel en commercieel werkt, een uitrol in drie cirkels, en vier beslispunten voor de klant.</p>
+      </div>
+      <div class="cover-bottom">
+        <div>vforunity.be</div>
+        <div class="cover-badge">Curatie · Model · Uitrol</div>
+      </div>
+    </section>
+  
+    <section class="toc">
+      <div class="toc-eyebrow">Inhoud</div>
+      <h1 class="toc-title">Wat zit erin</h1>
+      <ul class="toc-list">
+      <li>
+        <a href="#sec-samenvatting">
+          <span class="toc-num">00</span>
+          <span class="toc-title">Samenvatting: de partner-pijler in één blik</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Belangrijkste aanbevelingen, wat dit document wel en niet doet, en in welke volgorde te lezen.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-is-de-partnerpijler">
+          <span class="toc-num">01</span>
+          <span class="toc-title">Wat is de partner-pijler (en wat niet)?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Definitie, het onderscheid netwerk vs directory, waarom curatie de kern is, en de cliënt-vraag waar de pijler antwoord op geeft.</p>
+      </li>
+      <li>
+        <a href="#sec-partnertypes">
+          <span class="toc-num">02</span>
+          <span class="toc-title">Welke types partners passen bij V4U?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vier categorieën kandidaat-partners met fit en aandachtspunten, het curatie-filter, en hoeveel partners bij launch.</p>
+      </li>
+      <li>
+        <a href="#sec-model">
+          <span class="toc-num">03</span>
+          <span class="toc-title">Hoe de samenwerking werkt: relationeel en commercieel</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">De coach als toegangspunt, drie oplopende commerciële modellen, het integriteits-principe, en wat partner en V4U elkaar geven.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-eerst">
+          <span class="toc-num">04</span>
+          <span class="toc-title">Wat eerst, wat later?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Een uitrol in drie cirkels — eerste partners, verdieping, ankerplek-ambitie — en de valkuil om te vermijden.</p>
+      </li>
+      <li>
+        <a href="#sec-beslispunten">
+          <span class="toc-num">05</span>
+          <span class="toc-title">Beslispunten voor de klant</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vier beslispunten (P1-P4) die scherp moeten zijn voordat de partner-pijler operationeel start.</p>
+      </li></ul>
+    </section>
+  
+    <section class="chapter" id="sec-samenvatting">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 00 — V4U Netwerk & Partners</div>
+        <h1 class="chapter-title">Samenvatting: de partner-pijler in één blik</h1>
+        <p class="chapter-intro">Belangrijkste aanbevelingen, wat dit document wel en niet doet, en in welke volgorde te lezen.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Dit is een verkenning ter inspiratie, geen specificatie.</strong> Net als de coaching-verkenning schetst dit document de mogelijke vorm van de partner-pijler, zodat de klant kan reageren en kiezen. Niets is vastgelegd.</p>
+<hr>
+<h2>De partner-pijler in één zin</h2>
+<p>V4U bouwt geen brede directory van leveranciers, maar een <strong>klein, gecureerd netwerk</strong> van professionals die de coach niet zelf levert — waar de coach met vertrouwen naar doorverwijst, en waar de partner een warme, voorbereide cliënt ontvangt.</p>
+<hr>
+<h2>De belangrijkste aanbevelingen</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Aanbeveling</th>
+<th>Bron-hoofdstuk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td><strong>Curatie boven volume</strong>: 3-5 partners bij launch, niet 30</td>
+<td>20</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td>De <strong>coach is het toegangspunt</strong> — partners krijgen leads die de intake voorbij zijn</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td>Partner-selectie is een <strong>merk-beslissing</strong>: elke partner is ambassadeur</td>
+<td>10</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td>Begin met <strong>doorverwijzing zonder geld-stromen</strong>; commerciële afspraken pas als vertrouwen bewezen is</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td>Members krijgen <strong>voorrang of voordeel</strong> bij partners — koppelt de pijler aan lidmaatschap</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td>Lokale <strong>ankerplekken</strong> (een studio, een café) zijn een partner-vorm met hoog merk-effect, maar latere fase</td>
+<td>20, 40</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Wat dit document wel en niet doet</h2>
+<p><strong>Wel</strong>: het definieert wat een partner is voor V4U, welke types denkbaar zijn, hoe de samenwerking commercieel én relationeel kan werken, en in welke volgorde je het opbouwt.</p>
+<p><strong>Niet</strong>: het noemt geen concrete bedrijven of namen, legt geen contracten vast, en bepaalt geen definitieve commissie-percentages. Dat zijn beslissingen voor de klant, na dit gesprek.</p>
+<hr>
+<h2>Leesvolgorde</h2>
+<ol>
+<li><strong>Hoofdstuk 10</strong> — wat is de partner-pijler (en wat niet).</li>
+<li><strong>Hoofdstuk 20</strong> — welke types partners passen bij V4U.</li>
+<li><strong>Hoofdstuk 30</strong> — hoe de samenwerking werkt: relationeel en commercieel.</li>
+<li><strong>Hoofdstuk 40</strong> — wat eerst, wat later.</li>
+<li><strong>Hoofdstuk 50</strong> — beslispunten voor de klant.</li>
+</ol>
+<blockquote>
+<p>De kerngedachte vooraf: <strong>een partner is geen leverancier, maar een verlengstuk van het V4U-vertrouwen.</strong> Daarom telt wie je kiest zwaarder dan hoeveel.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-is-de-partnerpijler">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 01 — V4U Netwerk & Partners</div>
+        <h1 class="chapter-title">Wat is de partner-pijler (en wat niet)?</h1>
+        <p class="chapter-intro">Definitie, het onderscheid netwerk vs directory, waarom curatie de kern is, en de cliënt-vraag waar de pijler antwoord op geeft.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><h2>De definitie</h2>
+<p>De partner-pijler is het <strong>complementaire netwerk</strong> rond V4U: een zorgvuldig gekozen groep professionals die diensten leveren die de V4U-coach zelf niet kan of wil leveren — een kinesitherapeut, een diëtist, een slaap-specialist, een sport-coach, een traiteur.</p>
+<p>De coach blijft de <strong>motor en het toegangspunt</strong>. De partners zijn de specialisten waar de coach naar doorverwijst wanneer een cliënt iets nodig heeft dat buiten de leefstijl-coaching valt.</p>
+<hr>
+<h2>Het onderscheid dat alles bepaalt: netwerk, geen directory</h2>
+<p>Er zijn twee manieren om partners te organiseren, en V4U kiest bewust de tweede.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Directory (wat V4U <strong>niet</strong> is)</th>
+<th>Gecureerd netwerk (wat V4U <strong>wel</strong> is)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aantal</td>
+<td>Tientallen tot honderden</td>
+<td>3-7, zorgvuldig gekozen</td>
+</tr>
+<tr>
+<td>Selectie</td>
+<td>Iedereen die betaalt/aansluit</td>
+<td>Persoonlijk gekozen door V4U</td>
+</tr>
+<tr>
+<td>Relatie cliënt</td>
+<td>&quot;Hier is een lijst, zoek zelf&quot;</td>
+<td>&quot;Ik verwijs je persoonlijk naar X&quot;</td>
+</tr>
+<tr>
+<td>Merk-risico</td>
+<td>Hoog — elke partner kan tegenvallen</td>
+<td>Laag — elke partner is gescreend</td>
+</tr>
+<tr>
+<td>Waarde voor partner</td>
+<td>Een vermelding tussen vele</td>
+<td>Een warme, voorbereide lead</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Een directory schaalt in aantal. Een netwerk schaalt in <strong>vertrouwen</strong>. V4U&#39;s hele model drijft op vertrouwen, dus de keuze is logisch.</p>
+</blockquote>
+<hr>
+<h2>Waarom curatie de kern is</h2>
+<p>Elke partner waar de coach naar doorverwijst, <strong>straalt af op V4U</strong>. Verwijst de coach naar een diëtist die de cliënt slecht behandelt, dan is dat een deuk in het V4U-vertrouwen — niet alleen in de diëtist.</p>
+<p>Daarom is partner-selectie geen inkoop-beslissing maar een <strong>merk-beslissing</strong>. De vraag is niet &quot;wie wil aansluiten?&quot;, maar &quot;wie zou ik mijn eigen cliënt met een gerust hart toevertrouwen?&quot;</p>
+<hr>
+<h2>De cliënt-vraag waar deze pijler antwoord op geeft</h2>
+<blockquote>
+<p><em>&quot;Mijn coach heeft me geholpen met het grote plaatje, maar ik heb nu iets specifieks nodig — waar moet ik heen?&quot;</em></p>
+</blockquote>
+<p>Zonder partner-pijler eindigt de cliënt-reis bij de grens van wat de coach kan. Met de partner-pijler loopt de reis door, naar een specialist die V4U vertrouwt, die de cliënt al kent (via de coach), en die de cliënt voorbereid ontvangt.</p>
+<hr>
+<h2>Wat de partner-pijler <strong>niet</strong> is</h2>
+<ul>
+<li><strong>Geen marktplaats</strong>: V4U is geen platform waar professionals zich aanmelden en bieden.</li>
+<li><strong>Geen affiliate-netwerk</strong>: het doel is niet zoveel mogelijk commissie, maar de cliënt-reis compleet maken.</li>
+<li><strong>Geen vervanging van de coach</strong>: partners vullen aan, ze nemen de relatie niet over.</li>
+<li><strong>Geen volume-spel</strong>: meer partners is niet beter. Vijf goede zijn sterker dan twintig middelmatige.</li>
+</ul>
+<hr>
+<h2>De relatie met de andere pijlers</h2>
+<ul>
+<li><strong>Coaching → partners</strong>: de coach verwijst door; partners krijgen warme leads die de intake voorbij zijn.</li>
+<li><strong>Members → partners</strong>: members krijgen voorrang of voordeel bij partner-diensten — een tastbaar lidmaatschaps-voordeel.</li>
+<li><strong>Partners → events</strong>: partners kunnen hun expertise tonen op een event (bv. een voedingsavond met de aangesloten diëtist).</li>
+<li><strong>Partners → shop</strong>: lokale producenten of een traiteur kunnen via de shop verkopen.</li>
+</ul>
+<p>Deze verwevenheid is precies waarom partner-selectie zo zorgvuldig moet: een partner raakt vier andere pijlers.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-partnertypes">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 02 — V4U Netwerk & Partners</div>
+        <h1 class="chapter-title">Welke types partners passen bij V4U?</h1>
+        <p class="chapter-intro">Vier categorieën kandidaat-partners met fit en aandachtspunten, het curatie-filter, en hoeveel partners bij launch.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Dit hoofdstuk schetst de <strong>denkbare types</strong> partners — geen concrete namen, wel categorieën — met per type de fit en de aandachtspunten. Zie het als een menu om uit te kiezen, niet als een lijst om af te werken.</p>
+<blockquote>
+<p>Legenda fit: ✅✅ kern-kandidaat · ✅ goede aanvulling · ⚠️ kan, met aandacht</p>
+</blockquote>
+<hr>
+<h2>Categorie A — Zorg &amp; gezondheid (rond het lichaam)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th align="center">Fit</th>
+<th>Aandachtspunt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Kinesitherapeut / fysio</strong></td>
+<td align="center">✅✅</td>
+<td>Natuurlijke doorverwijzing bij fysieke klachten; gereguleerd beroep</td>
+</tr>
+<tr>
+<td><strong>Diëtist</strong></td>
+<td align="center">✅✅</td>
+<td>Sluit direct aan op het voedings-domein van coaching</td>
+</tr>
+<tr>
+<td><strong>Huisarts / KBO-arts</strong></td>
+<td align="center">⚠️</td>
+<td>Medisch domein — V4U mag nooit als medisch advies overkomen; alleen verwijzing</td>
+</tr>
+<tr>
+<td><strong>Slaap-specialist</strong></td>
+<td align="center">✅</td>
+<td>Past bij het slaap-domein; nichemarkt, sterke differentiator</td>
+</tr>
+<tr>
+<td><strong>Mentaal welzijn / psycholoog</strong></td>
+<td align="center">⚠️</td>
+<td>Gevoelig domein; duidelijke grens met coaching nodig</td>
+</tr>
+</tbody></table>
+<p><strong>Rode draad</strong>: dit is de categorie waar V4U-coaching het vaakst tegen haar grens loopt (&quot;dit is medisch/specialistisch&quot;). Daarom de meest natuurlijke partner-categorie — mits de grens tussen coaching en zorg helder blijft.</p>
+<hr>
+<h2>Categorie B — Beweging &amp; sport (rond de activiteit)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th align="center">Fit</th>
+<th>Aandachtspunt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Personal trainer / sport-coach</strong></td>
+<td align="center">✅✅</td>
+<td>Vult het beweeg-domein in dat coaching aanstipt maar niet uitvoert</td>
+</tr>
+<tr>
+<td><strong>Yoga- / pilates-studio</strong></td>
+<td align="center">✅</td>
+<td>Past bij lifestyle-publiek; kan ook ankerplek zijn (zie D)</td>
+</tr>
+<tr>
+<td><strong>Loop- / outdoor-groep</strong></td>
+<td align="center">✅</td>
+<td>Lage drempel, gemeenschapsvormend</td>
+</tr>
+</tbody></table>
+<p><strong>Rode draad</strong>: coaching brengt het <em>waarom</em> en <em>wat</em> van beweging; deze partners leveren het <em>hoe</em> en de begeleiding ter plaatse.</p>
+<hr>
+<h2>Categorie C — Voeding &amp; ambacht (rond wat je eet)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th align="center">Fit</th>
+<th>Aandachtspunt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Traiteur / gezonde maaltijden</strong></td>
+<td align="center">✅</td>
+<td>Open beslispunt (KBO-vorm) uit het fundament; kan ook via shop</td>
+</tr>
+<tr>
+<td><strong>Lokale producent / ambacht</strong></td>
+<td align="center">✅</td>
+<td>Past bij curatie-filosofie; kan in de shop verkopen</td>
+</tr>
+<tr>
+<td><strong>Speciaalzaak (bv. thee, supplementen)</strong></td>
+<td align="center">✅</td>
+<td>Members-voordeel mogelijk</td>
+</tr>
+</tbody></table>
+<p><strong>Rode draad</strong>: deze categorie raakt de shop-pijler. Sommige &quot;partners&quot; zijn eigenlijk leveranciers — bepaal per geval of iets een partner-relatie of een shop-leverancier is.</p>
+<hr>
+<h2>Categorie D — Lokale ankerplekken (rond de plek)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th align="center">Fit</th>
+<th>Aandachtspunt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Een café / koffieplek</strong></td>
+<td align="center">✅</td>
+<td>Hoog merk-effect; fysieke belichaming van &quot;ankerplek&quot;</td>
+</tr>
+<tr>
+<td><strong>Een studio / ruimte</strong></td>
+<td align="center">✅</td>
+<td>Kan ook events huisvesten</td>
+</tr>
+<tr>
+<td><strong>Een wellness-plek (sauna, bad)</strong></td>
+<td align="center">✅</td>
+<td>Past bij lifestyle-publiek</td>
+</tr>
+</tbody></table>
+<p><strong>Rode draad</strong>: dit is de meest onderscheidende, maar ook zwaarste partner-vorm. Een fysieke ankerplek maakt V4U tastbaar in de echte wereld — maar hangt samen met het open locatie-beslispunt uit het fundament. <strong>Latere fase.</strong></p>
+<hr>
+<h2>Het curatie-filter: vier vragen per kandidaat</h2>
+<p>Voor elke mogelijke partner, ongeacht categorie, stel deze vier vragen:</p>
+<ol>
+<li><strong>Vertrouwen</strong> — zou ik mijn eigen cliënt hier met een gerust hart naartoe sturen?</li>
+<li><strong>Toon</strong> — past de manier waarop deze partner werkt en communiceert bij de editorial, ingehouden V4U-toon?</li>
+<li><strong>Aanvulling</strong> — levert deze partner iets dat de coach écht niet zelf doet (geen concurrentie met de eigen dienst)?</li>
+<li><strong>Betrouwbaarheid</strong> — levert deze partner consistent? Eén slechte ervaring straalt af op V4U.</li>
+</ol>
+<blockquote>
+<p>Een kandidaat die niet op alle vier &quot;ja&quot; scoort, is geen V4U-partner — hoe aantrekkelijk de deal ook is.</p>
+</blockquote>
+<hr>
+<h2>Hoeveel partners bij launch?</h2>
+<p><strong>Drie tot vijf.</strong> Genoeg om de cliënt-reis op de belangrijkste assen (lichaam, beweging, voeding) compleet te maken, weinig genoeg om elke relatie persoonlijk te onderhouden en elke partner echt te kennen. Uitbreiden gebeurt op bewezen vraag, niet op voorraad.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-model">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 03 — V4U Netwerk & Partners</div>
+        <h1 class="chapter-title">Hoe de samenwerking werkt: relationeel en commercieel</h1>
+        <p class="chapter-intro">De coach als toegangspunt, drie oplopende commerciële modellen, het integriteits-principe, en wat partner en V4U elkaar geven.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Een partner-relatie heeft twee kanten: hoe de samenwerking <em>voelt</em> (relationeel) en hoe het <em>geld stroomt</em> (commercieel). V4U doet er goed aan met de eerste te beginnen en de tweede pas toe te voegen als het vertrouwen bewezen is.</p>
+<hr>
+<h2>De relationele basis: de coach als toegangspunt</h2>
+<p>Het kernmechanisme is simpel en krachtig:</p>
+<pre><code>Cliënt → Coach (intake + traject) → &quot;hiervoor verwijs ik je naar X&quot; → Partner
+</code></pre>
+<p>De partner ontvangt geen koude lead, maar een cliënt die:</p>
+<ul>
+<li>al een leefstijl-intake achter de rug heeft,</li>
+<li>een coach vertrouwt die de partner aanbeveelt,</li>
+<li>gericht komt voor wat de partner levert.</li>
+</ul>
+<blockquote>
+<p>Dit is de hele waarde-propositie naar de partner toe: <strong>&quot;wij sturen je voorbereide mensen, geen onbekenden.&quot;</strong> Voor veel professionals is dat waardevoller dan welke commissie ook.</p>
+</blockquote>
+<hr>
+<h2>Drie commerciële modellen (oplopend in complexiteit)</h2>
+<h3>Model 1 — Pure doorverwijzing (geen geldstroom)</h3>
+<p>De coach verwijst door, er is geen financiële afspraak. De partner krijgt waardevolle leads, V4U krijgt een complete cliënt-reis.</p>
+<ul>
+<li><strong>Voordeel</strong>: simpelst, geen administratie, geen juridische haken, snel te starten.</li>
+<li><strong>Nadeel</strong>: V4U verdient niets direct aan de partner-pijler.</li>
+<li><strong>Wanneer</strong>: <strong>launch</strong>. Bewijs eerst dat de doorverwijzing werkt voordat je er geld aan koppelt.</li>
+</ul>
+<h3>Model 2 — Members-voordeel (partner geeft korting aan members)</h3>
+<p>De partner biedt V4U-members een voorkeurstarief of voorrang. V4U verdient niet rechtstreeks, maar het lidmaatschap wordt waardevoller.</p>
+<ul>
+<li><strong>Voordeel</strong>: versterkt de members-pijler; partner krijgt loyaal publiek; geen complexe afrekening.</li>
+<li><strong>Nadeel</strong>: vraagt afstemming over wat het members-voordeel precies is.</li>
+<li><strong>Wanneer</strong>: zodra members-pijler draait (fase 2-3).</li>
+</ul>
+<h3>Model 3 — Commissie / verwijsvergoeding</h3>
+<p>De partner betaalt V4U een vergoeding per doorverwezen cliënt of een percentage van de omzet.</p>
+<ul>
+<li><strong>Voordeel</strong>: directe inkomsten uit de pijler.</li>
+<li><strong>Nadeel</strong>: juridisch en boekhoudkundig complexer; kan de zuiverheid van de doorverwijzing onder druk zetten (&quot;verwijst de coach hierheen omdat het de beste keuze is, of omdat het betaalt?&quot;).</li>
+<li><strong>Wanneer</strong>: alleen als de relatie volwassen is én de doorverwijzing aantoonbaar in het belang van de cliënt blijft. <strong>Niet bij launch.</strong></li>
+</ul>
+<hr>
+<h2>Het integriteits-principe</h2>
+<p>Bij elk model dat geld koppelt aan doorverwijzing geldt één onwrikbare regel:</p>
+<blockquote>
+<p><strong>De doorverwijzing volgt altijd het belang van de cliënt — nooit het belang van de vergoeding.</strong></p>
+</blockquote>
+<p>Op het moment dat een cliënt vermoedt dat de coach doorverwijst voor geld in plaats van voor kwaliteit, is het V4U-vertrouwen beschadigd. Daarom: begin zonder geldstromen, en voeg ze alleen toe op een manier die de cliënt-keuze niet stuurt (bv. een vaste partnerbijdrage los van het aantal verwijzingen, in plaats van per-lead-commissie).</p>
+<hr>
+<h2>Wat de partner van V4U terugkrijgt</h2>
+<p>Naast leads biedt V4U de partner:</p>
+<ul>
+<li><strong>Merk-associatie</strong> met een gecureerd, editorial lifestyle-platform.</li>
+<li><strong>Zichtbaarheid</strong> via events en content (een interview, een event-samenwerking).</li>
+<li><strong>Een betrokken publiek</strong> dat al in een leefstijl-mindset zit.</li>
+<li><strong>Geen kosten bij launch</strong> (model 1) — lage drempel om in te stappen.</li>
+</ul>
+<hr>
+<h2>Wat V4U van de partner vraagt</h2>
+<ul>
+<li><strong>Consistente kwaliteit</strong> — elke cliënt is een V4U-cliënt.</li>
+<li><strong>Toon-fit</strong> — de partner communiceert respectvol en ingehouden, niet schreeuwerig commercieel.</li>
+<li><strong>Terugkoppeling</strong> — de partner laat de coach weten hoe het met de doorverwezen cliënt gaat (binnen privacy-grenzen), zodat de cliënt-reis één geheel blijft.</li>
+<li><strong>Exclusiviteit per niche</strong> (overweegbaar) — één diëtist-partner, niet vijf die elkaar beconcurreren binnen V4U.</li>
+</ul>
+<hr>
+<h2>Samengevat</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Launch-keuze</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aantal partners</td>
+<td>3-5</td>
+</tr>
+<tr>
+<td>Commercieel model</td>
+<td>Model 1 (pure doorverwijzing)</td>
+</tr>
+<tr>
+<td>Members-voordeel</td>
+<td>Toevoegen in fase 2-3</td>
+</tr>
+<tr>
+<td>Commissie</td>
+<td>Pas bij volwassen relatie, integriteit-bewaakt</td>
+</tr>
+<tr>
+<td>Selectie-leidraad</td>
+<td>Het curatie-filter uit hoofdstuk 20</td>
+</tr>
+</tbody></table>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-eerst">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 04 — V4U Netwerk & Partners</div>
+        <h1 class="chapter-title">Wat eerst, wat later?</h1>
+        <p class="chapter-intro">Een uitrol in drie cirkels — eerste partners, verdieping, ankerplek-ambitie — en de valkuil om te vermijden.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>De partner-pijler komt in de werkvolgorde ná coaching, lidmaatschap/cashback en webshop (volgorde: coaching → cashback → webshop → netwerk → events → tools). Dit hoofdstuk schetst hoe je hem dan opbouwt — bescheiden beginnen, op vraag groeien.</p>
+<hr>
+<h2>Cirkel 1 — De eerste drie partners (launch van de pijler)</h2>
+<p>Kies drie partners die samen de <strong>belangrijkste assen</strong> van de cliënt-reis afdekken:</p>
+<ol>
+<li><strong>Eén lichaam-partner</strong> (kine of diëtist) — waar coaching het vaakst tegen haar grens loopt.</li>
+<li><strong>Eén beweging-partner</strong> (personal trainer of studio) — vult het beweeg-domein in.</li>
+<li><strong>Eén voeding- of ankerplek-partner</strong> — afhankelijk van wat lokaal beschikbaar en sterk is.</li>
+</ol>
+<p><strong>Commercieel model</strong>: pure doorverwijzing (model 1). Geen geldstromen, geen contracten-complexiteit. Bewijs dat de doorverwijzing werkt.</p>
+<p><strong>Doel van deze fase</strong>: aantonen dat (a) cliënten daadwerkelijk doorverwezen worden, (b) partners de leads waarderen, (c) de kwaliteit klopt. Dit is je bewijs vóór je opschaalt.</p>
+<hr>
+<h2>Cirkel 2 — Verdieping (members-voordeel + content)</h2>
+<p>Zodra de members-pijler draait:</p>
+<ul>
+<li><strong>Members-voordeel</strong> toevoegen: partners geven V4U-members voorrang of een voorkeurstarief.</li>
+<li><strong>Partner-content</strong>: een interview met een partner in het magazine, of een gezamenlijk event (zie events-verkenning).</li>
+<li><strong>Eventueel een vierde/vijfde partner</strong> als er een duidelijke gat-in-de-reis blijkt.</li>
+</ul>
+<p><strong>Doel</strong>: de partner-pijler koppelen aan de members-pijler, zodat lidmaatschap tastbaar waardevoller wordt.</p>
+<hr>
+<h2>Cirkel 3 — De ankerplek-ambitie (jaar 2+)</h2>
+<p>De zwaarste, meest onderscheidende partner-vorm:</p>
+<ul>
+<li><strong>Een fysieke ankerplek</strong> (café, studio, ruimte) waar V4U-members terecht kunnen.</li>
+<li><strong>Commissie- of omzet-afspraken</strong> met volwassen partners, integriteit-bewaakt.</li>
+<li>Eventueel <strong>lab-/biomarker-partners</strong> voor de tools-pijler (zie tools-verkenning).</li>
+</ul>
+<p><strong>Doel</strong>: V4U tastbaar maken in de fysieke wereld. Hangt samen met het open locatie-beslispunt uit het fundament — daarom expliciet later.</p>
+<hr>
+<h2>Het overzicht</h2>
+<table>
+<thead>
+<tr>
+<th>Cirkel</th>
+<th>Wanneer</th>
+<th>Wat</th>
+<th>Commercieel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Eerste partners</strong></td>
+<td>Pijler-launch</td>
+<td>3 partners, kern-assen</td>
+<td>Pure doorverwijzing</td>
+</tr>
+<tr>
+<td><strong>2. Verdieping</strong></td>
+<td>Members-fase</td>
+<td>Members-voordeel, content, evt. uitbreiding</td>
+<td>+ members-condities</td>
+</tr>
+<tr>
+<td><strong>3. Ankerplek</strong></td>
+<td>Jaar 2+</td>
+<td>Fysieke plek, lab-partners, commissie</td>
+<td>Volwassen afspraken</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>De valkuil om te vermijden</h2>
+<blockquote>
+<p><strong>Te veel partners, te vroeg.</strong> De verleiding is groot om bij launch een indrukwekkende lijst partners te tonen. Maar elke partner die je niet persoonlijk kent en niet kunt garanderen, is een risico voor het V4U-vertrouwen. Drie partners die je zou aanbevelen aan je beste vriend zijn oneindig veel sterker dan twintig logo&#39;s op een pagina.</p>
+</blockquote>
+<p>De gouden regel: <strong>groei de partner-pijler op bewezen cliënt-vraag, niet op de wens om compleet te lijken.</strong></p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-beslispunten">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 05 — V4U Netwerk & Partners</div>
+        <h1 class="chapter-title">Beslispunten voor de klant</h1>
+        <p class="chapter-intro">Vier beslispunten (P1-P4) die scherp moeten zijn voordat de partner-pijler operationeel start.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Vier beslispunten (P1-P4) die scherp moeten zijn voordat de partner-pijler operationeel start. Geen huiswerk — richtingaanwijzers waarop jouw antwoord het concept aanscherpt.</p>
+<hr>
+<h2>P1 — Welke drie partners bij launch?</h2>
+<p>Welke drie assen van de cliënt-reis wil je het eerst compleet maken?</p>
+<ul>
+<li>☐ Lichaam (kine / diëtist)</li>
+<li>☐ Beweging (trainer / studio)</li>
+<li>☐ Voeding / ambacht</li>
+<li>☐ Lokale ankerplek</li>
+<li>☐ Mentaal welzijn</li>
+</ul>
+<blockquote>
+<p><strong>Voorstel</strong>: lichaam + beweging + voeding. Dat dekt waar coaching het vaakst tegen haar grens loopt.</p>
+</blockquote>
+<hr>
+<h2>P2 — Welk commercieel model bij start?</h2>
+<ul>
+<li>☐ Pure doorverwijzing, geen geldstromen <em>(voorstel — simpelst, vertrouwen eerst)</em></li>
+<li>☐ Direct members-voordeel inbouwen</li>
+<li>☐ Direct commissie afspreken</li>
+</ul>
+<blockquote>
+<p><strong>Voorstel</strong>: pure doorverwijzing bij launch; geldstromen pas als de relatie en de kwaliteit bewezen zijn.</p>
+</blockquote>
+<hr>
+<h2>P3 — Exclusiviteit per niche?</h2>
+<p>Wil je per type slechts één partner (bv. één diëtist), of meerdere waaruit de cliënt kiest?</p>
+<ul>
+<li>☐ Eén per niche <em>(voorstel — past bij curatie, geen interne concurrentie)</em></li>
+<li>☐ Meerdere per niche</li>
+</ul>
+<blockquote>
+<p><strong>Voorstel</strong>: één per niche. Het versterkt de &quot;ik verwijs je persoonlijk naar X&quot;-relatie en houdt het netwerk overzichtelijk.</p>
+</blockquote>
+<hr>
+<h2>P4 — Hoe ver gaat de fysieke ankerplek-ambitie?</h2>
+<ul>
+<li>☐ Voorlopig geen fysieke ankerplek — puur doorverwijs-netwerk</li>
+<li>☐ Fysieke ankerplek als horizon (jaar 2+)</li>
+<li>☐ Fysieke ankerplek is een prioriteit, naar voren halen</li>
+</ul>
+<blockquote>
+<p>Dit hangt samen met het open locatie-beslispunt uit het fundament. Niet nu beslissen — wel goed om te weten of fysiek een <em>droom</em> of een <em>plan</em> is.</p>
+</blockquote>
+<hr>
+<h2>Samengevat</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Beslispunt</th>
+<th>Voorstel</th>
+<th>Urgentie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">P1</td>
+<td>Eerste 3 partners</td>
+<td>Lichaam + beweging + voeding</td>
+<td>Vóór pijler-launch</td>
+</tr>
+<tr>
+<td align="center">P2</td>
+<td>Commercieel model</td>
+<td>Pure doorverwijzing</td>
+<td>Vóór pijler-launch</td>
+</tr>
+<tr>
+<td align="center">P3</td>
+<td>Exclusiviteit per niche</td>
+<td>Eén per niche</td>
+<td>Vóór partner-gesprekken</td>
+</tr>
+<tr>
+<td align="center">P4</td>
+<td>Fysieke ankerplek</td>
+<td>Horizon, niet nu</td>
+<td>Niet urgent</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Onthoud: dit is een verkenning ter inspiratie. De definitieve partner-keuzes en eventuele contracten komen pas na jouw bevestiging en het ingevulde bevestigingsformulier.</p>
+</blockquote>
+</div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>V4U — Events 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Geist', sans-serif;
+        font-size: 9pt;
+        color: #6b6f76;
+      }
+    }
+    @page :first { margin: 0; }
+    @page cover { margin: 0; }
+
+    :root {
+      --bone: #F6F1E8;
+      --bone-2: #EFE7D7;
+      --ink: #0E1014;
+      --sage: #3F5E50;
+      --tangerine: #E8763C;
+      --cobalt: #2E5BE6;
+      --sky: #A8C0FF;
+      --muted: #6b6f76;
+      --line: rgba(14,16,20,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; }
+
+    .cover {
+      page: cover;
+      width: 210mm; height: 297mm;
+      background:
+        radial-gradient(ellipse 120% 80% at 80% -10%, rgba(168,192,255,.55), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 0% 30%, rgba(232,118,60,.18), transparent 65%),
+        radial-gradient(ellipse 100% 70% at 50% 110%, rgba(46,91,230,.20), transparent 60%),
+        linear-gradient(180deg, #F6F1E8 0%, #EAF0FB 100%);
+      position: relative;
+      padding: 28mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cover-mark { font-family: 'Instrument Serif', serif; font-size: 28pt; letter-spacing: 0.02em; }
+    .cover-meta { text-align: right; line-height: 1.7; opacity: .75; }
+    .cover-main { margin-top: 0; }
+    .cover-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 18mm;
+    }
+    .cover-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 64pt;
+      line-height: .98;
+      letter-spacing: -0.015em;
+      margin: 0 0 10mm 0;
+      max-width: 165mm;
+    }
+    .cover-title em { font-style: italic; color: var(--cobalt); }
+    .cover-sub {
+      font-size: 13pt;
+      line-height: 1.5;
+      max-width: 130mm;
+      color: var(--ink);
+      opacity: .82;
+      font-family: 'Geist', sans-serif;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); opacity: .7;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
+    }
+
+    .toc { page-break-after: always; padding: 4mm 0 0 0; }
+    .toc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6mm;
+    }
+    .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42pt;
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 14mm 0;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-top: 1px solid var(--line); padding: 8mm 0 6mm 0; }
+    .toc-list li:last-child { border-bottom: 1px solid var(--line); }
+    .toc-list a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--ink); }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; color: var(--cobalt);
+      letter-spacing: .1em;
+      width: 22px;
+    }
+    .toc-list .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt;
+      line-height: 1.1;
+      flex: 1;
+      margin: 0;
+    }
+    .toc-dots { display: none; }
+    .toc-intro {
+      margin: 3mm 0 0 36px;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 145mm;
+    }
+
+    .chapter { page-break-before: always; }
+    .chapter-head { margin-bottom: 10mm; }
+    .chapter-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+    .chapter-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36pt;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin: 0 0 6mm 0;
+      max-width: 165mm;
+    }
+    .chapter-intro {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: .82;
+      margin: 0 0 5mm 0;
+      max-width: 155mm;
+    }
+    .chapter-rule { width: 18mm; height: 1.5px; background: var(--cobalt); margin-bottom: 6mm; }
+
+    .chapter-body h1, .chapter-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.15;
+      margin: 12mm 0 4mm 0;
+      letter-spacing: -.005em;
+      page-break-after: avoid;
+    }
+    .chapter-body h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 16pt;
+      margin: 8mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body h4 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sage);
+      margin: 6mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body p { margin: 0 0 3mm 0; max-width: 165mm; }
+    .chapter-body strong { font-weight: 600; color: var(--ink); }
+    .chapter-body em { font-style: italic; }
+    .chapter-body a { color: var(--cobalt); text-decoration: none; border-bottom: 1px dotted var(--cobalt); }
+
+    .chapter-body ul, .chapter-body ol { margin: 0 0 4mm 0; padding-left: 6mm; }
+    .chapter-body li { margin-bottom: 1.5mm; }
+
+    .chapter-body blockquote {
+      margin: 4mm 0; padding: 4mm 6mm;
+      background: var(--bone-2);
+      border-left: 3px solid var(--tangerine);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+    .chapter-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      background: var(--bone-2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .chapter-body pre {
+      background: var(--ink); color: var(--bone);
+      padding: 4mm; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .chapter-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .chapter-body table {
+      width: 100%; border-collapse: collapse;
+      margin: 4mm 0 6mm 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body table th {
+      text-align: left;
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sage);
+      padding: 3mm 3mm 2mm 0;
+      border-bottom: 1.5px solid var(--ink);
+      vertical-align: bottom;
+    }
+    .chapter-body table td {
+      padding: 2.5mm 3mm 2.5mm 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .chapter-body table tr:last-child td { border-bottom: 0; }
+
+    .chapter-body hr { border: 0; border-top: 1px solid var(--line); margin: 8mm 0; }
+
+    h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+  </style>
+</head>
+<body>
+  
+    <section class="cover">
+      <div class="cover-top">
+        <div class="cover-mark">V4U</div>
+        <div class="cover-meta">Voor / V for Unity<br/>Verkenning · vertrouwelijk<br/>28 mei 2026</div>
+      </div>
+      <div class="cover-main">
+        <div class="cover-eyebrow">Verkenning · Editie 05</div>
+        <h1 class="cover-title">Hoe worden de <em>events</em> van V4U?</h1>
+        <p class="cover-sub">Een verkenning van de events-pijler: kleinschalige ankerpunten in de tijd, welke formats passen, de praktische realiteit van frequentie en capaciteit, een uitrol in drie cirkels, en vier beslispunten voor de klant.</p>
+      </div>
+      <div class="cover-bottom">
+        <div>vforunity.be</div>
+        <div class="cover-badge">Formats · Ritme · Uitrol</div>
+      </div>
+    </section>
+  
+    <section class="toc">
+      <div class="toc-eyebrow">Inhoud</div>
+      <h1 class="toc-title">Wat zit erin</h1>
+      <ul class="toc-list">
+      <li>
+        <a href="#sec-samenvatting">
+          <span class="toc-num">00</span>
+          <span class="toc-title">Samenvatting: de events-pijler in één blik</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Belangrijkste aanbevelingen, wat dit document wel en niet doet, en in welke volgorde te lezen.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-zijn-v4u-events">
+          <span class="toc-num">01</span>
+          <span class="toc-title">Wat is een V4U-event (en wat niet)?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Definitie, waarom events ertoe doen, het onderscheid intiem vs massaal, en de cliënt-vraag waar de pijler antwoord op geeft.</p>
+      </li>
+      <li>
+        <a href="#sec-formats">
+          <span class="toc-num">02</span>
+          <span class="toc-title">Welke event-formats passen bij V4U?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vier formats met zwaarte en fit, de twee assen vorm en toegang, en het format-overzicht.</p>
+      </li>
+      <li>
+        <a href="#sec-praktisch">
+          <span class="toc-num">03</span>
+          <span class="toc-title">Praktische realiteit: frequentie, capaciteit, locatie</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Realistisch ritme en capaciteit voor een kleine organisatie, locatie-scenario’s, de financiële rol van events en hoe ze de pijlers voeden.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-eerst">
+          <span class="toc-num">04</span>
+          <span class="toc-title">Wat eerst, wat later?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Een uitrol in drie cirkels — één terugkerend event, verdieping, retraite-ambitie — en de valkuil om te vermijden.</p>
+      </li>
+      <li>
+        <a href="#sec-beslispunten">
+          <span class="toc-num">05</span>
+          <span class="toc-title">Beslispunten voor de klant</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vier beslispunten (E1-E4) die scherp moeten zijn voordat de events-pijler operationeel start.</p>
+      </li></ul>
+    </section>
+  
+    <section class="chapter" id="sec-samenvatting">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 00 — V4U Events</div>
+        <h1 class="chapter-title">Samenvatting: de events-pijler in één blik</h1>
+        <p class="chapter-intro">Belangrijkste aanbevelingen, wat dit document wel en niet doet, en in welke volgorde te lezen.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Dit is een verkenning ter inspiratie, geen specificatie.</strong> Het schetst de mogelijke vorm van de events-pijler zodat de klant kan reageren en kiezen. Niets is vastgelegd.</p>
+<hr>
+<h2>De events-pijler in één zin</h2>
+<p>V4U-events zijn <strong>kleinschalige ankerpunten in de tijd</strong> — momenten waarop de gemeenschap zichtbaar en voelbaar wordt — die de andere pijlers voeden in plaats van op zichzelf te staan.</p>
+<hr>
+<h2>De belangrijkste aanbevelingen</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Aanbeveling</th>
+<th>Bron-hoofdstuk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td><strong>Klein houden</strong>: 10-30 deelnemers, intiem boven massaal</td>
+<td>20</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td><strong>Begin digitaal of low-key fysiek</strong> — één herhaalbaar format, niet vijf</td>
+<td>30, 40</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td>Events zijn een <strong>retentie-motor</strong> voor lidmaatschap, geen losse inkomstenbron</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td><strong>Members-voorrang</strong> maakt events een tastbaar lidmaatschaps-voordeel</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td>Combineer met <strong>partners</strong> (bv. voedingsavond met de aangesloten diëtist)</td>
+<td>20</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td><strong>Eén goed terugkerend event</strong> is sterker dan een onregelmatige reeks losse</td>
+<td>40</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Wat dit document wel en niet doet</h2>
+<p><strong>Wel</strong>: het definieert wat een V4U-event is, welke formats denkbaar zijn, hoe events de andere pijlers voeden, en realistische frequentie en capaciteit.</p>
+<p><strong>Niet</strong>: het legt geen data, locaties of ticketprijzen vast, en bepaalt geen definitief programma. Dat zijn beslissingen voor de klant.</p>
+<hr>
+<h2>Leesvolgorde</h2>
+<ol>
+<li><strong>Hoofdstuk 10</strong> — wat is een V4U-event (en wat niet).</li>
+<li><strong>Hoofdstuk 20</strong> — welke formats passen bij V4U.</li>
+<li><strong>Hoofdstuk 30</strong> — praktische realiteit: frequentie, capaciteit, locatie, hoe events de pijlers voeden.</li>
+<li><strong>Hoofdstuk 40</strong> — wat eerst, wat later.</li>
+<li><strong>Hoofdstuk 50</strong> — beslispunten voor de klant.</li>
+</ol>
+<blockquote>
+<p>De kerngedachte vooraf: <strong>een event is geen marketing-stunt, maar een moment waarop &quot;Unity&quot; even tastbaar wordt.</strong> Daarom telt de kwaliteit van de samenkomst zwaarder dan het aantal deelnemers.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-zijn-v4u-events">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 01 — V4U Events</div>
+        <h1 class="chapter-title">Wat is een V4U-event (en wat niet)?</h1>
+        <p class="chapter-intro">Definitie, waarom events ertoe doen, het onderscheid intiem vs massaal, en de cliënt-vraag waar de pijler antwoord op geeft.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><h2>De definitie</h2>
+<p>Een V4U-event is een <strong>periodieke, kleinschalige samenkomst</strong> — fysiek of digitaal — waar de leefstijl-gemeenschap rond V4U zichtbaar en voelbaar wordt. Het is een masterclass, een workshop, een gespreksavond of een retraite: een moment waarop mensen die anders alleen online lid zijn, elkaar en de V4U-wereld in het echt ervaren.</p>
+<hr>
+<h2>Waarom events ertoe doen</h2>
+<p>De andere pijlers zijn grotendeels individueel: je coacht één-op-één, je koopt alleen, je leest het magazine alleen. Events zijn het enige onderdeel waar de <strong>gemeenschap collectief wordt</strong>. Dat maakt ze uniek waardevol voor:</p>
+<ul>
+<li><strong>Retentie</strong>: leden die elkaar in het echt ontmoeten, blijven langer lid.</li>
+<li><strong>Identiteit</strong>: een event maakt &quot;ik ben lid van V4U&quot; tot een gedeelde ervaring.</li>
+<li><strong>Content &amp; PR</strong>: een goed event genereert verhalen, beeld en mond-tot-mond.</li>
+<li><strong>Cliënt-instroom</strong>: deelnemers ontmoeten de coach en worden zachte coaching-kandidaten.</li>
+</ul>
+<hr>
+<h2>Het onderscheid dat de schaal bepaalt: intiem, niet massaal</h2>
+<p>V4U-events zijn bewust <strong>klein</strong>. De waarde zit niet in het aantal, maar in de kwaliteit van het contact.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Massa-event (wat V4U <strong>niet</strong> doet)</th>
+<th>Intiem event (wat V4U <strong>wel</strong> doet)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Schaal</td>
+<td>100+ deelnemers</td>
+<td>10-30 deelnemers</td>
+</tr>
+<tr>
+<td>Gevoel</td>
+<td>Toeschouwer in een zaal</td>
+<td>Deelnemer aan een gesprek</td>
+</tr>
+<tr>
+<td>Organisatie</td>
+<td>Zwaar, duur, risicovol</td>
+<td>Behapbaar, herhaalbaar</td>
+</tr>
+<tr>
+<td>Merk-effect</td>
+<td>&quot;Een evenement&quot;</td>
+<td>&quot;Een V4U-moment&quot;</td>
+</tr>
+<tr>
+<td>Verbinding</td>
+<td>Laag</td>
+<td>Hoog</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Tien mensen die na afloop het gevoel hebben érgens bij te horen, zijn waardevoller dan honderd die een presentatie hebben uitgezeten.</p>
+</blockquote>
+<hr>
+<h2>De cliënt-vraag waar deze pijler antwoord op geeft</h2>
+<blockquote>
+<p><em>&quot;Ik ben lid, ik lees het magazine, ik koop af en toe iets — maar ik wil de mensen achter V4U en andere leden ook écht ontmoeten.&quot;</em></p>
+</blockquote>
+<p>Events maken het abstracte lidmaatschap concreet. Ze veranderen &quot;een account op een platform&quot; in &quot;een plek waar ik mensen ken.&quot;</p>
+<hr>
+<h2>Wat een V4U-event <strong>niet</strong> is</h2>
+<ul>
+<li><strong>Geen verkoop-evenement</strong>: het doel is verbinding, niet een productdemonstratie.</li>
+<li><strong>Geen massa-spektakel</strong>: schaal is bewust klein.</li>
+<li><strong>Geen losse activiteit</strong>: elk event voedt minstens één andere pijler (members, coaching, partners, shop).</li>
+<li><strong>Geen verplichte winstgevende eenheid</strong>: events mogen kostendekkend zijn; hun rendement zit vooral in retentie en instroom elders.</li>
+</ul>
+<hr>
+<h2>De relatie met de andere pijlers</h2>
+<ul>
+<li><strong>Members → events</strong>: voorrang en voordeel maken events een lidmaatschaps-voordeel; events houden members betrokken.</li>
+<li><strong>Coaching → events</strong>: cliënten ontmoeten lotgenoten; de coach wordt zichtbaar voor nieuwe kandidaten.</li>
+<li><strong>Partners → events</strong>: een partner toont expertise (voedingsavond met de diëtist) — win-win zichtbaarheid.</li>
+<li><strong>Events → shop</strong>: na een themaevent ontstaat natuurlijke vraag naar de bijbehorende producten.</li>
+</ul>
+<p>Deze verwevenheid is de reden dat events zelfs als ze financieel break-even draaien, strategisch zeer waardevol zijn.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-formats">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 02 — V4U Events</div>
+        <h1 class="chapter-title">Welke event-formats passen bij V4U?</h1>
+        <p class="chapter-intro">Vier formats met zwaarte en fit, de twee assen vorm en toegang, en het format-overzicht.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Dit hoofdstuk schetst de denkbare formats — een menu om uit te kiezen, niet een agenda om te vullen. Per format: wat het is, de zwaarte, en de fit.</p>
+<blockquote>
+<p>Legenda zwaarte: 🟢 licht · 🟡 gemiddeld · 🔴 zwaar</p>
+</blockquote>
+<hr>
+<h2>Format 1 — De gespreksavond (digitaal of fysiek) 🟢</h2>
+<p>Een intiem gesprek rond één leefstijl-thema, geleid door de coach of een gast. 8-20 deelnemers.</p>
+<ul>
+<li><strong>Digitaal</strong>: een avond-call rond bv. &quot;winterritueel&quot; of &quot;slaap-reset&quot;. Heel licht te organiseren.</li>
+<li><strong>Fysiek</strong>: dezelfde opzet in een geleende ruimte of een partner-ankerplek.</li>
+<li><strong>Fit</strong>: ✅✅ ideaal startformat — lage drempel, herhaalbaar, sterk gemeenschapsgevoel.</li>
+</ul>
+<hr>
+<h2>Format 2 — De masterclass / workshop 🟡</h2>
+<p>Een verdiepende sessie waarin een coach of partner een onderwerp grondig behandelt, met praktische opdrachten. 10-25 deelnemers.</p>
+<ul>
+<li>Voorbeelden: voeding-workshop met de diëtist, beweeg-workshop met de trainer, mentaal-veerkracht-masterclass.</li>
+<li><strong>Fit</strong>: ✅✅ toont expertise, koppelt natuurlijk aan partners en shop.</li>
+</ul>
+<hr>
+<h2>Format 3 — De leefstijl-retraite 🔴</h2>
+<p>Een halve of hele dag (of langer) volledig in de V4U-wereld: beweging, voeding, rust, gesprek. 10-20 deelnemers.</p>
+<ul>
+<li>Logistiek zwaar: locatie, catering, programma, dagindeling.</li>
+<li>Hoog merk-effect en sterke binding; geschikt als jaarlijks hoogtepunt, niet als basis-ritme.</li>
+<li><strong>Fit</strong>: ✅ krachtig, maar latere fase.</li>
+</ul>
+<hr>
+<h2>Format 4 — Het founders-/members-moment 🟡</h2>
+<p>Een besloten samenkomst voor (founder-)members: een kick-off, een jaarlijkse bijeenkomst, een dank-moment.</p>
+<ul>
+<li>Versterkt het oprichters-gevoel uit de members-concept.</li>
+<li>Genereert loyaliteit en mond-tot-mond.</li>
+<li><strong>Fit</strong>: ✅✅ sterk gekoppeld aan de members-pijler; founders-kick-off is al genoemd in kit-doc 03.</li>
+</ul>
+<hr>
+<h2>Twee assen die elk format invullen</h2>
+<p>Elk format hierboven kan langs twee assen ingesteld worden:</p>
+<table>
+<thead>
+<tr>
+<th>As</th>
+<th>Opties</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vorm</strong></td>
+<td>Digitaal · fysiek · hybride</td>
+<td>Bepaalt bereik, kosten en intimiteit</td>
+</tr>
+<tr>
+<td><strong>Toegang</strong></td>
+<td>Members-only · members-voorrang · open</td>
+<td>Bepaalt exclusiviteit vs instroom</td>
+</tr>
+</tbody></table>
+<p><strong>Vuistregel</strong>:</p>
+<ul>
+<li><strong>Digitaal + members-voorrang</strong> = ideaal startpunt (laag risico, koppelt aan lidmaatschap).</li>
+<li><strong>Fysiek + members-only</strong> = hoog binding, latere fase.</li>
+<li><strong>Fysiek + open</strong> = instroom-motor voor nieuwe cliënten, maar zwaarder.</li>
+</ul>
+<hr>
+<h2>Het format-overzicht</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th align="center">Zwaarte</th>
+<th>Beste vorm bij start</th>
+<th>Voedt vooral</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gespreksavond</td>
+<td align="center">🟢</td>
+<td>Digitaal</td>
+<td>Members, coaching</td>
+</tr>
+<tr>
+<td>Masterclass</td>
+<td align="center">🟡</td>
+<td>Fysiek/hybride</td>
+<td>Partners, shop</td>
+</tr>
+<tr>
+<td>Retraite</td>
+<td align="center">🔴</td>
+<td>Fysiek</td>
+<td>Members, merk</td>
+</tr>
+<tr>
+<td>Founders-moment</td>
+<td align="center">🟡</td>
+<td>Fysiek/digitaal</td>
+<td>Members</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Begin met <strong>één</strong> format dat je goed kunt herhalen. Een maandelijkse gespreksavond die altijd doorgaat, bouwt meer gemeenschap dan vier verschillende formats die je één keer probeert.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-praktisch">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 03 — V4U Events</div>
+        <h1 class="chapter-title">Praktische realiteit: frequentie, capaciteit, locatie</h1>
+        <p class="chapter-intro">Realistisch ritme en capaciteit voor een kleine organisatie, locatie-scenario’s, de financiële rol van events en hoe ze de pijlers voeden.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Een event-pijler valt of staat met haalbaarheid. Dit hoofdstuk zet de praktische werkelijkheid op een rij — wat een kleine organisatie realistisch kan dragen.</p>
+<hr>
+<h2>Frequentie: ritme boven volume</h2>
+<table>
+<thead>
+<tr>
+<th>Ritme</th>
+<th>Haalbaarheid</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Maandelijks, één format</strong></td>
+<td>✅✅ haalbaar voor één persoon</td>
+<td>Bouwt verwachting en gewoonte</td>
+</tr>
+<tr>
+<td>Tweewekelijks</td>
+<td>⚠️ zwaar zonder hulp</td>
+<td>Risico op kwaliteitsverlies</td>
+</tr>
+<tr>
+<td>Onregelmatig (ad hoc)</td>
+<td>❌</td>
+<td>Geen ritme = geen gemeenschap</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Voorstel</strong>: één terugkerend event per maand. Voorspelbaarheid is wat een event tot een ankerpunt maakt. &quot;Elke laatste donderdag&quot; werkt beter dan &quot;af en toe iets leuks&quot;.</p>
+</blockquote>
+<hr>
+<h2>Capaciteit: wat één organisator aankan</h2>
+<ul>
+<li><strong>Digitale gespreksavond</strong>: 8-20 deelnemers, ~2-3 uur voorbereiding + de avond zelf.</li>
+<li><strong>Fysieke masterclass</strong>: 10-25 deelnemers, ~1 dag voorbereiding + locatie-logistiek.</li>
+<li><strong>Retraite</strong>: 10-20 deelnemers, dagen voorbereiding — alleen met hulp of partner.</li>
+</ul>
+<p><strong>Realistische start</strong>: als V4U in het begin door één of twee mensen gedragen wordt, is <strong>één digitaal of licht-fysiek event per maand</strong> het plafond zonder dat de coaching-kwaliteit eronder lijdt.</p>
+<hr>
+<h2>Locatie: drie scenario&#39;s</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Voordeel</th>
+<th>Nadeel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Digitaal</strong></td>
+<td>Geen locatiekost, breed bereik</td>
+<td>Minder binding dan fysiek</td>
+</tr>
+<tr>
+<td><strong>Geleende/gehuurde ruimte</strong></td>
+<td>Fysieke binding, flexibel</td>
+<td>Kost per keer, geen vaste thuis</td>
+</tr>
+<tr>
+<td><strong>Partner-ankerplek</strong></td>
+<td>Fysiek + partner-synergie</td>
+<td>Hangt af van partner-pijler</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>De fysieke ankerplek uit de partner-verkenning zou op termijn de natuurlijke event-thuis worden — maar dat koppelt aan het open locatie-beslispunt uit het fundament. Tot dan: digitaal als basis, geleende ruimte voor speciale momenten.</p>
+</blockquote>
+<hr>
+<h2>De financiële realiteit: events als retentie, niet als winst</h2>
+<p>Events hoeven <strong>niet winstgevend</strong> te zijn om waardevol te zijn. Hun rendement zit grotendeels elders:</p>
+<ul>
+<li>Een lid dat naar events komt, <strong>verlengt vaker</strong> zijn lidmaatschap.</li>
+<li>Een deelnemer ontmoet de coach en wordt <strong>coaching-cliënt</strong>.</li>
+<li>Een themaevent drijft <strong>shop-verkoop</strong> van bijbehorende producten.</li>
+</ul>
+<p><strong>Prijsrichtlijn</strong> (indicatief, klant beslist):</p>
+<ul>
+<li><strong>Members</strong>: gratis of sterk voordelig — events zijn een lidmaatschaps-voordeel.</li>
+<li><strong>Niet-members</strong>: een bescheiden ticketprijs die de kosten dekt en upgrade naar lidmaatschap aanmoedigt.</li>
+</ul>
+<blockquote>
+<p>Doel bij launch: <strong>kostendekkend</strong>, niet winstgevend. De winst valt in de andere pijlers.</p>
+</blockquote>
+<hr>
+<h2>Hoe events de pijlers concreet voeden</h2>
+<pre><code>Event over slaap
+   ├─ Members krijgen voorrang        → retentie ↑
+   ├─ Coach leidt het gesprek         → nieuwe coaching-leads
+   ├─ Diëtist-partner draagt bij      → partner-zichtbaarheid
+   └─ Slaap-producten in de shop      → shop-verkoop ↑
+</code></pre>
+<p>Eén goed event raakt vier pijlers tegelijk. Dat is waarom de events-pijler, hoewel hij laat in de werkvolgorde komt, een sterke versterker is.</p>
+<hr>
+<h2>Samengevat</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Launch-keuze</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frequentie</td>
+<td>Maandelijks, één format</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Digitale gespreksavond</td>
+</tr>
+<tr>
+<td>Capaciteit</td>
+<td>8-20 deelnemers</td>
+</tr>
+<tr>
+<td>Locatie</td>
+<td>Digitaal, geleende ruimte voor speciaal</td>
+</tr>
+<tr>
+<td>Financieel doel</td>
+<td>Kostendekkend, niet winstgevend</td>
+</tr>
+<tr>
+<td>Toegang</td>
+<td>Members-voorrang</td>
+</tr>
+</tbody></table>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-eerst">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 04 — V4U Events</div>
+        <h1 class="chapter-title">Wat eerst, wat later?</h1>
+        <p class="chapter-intro">Een uitrol in drie cirkels — één terugkerend event, verdieping, retraite-ambitie — en de valkuil om te vermijden.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>De events-pijler komt laat in de werkvolgorde (na coaching, cashback, webshop en netwerk — volgorde: coaching → cashback → webshop → netwerk → events → tools). Dit hoofdstuk schetst hoe je hem dan opbouwt: één herhaalbaar format eerst, rijkdom daarna.</p>
+<hr>
+<h2>Cirkel 1 — Eén terugkerend event (launch van de pijler)</h2>
+<p><strong>Kies één format en herhaal het maandelijks.</strong> De aanbeveling: een <strong>digitale gespreksavond met members-voorrang</strong>.</p>
+<ul>
+<li>Laag risico, lage kosten, behapbaar voor één organisator.</li>
+<li>Vast ritme (&quot;elke laatste donderdag&quot;) bouwt verwachting.</li>
+<li>Members-voorrang koppelt het direct aan de lidmaatschaps-pijler.</li>
+</ul>
+<p><strong>Doel</strong>: bewijzen dat mensen komen, terugkomen, en dat het ritme houdbaar is — vóór je uitbreidt.</p>
+<hr>
+<h2>Cirkel 2 — Verdieping (formats + partners)</h2>
+<p>Zodra het maandelijkse ritme staat:</p>
+<ul>
+<li><strong>Voeg een masterclass-format toe</strong>, in samenwerking met een partner (bv. voedingsavond met de diëtist).</li>
+<li><strong>Eerste fysieke event</strong> in een geleende ruimte of partner-ankerplek.</li>
+<li><strong>Founders-/members-moment</strong> als jaarlijks hoogtepunt voor het oprichters-cohort.</li>
+</ul>
+<p><strong>Doel</strong>: variatie en partner-synergie toevoegen, zonder het basis-ritme los te laten.</p>
+<hr>
+<h2>Cirkel 3 — De retraite-ambitie (jaar 2+)</h2>
+<p>De zwaarste, meest onderscheidende vorm:</p>
+<ul>
+<li><strong>Een leefstijl-retraite</strong> als jaarlijks vlaggenschip-event.</li>
+<li>Eventueel een <strong>vaste fysieke event-thuis</strong> (de ankerplek uit de partner-verkenning).</li>
+<li>Grotere samenwerkingen met meerdere partners tegelijk.</li>
+</ul>
+<p><strong>Doel</strong>: een hoogtepunt creëren dat V4U onderscheidt — maar pas als het ritme en de capaciteit het dragen.</p>
+<hr>
+<h2>Het overzicht</h2>
+<table>
+<thead>
+<tr>
+<th>Cirkel</th>
+<th>Wanneer</th>
+<th>Wat</th>
+<th>Vorm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Eén event</strong></td>
+<td>Pijler-launch</td>
+<td>Maandelijkse gespreksavond</td>
+<td>Digitaal, members-voorrang</td>
+</tr>
+<tr>
+<td><strong>2. Verdieping</strong></td>
+<td>Na bewezen ritme</td>
+<td>Masterclass + partner, eerste fysiek, founders-moment</td>
+<td>Hybride</td>
+</tr>
+<tr>
+<td><strong>3. Retraite</strong></td>
+<td>Jaar 2+</td>
+<td>Jaarlijkse retraite, vaste event-thuis</td>
+<td>Fysiek</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>De valkuil om te vermijden</h2>
+<blockquote>
+<p><strong>Te veel verschillende events, te snel.</strong> De verleiding is om met een vol programma indruk te maken: een avond hier, een workshop daar, een retraite aangekondigd. Maar een onregelmatige reeks losse events bouwt geen gemeenschap — een vast, herhaald moment wel.</p>
+</blockquote>
+<p>De gouden regel: <strong>één event dat altijd doorgaat is sterker dan vijf die je één keer probeert.</strong> Bouw het ritme eerst, de variatie daarna.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-beslispunten">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 05 — V4U Events</div>
+        <h1 class="chapter-title">Beslispunten voor de klant</h1>
+        <p class="chapter-intro">Vier beslispunten (E1-E4) die scherp moeten zijn voordat de events-pijler operationeel start.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Vier beslispunten (E1-E4) die scherp moeten zijn voordat de events-pijler operationeel start. Geen huiswerk — richtingaanwijzers.</p>
+<hr>
+<h2>E1 — Welk startformat?</h2>
+<ul>
+<li>☐ Digitale gespreksavond <em>(voorstel — laagste drempel)</em></li>
+<li>☐ Fysieke masterclass</li>
+<li>☐ Iets anders</li>
+</ul>
+<blockquote>
+<p><strong>Voorstel</strong>: digitale gespreksavond. Behapbaar, herhaalbaar, koppelt direct aan members.</p>
+</blockquote>
+<hr>
+<h2>E2 — Welk ritme?</h2>
+<ul>
+<li>☐ Maandelijks <em>(voorstel — voorspelbaar zonder te zwaar)</em></li>
+<li>☐ Tweewekelijks</li>
+<li>☐ Per kwartaal</li>
+</ul>
+<blockquote>
+<p><strong>Voorstel</strong>: maandelijks, vaste dag. Ritme maakt een event tot ankerpunt.</p>
+</blockquote>
+<hr>
+<h2>E3 — Toegang en prijs?</h2>
+<ul>
+<li>☐ Members gratis, niet-members betalend ticket <em>(voorstel)</em></li>
+<li>☐ Members-only (gesloten)</li>
+<li>☐ Volledig open, iedereen betaalt</li>
+</ul>
+<blockquote>
+<p><strong>Voorstel</strong>: members gratis/voordelig, niet-members een bescheiden ticket dat upgrade aanmoedigt. Financieel doel: kostendekkend.</p>
+</blockquote>
+<hr>
+<h2>E4 — Fysiek of digitaal als basis?</h2>
+<ul>
+<li>☐ Digitaal als basis, fysiek voor speciale momenten <em>(voorstel)</em></li>
+<li>☐ Meteen fysiek</li>
+<li>☐ Hybride vanaf start</li>
+</ul>
+<blockquote>
+<p>Hangt samen met het locatie-beslispunt uit het fundament. Niet nu fixeren — wel goed om je voorkeur te kennen.</p>
+</blockquote>
+<hr>
+<h2>Samengevat</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Beslispunt</th>
+<th>Voorstel</th>
+<th>Urgentie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">E1</td>
+<td>Startformat</td>
+<td>Digitale gespreksavond</td>
+<td>Vóór pijler-launch</td>
+</tr>
+<tr>
+<td align="center">E2</td>
+<td>Ritme</td>
+<td>Maandelijks</td>
+<td>Vóór pijler-launch</td>
+</tr>
+<tr>
+<td align="center">E3</td>
+<td>Toegang + prijs</td>
+<td>Members gratis, niet-members ticket</td>
+<td>Vóór eerste event</td>
+</tr>
+<tr>
+<td align="center">E4</td>
+<td>Fysiek vs digitaal</td>
+<td>Digitaal als basis</td>
+<td>Niet urgent</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Onthoud: dit is een verkenning ter inspiratie. Definitieve data, locaties en programma&#39;s komen pas na jouw bevestiging en het ingevulde bevestigingsformulier.</p>
+</blockquote>
+</div>
+    </section>
+</body>
+</html>

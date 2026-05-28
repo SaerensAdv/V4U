@@ -9,6 +9,9 @@
     "build-fundament-pdf": "tsx ./src/build-fundament-pdf.ts",
     "build-coaching-pdf": "tsx ./src/build-coaching-pdf.ts",
     "build-members-concept-pdf": "tsx ./src/build-members-concept-pdf.ts",
+    "build-partners-pdf": "tsx ./src/build-partners-pdf.ts",
+    "build-events-pdf": "tsx ./src/build-events-pdf.ts",
+    "build-tools-pdf": "tsx ./src/build-tools-pdf.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
