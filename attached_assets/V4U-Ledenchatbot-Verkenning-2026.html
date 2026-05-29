@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>V4U — Ledenchatbot Verkenning 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 18mm 22mm 18mm;
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Geist', sans-serif;
+        font-size: 9pt;
+        color: #6b6f76;
+      }
+    }
+    @page :first { margin: 0; }
+    @page cover { margin: 0; }
+
+    :root {
+      --bone: #F6F1E8;
+      --bone-2: #EFE7D7;
+      --ink: #0E1014;
+      --sage: #3F5E50;
+      --tangerine: #E8763C;
+      --cobalt: #2E5BE6;
+      --sky: #A8C0FF;
+      --muted: #6b6f76;
+      --line: rgba(14,16,20,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; }
+
+    .cover {
+      page: cover;
+      width: 210mm; height: 297mm;
+      background:
+        radial-gradient(ellipse 120% 80% at 80% -10%, rgba(168,192,255,.55), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 0% 30%, rgba(232,118,60,.18), transparent 65%),
+        radial-gradient(ellipse 100% 70% at 50% 110%, rgba(46,91,230,.20), transparent 60%),
+        linear-gradient(180deg, #F6F1E8 0%, #EAF0FB 100%);
+      position: relative;
+      padding: 28mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cover-mark { font-family: 'Instrument Serif', serif; font-size: 28pt; letter-spacing: 0.02em; }
+    .cover-meta { text-align: right; line-height: 1.7; opacity: .75; }
+    .cover-main { margin-top: 0; }
+    .cover-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 18mm;
+    }
+    .cover-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 64pt;
+      line-height: .98;
+      letter-spacing: -0.015em;
+      margin: 0 0 10mm 0;
+      max-width: 165mm;
+    }
+    .cover-title em { font-style: italic; color: var(--cobalt); }
+    .cover-sub {
+      font-size: 13pt;
+      line-height: 1.5;
+      max-width: 130mm;
+      color: var(--ink);
+      opacity: .82;
+      font-family: 'Geist', sans-serif;
+    }
+    .cover-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); opacity: .7;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase;
+    }
+
+    .toc { page-break-after: always; padding: 4mm 0 0 0; }
+    .toc-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6mm;
+    }
+    .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 42pt;
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 14mm 0;
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-top: 1px solid var(--line); padding: 8mm 0 6mm 0; }
+    .toc-list li:last-child { border-bottom: 1px solid var(--line); }
+    .toc-list a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--ink); }
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt; color: var(--cobalt);
+      letter-spacing: .1em;
+      width: 22px;
+    }
+    .toc-list .toc-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt;
+      line-height: 1.1;
+      flex: 1;
+      margin: 0;
+    }
+    .toc-dots { display: none; }
+    .toc-intro {
+      margin: 3mm 0 0 36px;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 145mm;
+    }
+
+    .chapter { page-break-before: always; }
+    .chapter-head { margin-bottom: 10mm; }
+    .chapter-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+    .chapter-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36pt;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin: 0 0 6mm 0;
+      max-width: 165mm;
+    }
+    .chapter-intro {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--ink);
+      opacity: .82;
+      margin: 0 0 5mm 0;
+      max-width: 155mm;
+    }
+    .chapter-rule { width: 18mm; height: 1.5px; background: var(--cobalt); margin-bottom: 6mm; }
+
+    .chapter-body h1, .chapter-body h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22pt; line-height: 1.15;
+      margin: 12mm 0 4mm 0;
+      letter-spacing: -.005em;
+      page-break-after: avoid;
+    }
+    .chapter-body h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 16pt;
+      margin: 8mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body h4 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--sage);
+      margin: 6mm 0 2mm 0;
+      page-break-after: avoid;
+    }
+    .chapter-body p { margin: 0 0 3mm 0; max-width: 165mm; }
+    .chapter-body strong { font-weight: 600; color: var(--ink); }
+    .chapter-body em { font-style: italic; }
+    .chapter-body a { color: var(--cobalt); text-decoration: none; border-bottom: 1px dotted var(--cobalt); }
+
+    .chapter-body ul, .chapter-body ol { margin: 0 0 4mm 0; padding-left: 6mm; }
+    .chapter-body li { margin-bottom: 1.5mm; }
+
+    .chapter-body blockquote {
+      margin: 4mm 0; padding: 4mm 6mm;
+      background: var(--bone-2);
+      border-left: 3px solid var(--tangerine);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body blockquote p:last-child { margin-bottom: 0; }
+
+    .chapter-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      background: var(--bone-2);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .chapter-body pre {
+      background: var(--ink); color: var(--bone);
+      padding: 4mm; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt; line-height: 1.45;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    .chapter-body pre code { background: transparent; padding: 0; color: inherit; }
+
+    .chapter-body table {
+      width: 100%; border-collapse: collapse;
+      margin: 4mm 0 6mm 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .chapter-body table th {
+      text-align: left;
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--sage);
+      padding: 3mm 3mm 2mm 0;
+      border-bottom: 1.5px solid var(--ink);
+      vertical-align: bottom;
+    }
+    .chapter-body table td {
+      padding: 2.5mm 3mm 2.5mm 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .chapter-body table tr:last-child td { border-bottom: 0; }
+
+    .chapter-body hr { border: 0; border-top: 1px solid var(--line); margin: 8mm 0; }
+
+    h2 + p, h3 + p, h4 + p { page-break-before: avoid; }
+  </style>
+</head>
+<body>
+  
+    <section class="cover">
+      <div class="cover-top">
+        <div class="cover-mark">V4U</div>
+        <div class="cover-meta">Voor / V for Unity<br/>Verkenning · horizon jaar 2+ · vertrouwelijk<br/>29 mei 2026</div>
+      </div>
+      <div class="cover-main">
+        <div class="cover-eyebrow">Verkenning · Horizon-ambitie</div>
+        <h1 class="cover-title">Een <em>persoonlijke metgezel</em> na login?</h1>
+        <p class="cover-sub">Een verkenning van een ledenchatbot voor V4U: een metgezel tussen sessies die het lid kent en zijn reflectie spiegelt, een hybride inzicht-model dat vertrouwen bewaart, strakke vangrails tegen hallucinatie en medisch advies, en vijf beslispunten voor de klant. Horizon-ambitie voor jaar 2+ — nu vastgelegd, nog niet gebouwd.</p>
+      </div>
+      <div class="cover-bottom">
+        <div>vforunity.be</div>
+        <div class="cover-badge">Rol · Inzicht & privacy · Vangrails</div>
+      </div>
+    </section>
+  
+    <section class="toc">
+      <div class="toc-eyebrow">Inhoud</div>
+      <h1 class="toc-title">Wat zit erin</h1>
+      <ul class="toc-list">
+      <li>
+        <a href="#sec-samenvatting">
+          <span class="toc-num">00</span>
+          <span class="toc-title">Samenvatting: de ledenchatbot in één blik</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Belangrijkste keuzes uit de brainstorm, wat dit document wel en niet doet, en in welke volgorde te lezen.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-is-de-chatbot">
+          <span class="toc-num">01</span>
+          <span class="toc-title">Wat is de ledenchatbot (en wat niet)?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Definitie (metgezel + reflectie), de rol die hij bewust niet vervult, het principe verlengen-niet-vervangen, en de cliënt-vraag waar hij antwoord op geeft.</p>
+      </li>
+      <li>
+        <a href="#sec-inzicht-en-privacy">
+          <span class="toc-num">02</span>
+          <span class="toc-title">Inzicht & privacy: leren zonder vertrouwen te schaden</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">De spanning eerlijk benoemd, het hybride inzicht-model, twee soorten inzicht (per lid + gemeenschap), en de GDPR-fundamenten.</p>
+      </li>
+      <li>
+        <a href="#sec-bronnen-en-vangrails">
+          <span class="toc-num">03</span>
+          <span class="toc-title">Kennisbronnen & vangrails: persoonlijk én betrouwbaar</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">De vijf kennisbronnen met fasering, vier vangrails (incl. de anti-hallucinatie-realiteit en de medische grens), en hoe ze samenwerken.</p>
+      </li>
+      <li>
+        <a href="#sec-wat-eerst">
+          <span class="toc-num">04</span>
+          <span class="toc-title">Wat eerst, wat later?</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Voorwaarden vooraf, een uitrol in drie cirkels — licht startpunt, volwaardige metgezel, vlaggenschip — en de valkuil om te vermijden.</p>
+      </li>
+      <li>
+        <a href="#sec-beslispunten">
+          <span class="toc-num">05</span>
+          <span class="toc-title">Beslispunten voor de klant</span>
+          <span class="toc-dots"></span>
+        </a>
+        <p class="toc-intro">Vijf beslispunten (CB1-CB5) die de brainstorm-keuzes bevestigen en de resterende open keuzes scherp stellen.</p>
+      </li></ul>
+    </section>
+  
+    <section class="chapter" id="sec-samenvatting">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 00 — V4U Ledenchatbot</div>
+        <h1 class="chapter-title">Samenvatting: de ledenchatbot in één blik</h1>
+        <p class="chapter-intro">Belangrijkste keuzes uit de brainstorm, wat dit document wel en niet doet, en in welke volgorde te lezen.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p><strong>Dit is een verkenning ter inspiratie, geen specificatie — en uitdrukkelijk een horizon-ambitie voor jaar 2+.</strong> Het schetst de mogelijke vorm van een persoonlijke ledenchatbot zodat de klant kan reageren en kiezen. Niets is vastgelegd en niets wordt nu gebouwd.</p>
+<hr>
+<h2>De ledenchatbot in één zin</h2>
+<p>Een <strong>persoonlijke metgezel na login</strong> die het lid tussen de coaching-sessies door begeleidt — die zijn doelen kent (<em>het doen</em>) én zijn reflectie terugspiegelt (<em>het denken</em>) — gegrond in wat het lid zélf heeft aangeleverd, zodat hij persoonlijk én betrouwbaar is.</p>
+<hr>
+<h2>De belangrijkste keuzes uit de brainstorm</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Keuze</th>
+<th>Bron-hoofdstuk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td><strong>Rol = metgezel + reflectie</strong>; algemene/medische vragen worden <strong>doorverwezen</strong>, niet zelf beantwoord</td>
+<td>10</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td>De bot <strong>verlengt de coach, vervangt hem niet</strong> — de coach houdt het laatste woord</td>
+<td>10</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td><strong>Inzicht = hybride</strong>: standaard geaggregeerde inzichten, lid kan bewust meer delen met de coach</td>
+<td>20</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td><strong>Gegrond in eigen context</strong> (intake/doelen, gesprekken, zelftest, journal, profiel) → laag verzin-risico</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td><strong>Personalisatie elimineert hallucinatie niet</strong> — vandaar strakke vangrails</td>
+<td>30</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td><strong>Positie = vlaggenschip binnen de tools-pijler, horizon jaar 2+</strong>, met een mogelijk licht startpunt</td>
+<td>40</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Wat dit document wel en niet doet</h2>
+<p><strong>Wel</strong>: het legt de doordachte richting voor een ledenchatbot vast — rol, inzicht-model, kennisbronnen, vangrails, fasering — als gespreksstuk voor de klant.</p>
+<p><strong>Niet</strong>: het kiest geen technologie, bouwt niets, en legt geen privacy-juridische tekst vast. Dat zijn beslissingen voor later, na bevestiging.</p>
+<hr>
+<h2>Leesvolgorde</h2>
+<ol>
+<li><strong>Hoofdstuk 10</strong> — wat de chatbot is (en wat niet).</li>
+<li><strong>Hoofdstuk 20</strong> — inzicht &amp; privacy: hoe jij eruit leert zonder vertrouwen te schaden.</li>
+<li><strong>Hoofdstuk 30</strong> — kennisbronnen &amp; vangrails: hoe hij persoonlijk én betrouwbaar wordt.</li>
+<li><strong>Hoofdstuk 40</strong> — wat eerst, wat later.</li>
+<li><strong>Hoofdstuk 50</strong> — beslispunten voor de klant.</li>
+</ol>
+<blockquote>
+<p>De kerngedachte vooraf: <strong>een chatbot mag de menselijke band nooit vervangen — hij mag hem alleen verlengen.</strong> Bij V4U is de coach de motor; de bot is het lampje dat tussen de sessies blijft branden.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-is-de-chatbot">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 01 — V4U Ledenchatbot</div>
+        <h1 class="chapter-title">Wat is de ledenchatbot (en wat niet)?</h1>
+        <p class="chapter-intro">Definitie (metgezel + reflectie), de rol die hij bewust niet vervult, het principe verlengen-niet-vervangen, en de cliënt-vraag waar hij antwoord op geeft.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><h2>De definitie</h2>
+<p>De V4U-ledenchatbot is een <strong>persoonlijke metgezel achter login</strong> waarmee een lid kan praten tussen de coaching-sessies door. Hij heeft twee samenhangende rollen:</p>
+<ul>
+<li><strong>Metgezel (het doen)</strong> — hij kent de doelen en het plan die het lid mét de coach afsprak, herinnert daaraan, moedigt aan en houdt voortgang bij.</li>
+<li><strong>Reflectie-partner (het denken)</strong> — hij luistert, stelt vragen en spiegelt terugkerende patronen terug, zodat het lid zichzelf beter begrijpt.</li>
+</ul>
+<p>Samen vormen die twee precies wat de klant verwoordde: <em>&quot;een chatbot die volledig afgestemd is op het doen en denken van het lid.&quot;</em></p>
+<hr>
+<h2>De rol die hij bewust NIET vervult</h2>
+<p>Algemene leefstijl- en gezondheidsvragen beantwoordt de bot <strong>niet zelf met een vrij antwoord</strong>. In plaats daarvan <strong>verwijst hij door</strong> — naar V4U-content, naar de coach, of naar een aangesloten partner.</p>
+<p>Dit is een bewuste keuze, om twee redenen:</p>
+<ol>
+<li><strong>Risico</strong> — open vragen beantwoorden is precies waar een taalmodel het vaakst iets fout-maar-overtuigend zegt, en waar het tegen medisch advies aanschurkt. V4U-coaching houdt daar bewust afstand van (zie het coaching-fundament).</li>
+<li><strong>Onderscheid</strong> — &quot;een bot die alles beantwoordt&quot; is generiek; elke chatbot doet dat. Een bot die jóú kent en je naar de juiste mens leidt, is V4U.</li>
+</ol>
+<hr>
+<h2>Het principe dat alles stuurt: verlengen, niet vervangen</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bot als vervanger (wat V4U <strong>niet</strong> wil)</th>
+<th>Bot als verlengstuk (wat V4U <strong>wel</strong> wil)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Verhouding tot coach</td>
+<td>Concurreert met de coach</td>
+<td>Verlengt de coach tussen sessies</td>
+</tr>
+<tr>
+<td>Autoriteit</td>
+<td>De bot &quot;weet het&quot;</td>
+<td>De coach houdt het laatste woord</td>
+</tr>
+<tr>
+<td>Antwoord op nieuwe vragen</td>
+<td>Verzint advies</td>
+<td>Verwijst door naar mens of content</td>
+</tr>
+<tr>
+<td>Effect op vertrouwen</td>
+<td>Ondermijnt het persoonlijke</td>
+<td>Versterkt de continuïteit</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Bij V4U is de menselijke coach de motor. Een chatbot die zich als coach gedraagt, ondergraaft precies het onderscheid waar V4U op drijft. Een chatbot die de coach verlengt, versterkt het.</p>
+</blockquote>
+<hr>
+<h2>De cliënt-vraag waar de chatbot antwoord op geeft</h2>
+<blockquote>
+<p><em>&quot;Tussen mijn sessies door zak ik soms weg of vergeet ik waar ik mee bezig was — ik wil iets dat me bij de les houdt en met me meedenkt, zonder dat ik daarvoor moet wachten op mijn volgende afspraak.&quot;</em></p>
+</blockquote>
+<p>De bot overbrugt de stilte tussen de sessies en houdt het traject levend in het dagelijks ritme van het lid.</p>
+<hr>
+<h2>Wat de chatbot <strong>niet</strong> is</h2>
+<ul>
+<li><strong>Geen coach-vervanger</strong> — hij begeleidt tussen sessies, hij neemt de relatie niet over.</li>
+<li><strong>Geen medisch hulpmiddel</strong> — hij stelt geen diagnose en geeft geen behandeladvies.</li>
+<li><strong>Geen alwetende vraagbaak</strong> — voor wat hij niet zeker weet, verwijst hij door.</li>
+<li><strong>Geen verplicht onderdeel</strong> — een lid dat liever niet chat, is even volwaardig lid.</li>
+</ul>
+<hr>
+<h2>De relatie met de andere pijlers</h2>
+<ul>
+<li><strong>Coaching → chatbot</strong>: de intake en de doelen voeden de bot; de bot houdt het traject levend tussen sessies.</li>
+<li><strong>Chatbot → coaching</strong>: gedeelde reflecties geven de coach een rijker startpunt voor de volgende sessie.</li>
+<li><strong>Members → chatbot</strong>: de bot zit achter login en is een tastbaar lidmaatschaps-voordeel.</li>
+<li><strong>Tools → chatbot</strong>: zelftest en journal voeden de bot; hij is de vlaggenschip-tool van die pijler.</li>
+</ul>
+<blockquote>
+<p>Omdat de chatbot van bijna elke andere pijler afhankelijk is, hoort hij laat in de opbouw — als verlengstuk dat pas zinvol wordt als coaching, leden en de lichtere tools al draaien.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-inzicht-en-privacy">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 02 — V4U Ledenchatbot</div>
+        <h1 class="chapter-title">Inzicht & privacy: leren zonder vertrouwen te schaden</h1>
+        <p class="chapter-intro">De spanning eerlijk benoemd, het hybride inzicht-model, twee soorten inzicht (per lid + gemeenschap), en de GDPR-fundamenten.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Een van de aantrekkelijkste kanten van een ledenchatbot is dat de gesprekken inzicht opleveren — over een individueel lid én over de gemeenschap als geheel. Maar dit is ook het <strong>gevoeligste</strong> onderdeel, want het raakt direct aan vertrouwen en aan de wet.</p>
+<hr>
+<h2>De spanning, eerlijk benoemd</h2>
+<p>Leden praten openhartig met een persoonlijke leefstijl-bot — over slaap, stress, gewoontes, soms kwetsbare dingen. Dat levert waardevolle data op. Maar:</p>
+<blockquote>
+<p><strong>Hoe meer iemand vermoedt dat er meegelezen wordt, hoe minder open hij praat — en hoe minder waardevol de bot wordt.</strong></p>
+</blockquote>
+<p>Het paradoxale gevolg: een model waarin je álles letterlijk kunt meelezen, levert vaak <em>minder</em> bruikbare data op dan een model waarin het lid zich veilig voelt.</p>
+<hr>
+<h2>De gekozen richting: het hybride model</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Hoe het werkt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Standaard</strong></td>
+<td>De <strong>coach</strong> (en het lid zelf) ziet <strong>geaggregeerde inzichten</strong> per lid: voortgang op doelen, terugkerende thema&#39;s, stemmingstrend — niet de ruwe gesprekken.</td>
+</tr>
+<tr>
+<td><strong>Op initiatief van het lid</strong></td>
+<td>Het lid kan bewust een gesprek of thema <strong>delen met de coach</strong> (&quot;bespreek dit met mijn coach&quot;). Inzicht groeit dus mét toestemming.</td>
+</tr>
+<tr>
+<td><strong>Resultaat</strong></td>
+<td>Het lid voelt zich veilig → praat openhartiger → betere data; de coach krijgt bruikbaar inzicht plus de diepte die het lid zelf vrijgeeft.</td>
+</tr>
+</tbody></table>
+<p><strong>Rol-gebonden toegang (vastgelegd principe)</strong>: inzicht-per-lid is uitsluitend voor de <strong>coach en het lid zelf</strong> — niet voor de platform-eigenaar of strateeg. De klant/strateeg ziet <strong>alleen geanonimiseerde cohort-patronen</strong> (zie hieronder), nooit herleidbare inzichten per individueel lid. Er is geen standaard eigenaar-toegang tot leefstijl- of gezondheidsdata van een herkenbaar lid.</p>
+<p>Dit past bij de V4U-vertrouwensband: inzicht wordt verdiend, niet afgedwongen.</p>
+<hr>
+<h2>Twee soorten inzicht die dit oplevert</h2>
+<p><strong>1. Per lid (alleen voor de coach en het lid zelf)</strong></p>
+<ul>
+<li>Voortgang op de afgesproken doelen.</li>
+<li>Terugkerende thema&#39;s (&quot;slaap komt steeds terug&quot;).</li>
+<li>Een rijker startpunt voor de volgende sessie.</li>
+</ul>
+<p><strong>2. Over de gemeenschap (voor de klant/strateeg) — geanonimiseerd</strong></p>
+<ul>
+<li>Welke thema&#39;s leven het meest onder de leden?</li>
+<li>Waar lopen mensen vast? Welke content of welke pijler mist?</li>
+<li>Geaggregeerd en geanonimiseerd op cohort-niveau — patronen, geen personen, nooit herleidbaar tot een individueel lid.</li>
+</ul>
+<blockquote>
+<p>Het tweede soort inzicht is strategisch goud: het vertelt je waar je het platform op moet bijsturen, zonder dat je individuele gesprekken hoeft te lezen.</p>
+</blockquote>
+<hr>
+<h2>De privacy-fundamenten (GDPR)</h2>
+<p>Gesprekken met een leefstijl-bot zijn <strong>gevoelige persoonsgegevens</strong> (ze raken gezondheid). Dat brengt verplichtingen mee die in het ontwerp horen — hier op hoofdlijnen, juridische uitwerking volgt later:</p>
+<ul>
+<li><strong>Transparantie</strong> — het lid weet vooraf wat de bot doet, wat er bewaard wordt, en wie wat kan zien.</li>
+<li><strong>Toestemming</strong> — uitdrukkelijk, vrij, en intrekbaar; standaard zien coach/klant geen ruwe gesprekken.</li>
+<li><strong>Doelbinding</strong> — data wordt gebruikt om het lid te helpen en het platform te verbeteren, niet voor onverwachte doeleinden.</li>
+<li><strong>Recht op inzage &amp; verwijdering</strong> — het lid kan zijn gesprekken inzien en laten wissen.</li>
+<li><strong>Bewaartermijn</strong> — gesprekken worden niet eindeloos bewaard; een redelijke termijn met automatische opschoning.</li>
+<li><strong>Beveiliging</strong> — versleutelde opslag; toegang strikt beperkt.</li>
+</ul>
+<blockquote>
+<p>De vuistregel: <strong>behandel elk gesprek alsof het lid naast je zit.</strong> Wat je in een vertrouwelijk coaching-gesprek niet zou doorvertellen, doet de bot ook niet.</p>
+</blockquote>
+<hr>
+<h2>Samengevat</h2>
+<table>
+<thead>
+<tr>
+<th>Vraag</th>
+<th>Antwoord in dit ontwerp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wie ziet wat standaard?</td>
+<td>Coach + lid: geaggregeerde inzichten (geen ruwe gesprekken). Klant/strateeg: alleen geanonimiseerde cohort-patronen</td>
+</tr>
+<tr>
+<td>Hoe krijgt de coach diepte?</td>
+<td>Het lid deelt bewust</td>
+</tr>
+<tr>
+<td>Wat is de juridische basis?</td>
+<td>Transparantie + uitdrukkelijke, intrekbare toestemming</td>
+</tr>
+<tr>
+<td>Hoe lang bewaard?</td>
+<td>Redelijke termijn, automatische opschoning</td>
+</tr>
+<tr>
+<td>Wat is de leidraad?</td>
+<td>Behandel elk gesprek als vertrouwelijk</td>
+</tr>
+</tbody></table>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-bronnen-en-vangrails">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 03 — V4U Ledenchatbot</div>
+        <h1 class="chapter-title">Kennisbronnen & vangrails: persoonlijk én betrouwbaar</h1>
+        <p class="chapter-intro">De vijf kennisbronnen met fasering, vier vangrails (incl. de anti-hallucinatie-realiteit en de medische grens), en hoe ze samenwerken.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>De waarde van de chatbot staat of valt met twee dingen: hoe góéd hij het lid kent (kennisbronnen) en hoe goed hij binnen de lijntjes blijft (vangrails). Dit hoofdstuk behandelt beide.</p>
+<hr>
+<h2>Deel A — Kennisbronnen</h2>
+<p>De bot is persoonlijk doordat hij put uit wat het lid <strong>zelf</strong> heeft aangeleverd. Dat is tegelijk de beste verdediging tegen verzinsels: hoe meer hij terugverwijst naar de eigen context van het lid, hoe minder ruimte er is om iets te verzinnen.</p>
+<table>
+<thead>
+<tr>
+<th>Bron</th>
+<th>Wat hij eruit haalt</th>
+<th>Fase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Intake &amp; coaching-doelen</strong></td>
+<td>De ruggengraat: wat het lid wil bereiken en wat de coach afsprak</td>
+<td>Kern (start)</td>
+</tr>
+<tr>
+<td><strong>Eerdere chatbot-gesprekken</strong></td>
+<td>Continuïteit (&quot;vorige week zei je…&quot;)</td>
+<td>Kern (start)</td>
+</tr>
+<tr>
+<td><strong>Leefstijl-zelftest</strong></td>
+<td>De uitslag op de vijf domeinen als context</td>
+<td>Later (met tools)</td>
+</tr>
+<tr>
+<td><strong>Dagboek / journal</strong></td>
+<td>Dagelijkse reflectie-input</td>
+<td>Later (met tools)</td>
+</tr>
+<tr>
+<td><strong>Lidmaatschapsprofiel</strong></td>
+<td>Naam, tier, voorkeuren — voor toon en context</td>
+<td>Kern (start)</td>
+</tr>
+</tbody></table>
+<p><strong>De faseringslogica</strong>: start met wat meteen beschikbaar is (intake/doelen + gesprekken + profiel). Voeg zelftest en journal toe zodra die tools-onderdelen live zijn. Zo groeit de bot mee met het platform in plaats van te wachten op alles tegelijk.</p>
+<hr>
+<h2>Deel B — Vangrails</h2>
+<h3>Vangrail 1 — De anti-hallucinatie-realiteit</h3>
+<blockquote>
+<p><strong>Belangrijk en eerlijk</strong>: de bot afstemmen op het lid maakt zijn antwoorden véél relevanter en vermindert verzinsels sterk — maar het <strong>elimineert hallucinaties niet volledig.</strong> Een taalmodel kan altijd iets met overtuiging fout zeggen.</p>
+</blockquote>
+<p>Daarom rust de betrouwbaarheid niet op de afstemming alléén, maar op de combinatie met de vangrails hieronder.</p>
+<h3>Vangrail 2 — De medische grens</h3>
+<p>De bot:</p>
+<ul>
+<li>stelt <strong>geen diagnose</strong> en geeft <strong>geen behandeladvies</strong>;</li>
+<li>herkent signalen die om een mens vragen (medisch, mentaal kwetsbaar) en <strong>verwijst dan actief door</strong> naar de coach, een partner of professionele hulp;</li>
+<li>blijft binnen leefstijl-begeleiding, consistent met de afbakening van de coaching-pijler.</li>
+</ul>
+<h3>Vangrail 3 — De coach houdt het laatste woord</h3>
+<p>Bij twijfel of bij nieuwe, belangrijke vragen leidt de bot terug naar de coach in plaats van zelf een koers te bepalen. Hij is een verlengstuk, geen autoriteit.</p>
+<h3>Vangrail 4 — Toon en grens van de bot</h3>
+<ul>
+<li>De bot is open over wat hij is (&quot;ik ben de V4U-metgezel, geen vervanger van je coach&quot;).</li>
+<li>Hij doet geen beloften over resultaten.</li>
+<li>Hij blijft in de ingehouden, respectvolle V4U-toon — geen schreeuwerige motivatie-taal.</li>
+</ul>
+<hr>
+<h2>Hoe bronnen en vangrails samenwerken</h2>
+<pre><code>Lid stelt een vraag
+   │
+   ├─ Gaat het over jouw doelen/reflectie?  → bot antwoordt, gegrond in jouw context
+   ├─ Is het een algemene/medische vraag?   → bot verwijst door (content / coach / partner)
+   └─ Twijfel of kwetsbaar signaal?         → bot leidt terug naar de coach
+</code></pre>
+<blockquote>
+<p>De som: een bot die <strong>persoonlijk</strong> is doordat hij jou kent, en <strong>betrouwbaar</strong> doordat hij weet wanneer hij moet zwijgen en doorverwijzen.</p>
+</blockquote>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-wat-eerst">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 04 — V4U Ledenchatbot</div>
+        <h1 class="chapter-title">Wat eerst, wat later?</h1>
+        <p class="chapter-intro">Voorwaarden vooraf, een uitrol in drie cirkels — licht startpunt, volwaardige metgezel, vlaggenschip — en de valkuil om te vermijden.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>De ledenchatbot is een <strong>horizon-ambitie voor jaar 2+</strong>. Hij hoort laat in de opbouw omdat hij van bijna elke andere pijler afhangt: hij heeft login/leden nodig (lidmaatschaps-pijler) én coaching-data (intake/doelen) om persoonlijk te zijn, en hij is technisch de zwaarste bouwsteen tot nu toe.</p>
+<p>Dit hoofdstuk schetst hoe je hem dan opbouwt — zonder dat je nu iets bouwt.</p>
+<blockquote>
+<p>Werkvolgorde-context: coaching → cashback → webshop → netwerk → events → tools. De chatbot is de <strong>vlaggenschip-tool binnen de tools-pijler</strong>, en dus per definitie een van de laatste bouwstenen.</p>
+</blockquote>
+<hr>
+<h2>Voorwaarden vooraf (zonder deze geen chatbot)</h2>
+<ol>
+<li><strong>Login &amp; leden</strong> — er is een ledenomgeving waar de bot achter kan draaien.</li>
+<li><strong>Coaching-data</strong> — intake en doelen worden gestructureerd vastgelegd, zodat de bot ze kan gebruiken.</li>
+<li><strong>Bewezen ledenbasis</strong> — er zijn genoeg actieve leden om de investering te rechtvaardigen.</li>
+<li><strong>Privacy-fundament</strong> — transparantie, toestemming en bewaarbeleid zijn geregeld (zie hoofdstuk 20).</li>
+</ol>
+<hr>
+<h2>Cirkel 1 — Het lichte startpunt (optioneel, vroeger mogelijk)</h2>
+<p>Als je de chatbot ooit eerder wilt laten bestaan zonder de volledige zware versie:</p>
+<ul>
+<li>Een <strong>eenvoudige metgezel</strong> die enkel werkt rond <strong>intake en doelen</strong> — hij herinnert, moedigt aan, en stelt reflectie-vragen.</li>
+<li>Nog <strong>geen</strong> zelftest- of journal-integratie, geen geavanceerde gemeenschaps-inzichten.</li>
+<li><strong>Doel</strong>: bewijzen dat leden de metgezel waarderen en gebruiken, vóór je zwaarder investeert.</li>
+</ul>
+<hr>
+<h2>Cirkel 2 — De volwaardige metgezel</h2>
+<p>Zodra het lichte startpunt zich bewezen heeft:</p>
+<ul>
+<li><strong>Zelftest en journal</strong> als kennisbronnen toevoegen.</li>
+<li><strong>Continuïteit</strong> over gesprekken heen verdiepen.</li>
+<li><strong>Hybride inzicht</strong> voor de coach: geaggregeerde inzichten + bewust delen.</li>
+</ul>
+<p><strong>Doel</strong>: de bot tot een echte tussen-sessies-metgezel maken die het traject levend houdt.</p>
+<hr>
+<h2>Cirkel 3 — Gemeenschaps-inzicht &amp; verfijning (vlaggenschip)</h2>
+<p>De volle ambitie:</p>
+<ul>
+<li><strong>Geaggregeerde gemeenschaps-inzichten</strong> voor de strateeg (welke thema&#39;s leven, waar lopen leden vast).</li>
+<li>Verfijnde <strong>doorverwijzing</strong> naar content, partners en events op basis van wat leeft.</li>
+<li>De bot als herkenbaar <strong>vlaggenschip</strong> van het V4U-lidmaatschap.</li>
+</ul>
+<p><strong>Doel</strong>: de chatbot tot een onderscheidend hoogtepunt van het platform maken — maar pas als het fundament en het gebruik het dragen.</p>
+<hr>
+<h2>Het overzicht</h2>
+<table>
+<thead>
+<tr>
+<th>Cirkel</th>
+<th>Wanneer</th>
+<th>Wat</th>
+<th>Zwaarte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Licht startpunt</strong></td>
+<td>Optioneel, na login + coaching-data</td>
+<td>Metgezel rond enkel doelen</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><strong>2. Volwaardige metgezel</strong></td>
+<td>Na bewezen gebruik</td>
+<td>+ zelftest, journal, hybride inzicht</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td><strong>3. Vlaggenschip</strong></td>
+<td>Jaar 2+</td>
+<td>Gemeenschaps-inzicht, verfijnde doorverwijzing</td>
+<td>🔴</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>De valkuil om te vermijden</h2>
+<blockquote>
+<p><strong>De &quot;AI-coach&quot;-droom.</strong> De verleiding is om de chatbot meteen als slimme, alwetende AI-coach neer te zetten die alles beantwoordt. Maar dat is precies de weg naar hallucinaties, medisch-advies-risico en een product dat de menselijke coach — jullie kern-onderscheid — ondermijnt.</p>
+</blockquote>
+<p>De gouden regel: <strong>bouw eerst de bescheiden, betrouwbare metgezel; de slimme diepte daarna.</strong> Een bot die jou kent en weet wanneer hij moet doorverwijzen, is sterker dan een bot die alles &quot;weet&quot;.</p>
+</div>
+    </section>
+
+    <section class="chapter" id="sec-beslispunten">
+      <header class="chapter-head">
+        <div class="chapter-eyebrow">Hoofdstuk 05 — V4U Ledenchatbot</div>
+        <h1 class="chapter-title">Beslispunten voor de klant</h1>
+        <p class="chapter-intro">Vijf beslispunten (CB1-CB5) die de brainstorm-keuzes bevestigen en de resterende open keuzes scherp stellen.</p>
+        <div class="chapter-rule"></div>
+      </header>
+      <div class="chapter-body"><p>Vijf beslispunten (CB1-CB5) die scherp moeten zijn vóór de chatbot ooit gebouwd wordt. Geen huiswerk — richtingaanwijzers waarop jouw antwoord het concept aanscherpt. (De kern is al bepaald in de brainstorm; deze punten bevestigen en verfijnen.)</p>
+<hr>
+<h2>CB1 — Bevestig de rol</h2>
+<ul>
+<li>☑ Metgezel + reflectie als kern, algemene/medische vragen doorverwijzen <em>(gekozen in brainstorm)</em></li>
+<li>☐ Toch een grotere vraag-beantwoord-rol geven</li>
+<li>☐ Anders</li>
+</ul>
+<blockquote>
+<p><strong>Status</strong>: bevestigd. Heroverweeg alleen als je later toch meer &quot;vraagbaak&quot; wilt — met de bijbehorende risico&#39;s uit hoofdstuk 30.</p>
+</blockquote>
+<hr>
+<h2>CB2 — Bevestig het inzicht-model</h2>
+<ul>
+<li>☑ Hybride: geaggregeerd standaard, lid kan bewust delen <em>(gekozen in brainstorm)</em></li>
+<li>☐ Volledig geaggregeerd (nooit ruwe gesprekken)</li>
+<li>☐ Volledig meelezen (met toestemming)</li>
+</ul>
+<blockquote>
+<p><strong>Status</strong>: bevestigd. Dit is ook de juridisch en relationeel veiligste keuze.</p>
+</blockquote>
+<hr>
+<h2>CB3 — Hoe ver gaat het lichte startpunt?</h2>
+<ul>
+<li>☐ Geen apart startpunt — pas bouwen als de volledige versie kan</li>
+<li>☐ Licht startpunt (enkel doelen) als de ledenomgeving er is <em>(overwegen)</em></li>
+<li>☐ Licht startpunt zo vroeg mogelijk naar voren halen</li>
+</ul>
+<blockquote>
+<p>Dit is de enige echt open keuze. Het bepaalt of de chatbot strikt jaar 2+ blijft, of dat een bescheiden voorproefje eerder mag.</p>
+</blockquote>
+<hr>
+<h2>CB4 — Wie bewaakt de privacy-uitwerking?</h2>
+<ul>
+<li>☐ Externe jurist/DPO de GDPR-tekst laten opstellen <em>(aanbevolen vóór bouw)</em></li>
+<li>☐ Zelf een eerste versie, later juridisch laten toetsen</li>
+<li>☐ Nog niet bepaald</li>
+</ul>
+<blockquote>
+<p>Gevoelige gezondheidsdata vraagt een zorgvuldige juridische basis. Niet nu nodig, wel vóór de eerste regel code.</p>
+</blockquote>
+<hr>
+<h2>CB5 — Persoonlijkheid en naam van de bot</h2>
+<ul>
+<li>☐ De bot krijgt een eigen naam en herkenbare V4U-toon</li>
+<li>☐ Neutraal (&quot;de V4U-metgezel&quot;), geen aparte persoonlijkheid</li>
+<li>☐ Later beslissen</li>
+</ul>
+<blockquote>
+<p>Een klein maar merk-bepalend punt: een naam maakt de bot tastbaarder, maar moet bij de ingehouden V4U-toon passen.</p>
+</blockquote>
+<hr>
+<h2>Samengevat</h2>
+<table>
+<thead>
+<tr>
+<th align="center">#</th>
+<th>Beslispunt</th>
+<th>Status / voorstel</th>
+<th>Urgentie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">CB1</td>
+<td>Rol</td>
+<td>Bevestigd: metgezel + reflectie</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">CB2</td>
+<td>Inzicht-model</td>
+<td>Bevestigd: hybride</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">CB3</td>
+<td>Licht startpunt</td>
+<td>Open keuze</td>
+<td>Bij start tools-pijler</td>
+</tr>
+<tr>
+<td align="center">CB4</td>
+<td>Privacy-bewaking</td>
+<td>Jurist/DPO vóór bouw</td>
+<td>Vóór bouw</td>
+</tr>
+<tr>
+<td align="center">CB5</td>
+<td>Naam &amp; persoonlijkheid</td>
+<td>Later</td>
+<td>Niet urgent</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Onthoud: dit is een verkenning ter inspiratie en een horizon-ambitie. De definitieve keuzes — en zeker de privacy-uitwerking — komen pas na jouw bevestiging en het ingevulde bevestigingsformulier, en ruim vóór er iets gebouwd wordt.</p>
+</blockquote>
+</div>
+    </section>
+</body>
+</html>

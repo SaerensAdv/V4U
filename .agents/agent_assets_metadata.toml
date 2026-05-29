@@ -179,3 +179,9 @@ id = "FkA6vmqOM-P71Dj6vZTup"
 uri = "file://attached_assets/V4U-Tools-2026.pdf"
 type = "pdf"
 title = "V4U Tools — verkenning"
+
+[[outputs]]
+id = "3mBqVMtcBwVwJMOOE4sYn"
+uri = "file://attached_assets/V4U-Ledenchatbot-Verkenning-2026.pdf"
+type = "pdf"
+title = "V4U — Ledenchatbot Verkenning (Editie 07)"
