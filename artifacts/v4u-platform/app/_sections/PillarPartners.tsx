@@ -9,7 +9,7 @@ export function PillarPartners() {
     <section id="partners" className="v4urau-section" style={{ background: c.ink, color: c.bone }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <SectionHeader
-          eyebrow="Pijler 04 · Q4 2026"
+          eyebrow="Pijler 04 · Binnenkort"
           title={<>De <AccentLight>Partners</AccentLight>.</>}
           intro="Winkels, webshops, voedingsconsulenten en studio's die mee-bouwen aan het netwerk. Samen bereiken ze meer leden, en delen mee in de groei."
           size="xl"

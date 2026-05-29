@@ -9,7 +9,7 @@ export function PillarShop() {
     <section id="shop" className="v4urau-section" style={{ background: c.ink, color: c.bone }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <SectionHeader
-          eyebrow="Pijler 02 · Q3 2026"
+          eyebrow="Pijler 02 · Binnenkort"
           title={<>De <AccentLight>Webshop</AccentLight>.</>}
           intro={<>Producten die we zelf gebruiken en aanraden. Voor leden tot <span style={{ color: c.blueTint }}>−25%</span> + cashback-punten op elke aankoop.</>}
           size="lg"

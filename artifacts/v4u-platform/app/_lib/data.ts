@@ -20,20 +20,20 @@ export type V4UIcon = Icon;
 export type NavItem = { label: string; href?: string; live?: boolean; tip?: string };
 export const navItems: NavItem[] = [
   { label: 'Lifestyle Coaching', live: true, href: '/coaching' },
-  { label: 'Shop', tip: 'Binnenkort · Q3 2026' },
-  { label: 'Members/Affiliates', tip: 'Binnenkort · Q4 2026' },
-  { label: 'Partners', tip: 'Binnenkort · 2027' },
-  { label: 'Events', tip: 'Binnenkort · 2027' },
-  { label: 'Tools & Extra', tip: 'Binnenkort beschikbaar' },
+  { label: 'Shop', tip: 'Binnenkort' },
+  { label: 'Members/Affiliates', tip: 'Binnenkort' },
+  { label: 'Partners', tip: 'Binnenkort' },
+  { label: 'Events', tip: 'Binnenkort' },
+  { label: 'Tools & Extra', tip: 'Binnenkort' },
 ];
 
 export type EcoCard = { num: string; icon: V4UIcon; title: string; body: string; tag: string };
 export const ecoCards: EcoCard[] = [
   { num: '01', icon: Brain, title: 'Lifestyle & Longevity Coaching', body: 'Reset eerst — terug naar wie je werkelijk bent. Daarna ontdek je je echte mogelijkheden en bouwen we verder op jouw thema: loopbaan, burn-out, energie, ondernemer-balans.', tag: 'Live' },
-  { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s die we zelf gebruiken en goed vinden.', tag: 'Q3 2026' },
-  { num: '03', icon: UsersThree, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf wordt zo voordeliger.', tag: 'Q3 2026' },
-  { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Samen bereik je meer mensen, zonder concurrentie onderling.', tag: 'Q4 2026' },
-  { num: '05', icon: CalendarHeart, title: 'Events & Catering', body: 'Seminars, retreats en eigen traiteur (KBO) voor wie samen wil komen.', tag: '2027' },
+  { num: '02', icon: ShoppingBag, title: 'De Webshop', body: 'Supplementen, sportvoeding, wellness en programma\'s die we zelf gebruiken en goed vinden.', tag: 'Binnenkort' },
+  { num: '03', icon: UsersThree, title: 'Members & Affiliates', body: 'Eén lidmaatschap met cashback, ledenkortingen en het ambassador-programma. Investeren in jezelf wordt zo voordeliger.', tag: 'Binnenkort' },
+  { num: '04', icon: Handshake, title: 'Partners', body: 'Winkels, webshops, voedingsconsulenten en studio\'s die mee in het netwerk stappen. Samen bereik je meer mensen, zonder concurrentie onderling.', tag: 'Binnenkort' },
+  { num: '05', icon: CalendarHeart, title: 'Events & Catering', body: 'Seminars, retreats en eigen traiteur (KBO) voor wie samen wil komen.', tag: 'Binnenkort' },
   { num: '06', icon: Toolbox, title: 'Tools & Extra', body: 'Een eigen app, podcast en community-platform om de beweging te dragen.', tag: 'Later' },
 ];
 
@@ -70,9 +70,9 @@ export const events: EventEntry[] = [
 export type RoadmapEntry = { phase: string; label: string; title: string; desc: string; status: 'live' | 'next' | 'planned' | 'future' };
 export const roadmap: RoadmapEntry[] = [
   { phase: 'I', label: 'Nu live', title: 'Lifestyle Coaching', desc: 'Mentaal, fysiek, voeding, sport, longevity.', status: 'live' },
-  { phase: 'II', label: 'Q3 2026', title: 'Shop & Members/Affiliates', desc: 'Producten + lidmaatschap met cashback en ambassador-programma.', status: 'next' },
-  { phase: 'III', label: 'Q4 2026', title: 'Partners-netwerk', desc: 'Winkels, consulenten en studio\'s sluiten aan op het platform.', status: 'planned' },
-  { phase: 'IV', label: '2027', title: 'Events, Seminars & Catering', desc: 'Eigen evenementen + KBO traiteur-tak.', status: 'planned' },
+  { phase: 'II', label: 'Binnenkort', title: 'Shop & Members/Affiliates', desc: 'Producten + lidmaatschap met cashback en ambassador-programma.', status: 'next' },
+  { phase: 'III', label: 'Binnenkort', title: 'Partners-netwerk', desc: 'Winkels, consulenten en studio\'s sluiten aan op het platform.', status: 'planned' },
+  { phase: 'IV', label: 'Binnenkort', title: 'Events, Seminars & Catering', desc: 'Eigen evenementen + KBO traiteur-tak.', status: 'planned' },
   { phase: 'V', label: 'Later', title: 'Tools & Extra — App, Podcast', desc: 'Community-platform en eigen media-kanaal.', status: 'future' },
 ];
 
@@ -110,7 +110,7 @@ export const faqItems: FaqItem[] = [
   { q: 'Waarom de naam V4U / Vforunity.be?', a: 'V staat voor Veritas, Verbondenheid, Vertrouwen en Verantwoordelijkheid. 4 voor een stabiel fundament. Unity voor eendracht. Vforunity.be is het thuis van die filosofie.' },
   { q: 'Vervangt dit traditionele therapie?', a: 'Nee. We werken náást reguliere zorg, niet erin. Als wij iemand niet kunnen helpen, verwijzen we eerlijk door — ook als daar voor ons niets aan verdient.' },
   { q: 'Wat als ik enkel iets wil kopen, geen lid?', a: 'Mag. De shop is straks toegankelijk voor iedereen — leden krijgen alleen voordeligere prijzen en cashback-multiplier.' },
-  { q: 'Hoe word ik partner of consulent?', a: 'Vanaf Q4 2026 — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' },
+  { q: 'Hoe word ik partner of consulent?', a: 'Binnenkort — schrijf je nu in voor de wachtlijst, dan krijg je first-mover voorwaarden.' },
 ];
 
 export type FooterLink = { label: string; href?: string };

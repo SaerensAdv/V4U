@@ -11,7 +11,7 @@ export function PillarMembers() {
         <div className="v4urau-stack-equal" style={{ marginBottom: 'clamp(56px, 7vw, 80px)' }}>
           <div style={{ minWidth: 0 }}>
             <SectionHeader
-              eyebrow="Pijler 03 · Q3 2026"
+              eyebrow="Pijler 03 · Binnenkort"
               title={<>Members & <Accent>Affiliates</Accent>.</>}
               intro={<>Eén lidmaatschap met ledenkortingen, Unity-cashback en het ambassador-programma. Wat je in coaching en producten stopt, bouwt mee aan je saldo. <em>Samen sterker, voor de lange duur.</em></>}
               size="xl"

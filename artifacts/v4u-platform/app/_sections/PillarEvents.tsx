@@ -9,7 +9,7 @@ export function PillarEvents() {
     <section id="events" className="v4urau-section">
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <SectionHeader
-          eyebrow="Pijler 05 · 2027"
+          eyebrow="Pijler 05 · Binnenkort"
           title={<><Accent>Events</Accent> & Catering</>}
           intro="Seminars, retreats en community-bijeenkomsten. Met onze eigen KBO-traiteur kunnen we ook feesten en externe events catereren."
           size="lg"
@@ -19,9 +19,9 @@ export function PillarEvents() {
           {events.map((e, i) => (
             <div key={i} className="v4urau-event-row">
               <div>
-                <div className="v4urau-display" style={{ fontSize: 'clamp(28px, 3vw, 36px)', lineHeight: 1 }}>{e.date}</div>
+                <div className="v4urau-display" style={{ fontSize: 'clamp(28px, 3vw, 36px)', lineHeight: 1 }}>—</div>
                 <div className="v4urau-mono" style={{ fontSize: 11, letterSpacing: '0.15em', color: c.blue, marginTop: 4 }}>
-                  {e.month} · 2026
+                  Datum volgt
                 </div>
               </div>
               <div style={{ minWidth: 0 }}>
