@@ -16,7 +16,7 @@ export const FORMAT_OPTIONS = [
 export const intakeSchema = z.object({
   naam: z.string().trim().min(2, 'Vul je naam in.').max(100),
   email: z.string().trim().email('Geen geldig e-mailadres.').max(200),
-  telefoon: z.string().trim().max(40).optional().or(z.literal('')),
+  telefoon: z.string().trim().min(6, 'Vul je telefoonnummer in.').max(40),
   focus: z
     .array(z.enum(FOCUS_OPTIONS.map((o) => o.value) as [string, ...string[]]))
     .min(1, 'Kies minstens één focusgebied.'),

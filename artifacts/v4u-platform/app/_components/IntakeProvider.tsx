@@ -133,6 +133,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
     if (s === 1) {
       if (form.naam.trim().length < 2) next.naam = 'Vul je naam in.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Geen geldig e-mailadres.';
+      if (form.telefoon.trim().length < 6) next.telefoon = 'Vul je telefoonnummer in.';
     } else if (s === 2) {
       if (form.focus.length === 0) next.focus = 'Kies minstens één focusgebied.';
       if (form.situatie.trim().length < 10) next.situatie = 'Geef wat meer context (min. 10 tekens).';
@@ -285,7 +286,7 @@ export function IntakeProvider({ children }: { children: React.ReactNode }) {
                           />
                         </Field>
                       </div>
-                      <Field label="Telefoon (optioneel)" htmlFor="intake-tel">
+                      <Field label="Telefoon *" error={errors.telefoon} htmlFor="intake-tel">
                         <input
                           id="intake-tel"
                           type="tel"
